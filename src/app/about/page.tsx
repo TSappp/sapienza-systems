@@ -205,7 +205,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Bartender Trainer */}
+      {/* Projects */}
       <section className="py-20 md:py-28 bg-stone-50 border-y border-stone-200">
         <div className="max-w-4xl mx-auto px-6">
           <SectionHeading
@@ -213,24 +213,48 @@ export default function AboutPage() {
             title="When I See a Problem, I Build the Fix"
             centered={false}
           />
-          <div className="space-y-4 text-stone-600 leading-relaxed">
-            <p>
+          <div className="space-y-8">
+            <div>
+              <p className="text-stone-600 leading-relaxed">
+                <a
+                  href="/houselist"
+                  className="text-amber-700 font-medium hover:text-amber-800"
+                >
+                  HouseList
+                </a>{" "}
+                came from the same pattern I saw in restaurants for years:
+                regulars matter, but most teams have no reliable way to
+                recognize who is in the room, what they prefer, or what action
+                would bring them back. It&rsquo;s a live shift-intelligence
+                pilot for guest recognition, verified visits, private feedback,
+                and staff follow-through.
+              </p>
               <a
-                href="https://bartender-trainer.replit.app/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-amber-700 font-medium hover:text-amber-800"
+                href="/houselist"
+                className="inline-block mt-3 text-sm text-amber-700 font-medium hover:text-amber-800 transition-colors"
               >
-                Bartender Trainer
-              </a>{" "}
-              came from 14 years behind the bar and watching training systems
-              that stopped after week one. It&rsquo;s a tool for reinforcing
-              drink knowledge and service consistency through active recall
-              &mdash; the kind of thing I wished existed when I was training
-              new bartenders.
-            </p>
-            <p>
-              It reflects how I think about work: find the friction, build
+                See HouseList &rarr;
+              </a>
+            </div>
+            <div>
+              <p className="text-stone-600 leading-relaxed">
+                <a
+                  href="https://bartender-trainer.replit.app/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-amber-700 font-medium hover:text-amber-800"
+                >
+                  Bartender Trainer
+                </a>{" "}
+                came from 14 years behind the bar and watching training systems
+                that stopped after week one. It&rsquo;s a tool for reinforcing
+                drink knowledge and service consistency through active recall
+                &mdash; the kind of thing I wished existed when I was training
+                new bartenders.
+              </p>
+            </div>
+            <p className="text-stone-500 text-sm">
+              Both reflect how I think about work: find the friction, build
               something practical, ship it.
             </p>
           </div>

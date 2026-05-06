@@ -217,16 +217,16 @@ export default function HomePage() {
       <section className="py-20 md:py-28 bg-stone-900 text-white">
         <div className="max-w-4xl mx-auto px-6">
           <p className="text-amber-400 text-sm font-semibold uppercase tracking-wider mb-4">
-            Live Example
+            Live Hospitality System
           </p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight">
-            A Live Shift-Intelligence Pilot I Built
+            HouseList: Know Who Matters Tonight
           </h2>
           <p className="mt-6 text-stone-300 text-lg leading-relaxed max-w-2xl">
-            HouseList helps restaurant teams know who matters tonight. Guests
-            join by QR, visits are verified, and managers get a live view of
-            VIPs, reward-ready guests, at-risk returns, private feedback, and
-            staff actions.
+            HouseList is a shift-intelligence pilot I built for restaurants and
+            hotel bars. Guests join by QR, visits are verified, feedback stays
+            private, rewards stay staff-controlled, and managers get a clear
+            view of who to recognize before service.
           </p>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
             {[
@@ -245,14 +245,14 @@ export default function HomePage() {
           </div>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
             <Button href="/houselist" variant="primary">
-              View HouseList Live
+              View the HouseList Pilot
             </Button>
             <Button
-              href="/contact"
+              href="https://houselist-demo.vercel.app"
               variant="outline"
               className="border-white text-white hover:bg-white hover:text-stone-900"
             >
-              Ask About a Shift-Intelligence Pilot
+              Open Live Demo
             </Button>
           </div>
         </div>

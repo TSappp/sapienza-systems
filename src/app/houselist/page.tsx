@@ -4,9 +4,10 @@ import SectionHeading from "@/components/SectionHeading";
 import Button from "@/components/Button";
 
 export const metadata: Metadata = {
-  title: "HouseList — Shift Intelligence for Guest Recognition",
+  title:
+    "HouseList — Shift Intelligence for Restaurant Guest Recognition | Sapienza Systems",
   description:
-    "HouseList gives restaurants a live shift brief of VIPs, reward-ready guests, at-risk returns, and private feedback — so managers and staff know who to recognize tonight.",
+    "HouseList is a hospitality shift-intelligence pilot for restaurants and hotel bars: QR guest join, verified visits, private feedback, staff-controlled gestures, and manager visibility into who matters tonight.",
 };
 
 const revenueOutcomes = [
@@ -370,12 +371,24 @@ export default function HouseListPage() {
               </div>
             ))}
           </div>
-          <div className="mt-8">
+          <div className="mt-8 flex flex-col sm:flex-row gap-3">
             <Button
               href="https://houselist-demo.vercel.app"
               variant="primary"
             >
-              Try the Live Demo
+              View Live Demo
+            </Button>
+            <Button
+              href="https://houselist-demo.vercel.app/r/the-irving"
+              variant="outline"
+            >
+              Try the Guest QR Flow
+            </Button>
+            <Button
+              href="https://houselist-demo.vercel.app/operator/login"
+              variant="outline"
+            >
+              Open Operator Demo
             </Button>
           </div>
         </div>
