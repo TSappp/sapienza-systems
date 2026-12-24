@@ -74,7 +74,8 @@
 <section class="check">
   <h2>I also check whether AI is right</h2>
   <div>
-    <p>I make short films, and I wanted to know if AI could judge them the way I do. The first test came back perfect: 37 out of 37. So I ran it again without giving the AI any of my rules, and it still got almost all of them right. My questions had been giving the answers away.</p>
+    <p>I use AI critics to improve my short films, one round at a time. The scores looked great, so I checked them against what I’d actually kept. They did about as well as a coin flip, and some of the highest came from an AI grading its own work.</p>
+    <p>I rebuilt the process. Now the critics compare two versions without knowing which one is new, and a change in score has to beat their margin of error before I count it.</p>
     <p>I decide what gets built and what gets sent back. Claude writes most of the code.</p>
     <p class="go"><a href="#research">Read the research</a></p>
   </div>
@@ -152,10 +153,11 @@
 <div id="deep">
 <section class="top" id="research">
   <h1>The research</h1>
-  <p>Five things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
+  <p>Six things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
   <p>On everything here, I decide what gets built and what gets sent back. Claude writes most of the code.</p>
   <ul>
     <li><a href="#bot">A bot that learned my game by practice</a> It beats the hard bot about 96% of the time.</li>
+    <li><a href="#critics">Finding out if AI critics can be trusted</a> Their scores went up and the films didn’t.</li>
     <li><a href="#judges">Checking a perfect AI score</a> The questions were giving the answers away.</li>
     <li><a href="#film">Predicting which film edits I’d keep</a> Four methods, tested on films they had never seen.</li>
     <li><a href="#money">A spending limit with a hole in it</a> Ten calls at once got past it.</li>
@@ -178,6 +180,35 @@
     <div><dt>What it leans on</dt><dd>Two things. Hiding the arena’s edge costs it 22 to 26 wins in 100. Hiding incoming shots costs 13 to 17. Hiding anything else, one group at a time, cost 4 or less. It never trained with missing inputs, so take these as a rough guide.</dd></div>
     <div><dt>What the simulator already told me</dt><dd>Before this I ran 52,800 matches between scripted bots to see which weapons are too strong. A first pass flagged 43 of 300 checks. I haven’t run the confirming pass, so I haven’t changed the game.</dd></div>
   </dl>
+</section>
+
+<section class="case judges" id="critics">
+  <div class="text">
+    <h2>My AI critics’ scores went up. The films didn’t.</h2>
+    <p>I improve my short films in rounds: AI critics score a version, I have the problems fixed, and new critics score it again. That’s called hill climbing, and it only works if the score means something.</p>
+    <p>So I went back through the records. On 13 songs, speeches and cuts, the critics’ scores predicted what I kept about as well as a coin flip. Nine had scored 9.5 or higher, and I’d kept three of those. At least three of the misses had the same cause: the AI that wrote the work had also scored it.</p>
+    <p>The rounds had a second problem. One film climbed from 5.5 to 7.2 in three rounds, then went seven more without a clear gain. Two critics scoring the same cut can differ by about that much, so I couldn’t tell progress from noise.</p>
+    <p>I rebuilt the loop. The writer never scores its own work. New critics compare the old and new versions in both orders, without knowing which is which. A score has to move by more than 0.6 to count, and there’s a rule for when to stop. In the first full round, two changes each beat the old version in both orders, and I kept both. One round is a start, so I can’t say yet how much better the new loop is.</p>
+  </div>
+  <figure class="songs">
+    <table>
+      <caption>Scores an AI gave its own work</caption>
+      <thead><tr><th scope="col">Work</th><th scope="col">AI score</th><th scope="col">Me</th></tr></thead>
+      <tbody>
+        <tr class="off"><th scope="row">Pull Up a Chair, a song</th><td>10</td><td><b class="no">Replaced it</b></td></tr>
+        <tr class="off"><th scope="row">Till Morning, a song</th><td>9.9</td><td><b class="no">Dropped it</b></td></tr>
+        <tr class="off"><th scope="row">A film’s first cut</th><td>9.9</td><td><b class="no">4 out of 10</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The film’s 9.9 was given on paper, before the cut was built.</p>
+    <table class="tight">
+      <caption>One film, ten rounds of scores</caption>
+      <tbody>
+        <tr><th scope="row">Rounds 1 to 3</th><td>5.5, 6.5, 7.2</td></tr>
+        <tr><th scope="row">Rounds 4 to 10</th><td>6.8, 7.6, 7.6, 7.8, 7.8, 7.6, 7.4</td></tr>
+      </tbody>
+    </table>
+  </figure>
 </section>
 
 <section class="case judges" id="judges">
@@ -324,9 +355,9 @@ catch (e) {
     <h2>Selected projects</h2>
     <p><b>VALTARA.</b> Online multiplayer shooter that runs in a web browser, with no download. The server decides every hit, and the game predicts movement so it still feels quick on a slow connection. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
     <p><b>Self-taught game bot.</b> Led a project to train a bot to play VALTARA through practice alone (reinforcement learning, PyTorch). Trained three separate times, it won about 96% of 1,600 test matches each time against the game’s hard bot, and just as often on two maps it had never seen.</p>
+    <p><b>AI evaluation.</b> Used AI critics to improve my short films round by round (hill climbing). When I checked their scores against my own decisions on 13 pieces, they did about as well as a coin flip, and I traced several inflated scores to an AI grading its own work. I rebuilt the process with blind side-by-side comparisons, a measured margin of error and a rule for when to stop.</p>
     <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task, and blind scoring picks the winner. It sets aside each call’s estimated cost first, to stay under a daily limit. <a href="https://garden.valtaragame.com/?watch">garden.valtaragame.com</a></p>
-    <p><b>AI evaluation.</b> Tested whether AI reviewers judge my film decisions the way I do. They got a perfect score, so I reran the test without my instructions and found that the questions were giving the answers away.</p>
-    <p><b>Council of Philosophers.</b> Ask 50 AI philosophers for advice, or have two of them debate. <a href="https://philosophercouncil.net">philosophercouncil.net</a></p>
+    <p><b>Council of Philosophers.</b> Ask 50 AI philosophers for advice, or have two debate. <a href="https://philosophercouncil.net">philosophercouncil.net</a></p>
     <p><b>Sapient Empires.</b> Strategy game where you describe a leader in up to 90 words, and your civilization plays the whole match from that description. <a href="https://sapientempires.com">sapientempires.com</a></p>
     <p><b>HouseList and Bartender Trainer.</b> A dashboard demo that helps restaurant staff recognize returning guests, and a game that trains new bartenders. <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
     <h2>Experience</h2>
@@ -336,7 +367,7 @@ catch (e) {
       <li>Technical lead on selected client programs, from lab work and weekly updates to final reports.</li>
       <li>Used designed experiments and manufacturing data to support a process change that raised product purity by about 4 percentage points with no measurable product loss.</li>
       <li>Led the investigation that traced a manufacturing discrepancy to an input concentration.</li>
-      <li>Helped set up a personalized medicine suite and led its team of three scientists through the first four campaigns.</li>
+      <li>Helped set up a personalized medicine suite and led its three-scientist team through the first four campaigns.</li>
       <li>Built a prototype tool that pulls data from PDF lab reports into Excel, to cut manual copying.</li>
     </ul>
     <h3>Senior Research Associate, Process Development <span>December 2021 to fall 2022</span></h3>
@@ -346,7 +377,7 @@ catch (e) {
     <h3>Chemistry instructor roles, MCPHS University <span>2016 to 2020</span></h3>
     <ul><li>Taught organic chemistry and spectroscopy labs, and ran two review sessions a week for 30 to 40 students.</li></ul>
     <h3>Bartender, Boston restaurants <span>2015 to present</span></h3>
-    <ul><li>17 years in restaurants, working up from busboy, alongside college, teaching and lab work. Now at the Lenox Hotel.</li></ul>
+    <ul><li>17 years in restaurants, from busboy up, alongside college, teaching and lab work. Now at the Lenox Hotel.</li></ul>
     <h2>Education</h2>
     <p>BS in Chemistry, MCPHS University, May 2017. Graduate coursework in Pharmaceutical Chemistry.</p>
   </article>
