@@ -1,0 +1,15 @@
+// Small synthesized bar sounds. Nothing is downloaded and nothing plays until something is touched.
+(function () {
+let ac, out, noise; const on = () => window.STORE.S.set.sound;
+const start = () => { if (!on()) return null; try { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = .5; out.connect(ac.destination); noise = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = noise.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } if (ac.state === 'suspended') ac.resume(); return ac.currentTime; } catch { return null; } };
+const ping = (t, f, dur, v = .2, type = 'sine') => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .004); g.gain.exponentialRampToValueAtTime(.0001, t + dur); o.connect(g).connect(out); o.start(t); o.stop(t + dur + .02); };
+const hiss = (t, dur, f0, f1, v = .2, q = 1) => { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = noise; s.loop = true; b.type = 'bandpass'; b.Q.value = q; b.frequency.setValueAtTime(f0, t); b.frequency.linearRampToValueAtTime(f1, t + dur); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + Math.min(.03, dur / 4)); g.gain.setValueAtTime(v, t + dur * .75); g.gain.linearRampToValueAtTime(0, t + dur); s.connect(b).connect(g).connect(out); s.start(t, Math.random() * .5); s.stop(t + dur + .02); };
+const P = {
+  glass: t => { ping(t, 2350, .5, .12); ping(t, 3920, .35, .06); ping(t, 190, .06, .2, 'triangle'); }, bottle: t => { ping(t, 780, .12, .08, 'triangle'); ping(t, 1240, .1, .05); },
+  pour: t => { hiss(t, .5, 500, 1500, .22, 2); ping(t + .08, 420, .2, .03); ping(t + .28, 560, .2, .03); }, dash: t => { for (const x of [0, .12]) { hiss(t + x, .05, 2600, 1800, .16, 2); ping(t + x, 900, .04, .04); } }, top: t => { hiss(t, .7, 4200, 5200, .13, .7); hiss(t, .6, 600, 1500, .12, 2); },
+  ice: t => { for (const x of [0, .06, .13, .2]) { ping(t + x, 2400 + Math.random() * 1800, .09, .09); hiss(t + x, .03, 3500, 3000, .09, 1); } }, shake: t => { for (let i = 0; i < 8; i++) { hiss(t + i * .11, .08, i % 2 ? 3400 : 2500, 2200, .24, 1.2); ping(t + i * .11, 1700 + (i % 2) * 500, .05, .05); } },
+  stir: t => { for (let i = 0; i < 6; i++) ping(t + i * .14, 2700 + (i % 3) * 260, .16, .05); }, garnish: t => { hiss(t, .07, 1800, 900, .16, 1); }, paper: t => { for (let i = 0; i < 9; i++) hiss(t + i * .045, .03, 1500 + (i % 3) * 300, 1500, .13, 3); },
+  serve: t => { ping(t, 1568, 1.2, .2); ping(t, 3136, .8, .07); }, right: t => { ping(t, 1047, .16, .1, 'triangle'); ping(t + .08, 1568, .25, .1, 'triangle'); }, wrong: t => { ping(t, 220, .22, .16, 'triangle'); ping(t + .02, 208, .25, .12, 'triangle'); }, flip: t => hiss(t, .06, 2400, 1200, .1, 1), tap: t => ping(t, 620, .04, .05, 'triangle'),
+};
+window.SOUND = n => { const t = start(); if (t != null && P[n]) try { P[n](t + .005); } catch {} };
+})();
