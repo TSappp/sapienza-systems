@@ -13,15 +13,17 @@ const SHELVES = [
 ];
 // First match wins, so the narrow words come before the broad ones.
 const RULES = [
-  ['spirits', /smoked agave|empress/i],
-  ['bitters', /\bbitters\b|saline|fee foam|foamer/i],
-  ['bubbles', /soda|tonic|prosecco|champagne|sparkling|ginger (ale|beer)|cava/i],
+  ['spirits', /smoked agave|empress|vodka/i],
+  ['liqueurs', /liqueur|limoncello|citruscello/i],
+  ['wine', /lambrusco|^ros[eé]$|sherry|port\b/i],
+  ['bitters', /\bbitters\b|saline|fee foam|foamer|lavender oil/i],
+  ['bubbles', /soda|tonic|prosecco|champagne|sparkling|ginger (ale|beer)|cava\b|brut/i],
   ['syrups', /syrup/i],
-  ['extras', /leaves|\bmint\b|basil|rosemary|thyme|sage$|matcha|foam$|meringue|taj[ií]n|salt|sugar rim|jalape|egg|water|cream|milk|espresso|coffee$|tea$|cucumber/i],
+  ['extras', /leaves|\bmint\b|basil|rosemary|thyme|sage$|matcha|foam$|meringue|taj[ií]n|salt|sugar rim|jalape|egg|water|cream|milk|espresso|coffee$|tea$|cucumber|sugar$|pepper$|peppercorn|star anise|juniper|spices$|berries$|wedges?$|peel$|chunks?$|^muddled|firewater|hot apple/i],
   ['syrups', /syrup|agave|honey|pur[ée]e|cordial|grenadine|orgeat|shrub|simple$/i],
   ['juices', /juice|cider|^(lemon|lime|orange|pineapple|grapefruit|cranberry)$/i],
   ['wine', /vermouth|carpano|antica|lillet|sherry|port\b|cocchi|punt e mes|dolin/i],
-  ['liqueurs', /liqueur|juliette|benedictine|ancho|falernum|italicus|foro|amaro|campari|aperol|aperitif|aperif|triple sec|cointreau|chartreuse|maraschino|violette|mathilde|st.? ?germain|cynar|curaçao|amaretto|kahl|bitter bianco|fluere bitter|flu[eè]re bitter|dram\b|licor|cr[eè]me de|absinthe|montenegro|nonino|suze|sarti|dry cura/i],
+  ['liqueurs', /liqueur|juliette|benedictine|ancho|falernum|italicus|foro|amaro|campari|aperol|aperiti[fv]|aperif|triple sec|cointreau|chartreuse|maraschino|violette|mathilde|st.? ?germain|cynar|curaçao|amaretto|kahl|bitter bianco|fluere bitter|flu[eè]re bitter|dram\b|licor|cr[eè]me de|absinthe|montenegro|nonino|suze|sarti|dry cura|chambord|chinola|combier|acqua di cedro|frangelico|drambuie|baileys|chocolate 43|heering|pama\b/i],
 ];
 const shelfOf = name => (RULES.find(r => r[1].test(name)) || ['spirits'])[0];
 
@@ -34,7 +36,7 @@ const SAME = {
   'agave': 'Agave Syrup', 'juliette peach liqueur': 'Juliette', 'soda': 'Soda Water', 'club soda': 'Soda Water',
   'mint leaves': 'Mint', 'basil leaves': 'Basil', 'saline solution': 'Saline', 'hornitos tequila': 'Hornitos',
   'na aperif': 'NA Aperitif', 'pierre ferrand amber': 'Pierre Ferrand Ambre', 'prebatched cocktail': 'House Prebatch',
-  'makers': "Maker's Mark", 'makers mark': "Maker's Mark", 'titos': "Tito's", 'siete misterios mezcal': 'Siete Misterios', 'allspice dram': 'Allspice Liqueur', 'simple': 'Simple Syrup', 'yuzu curacao': 'Yuzu Curaçao', 'dry curacao': 'Dry Curaçao', 'italicized': 'Italicus', 'lillet': 'Lillet Blanc', 'blood orange puree': 'Blood Orange Purée', 'pear puree': 'Pear Purée', 'lemon': 'Lemon Juice', 'lime': 'Lime Juice',
+  'makers': "Maker's Mark", 'makers mark': "Maker's Mark", 'titos': "Tito's", 'siete misterios mezcal': 'Siete Misterios', 'allspice dram': 'Allspice Liqueur', 'simple': 'Simple Syrup', 'yuzu curacao': 'Yuzu Curaçao', 'dry curacao': 'Dry Curaçao', 'italicized': 'Italicus', 'lillet': 'Lillet Blanc', 'blood orange puree': 'Blood Orange Purée', 'pear puree': 'Pear Purée', 'peach puree': 'Peach Purée', 'mango puree': 'Mango Purée', 'strawberry puree': 'Strawberry Purée', 'lemon': 'Lemon Juice', 'lime': 'Lime Juice',
 };
 const GARNISH_SAME = { 'dehydrated blood orange': 'Dried Blood Orange', 'dehydrated pear chip': 'Dried Pear Chip', 'dry lemon': 'Dried Lemon' };
 const tidy = n => { const t = n.replace(/’/g, "'").replace(/\s+/g, ' ').trim(); return SAME[strip(t)] || t; };
@@ -61,9 +63,10 @@ function line(amount, unit, name) {
   let half = false;
   if (unit === 'ml' || unit === 'cl') { amount = Math.round(amount / (unit === 'cl' ? 3 : 30) * 4) / 4; unit = 'oz'; if (!amount) return null; }
   name = name.replace(/^of\s+/i, '').replace(/[,;]?\s*(half )?rim$/i, m => { half = /half/i.test(m); return ''; });
+  let note = half ? 'half rim' : ''; if (unit === 'add') { const m = name.match(/^([^,]+),\s*(.+)$/); if (m) { name = m[1]; note = m[2].trim(); } } // "add Blackberries, 3 muddled"
   if (!name.trim()) return null;
   const n = tidy(name);
-  return { name: n, amount: COUNTED.includes(unit) ? amount : null, unit, shelf: shelfOf(n), ...(half ? { note: 'half rim' } : {}) };
+  return { name: n, amount: COUNTED.includes(unit) ? amount : null, unit, shelf: shelfOf(n), ...(note ? { note } : {}) };
 }
 // Accepts "2 oz Maker's", "Maker's: 2 oz", "top Soda", "Soda: top" and "Mint Leaves: 8".
 function readIngredient(raw) {
@@ -85,7 +88,7 @@ const readSpecial = t => t.split(',').map(s => s.trim()).filter(Boolean).map(s =
 
 function parseMenu(text) {
   const drinks = [], problems = []; let d = null, blank = true, no = 0;
-  const KEY = /^(glass(?:ware)?|ice(?: type)?|method|garnish|special|like|remember|name)\s*:\s*(.*)$/i;
+  const KEY = /^(glass(?:ware)?|ice(?: type)?|method|garnish|special|like|remember|base|taste|name)\s*:\s*(.*)$/i;
   const start = name => {
     const zero = /\((zero[- ]proof|na|non[- ]alcoholic)\)/i.test(name);
     d = { name: name.replace(/\((zero[- ]proof|na|non[- ]alcoholic)\)/i, '').replace(/[:*]+$/, '').trim(), glass: '', ice: '', method: '', garnish: '', zero, lines: [] };
@@ -109,6 +112,8 @@ function parseMenu(text) {
       else if (k === 'special') d.lines.push(...readSpecial(v));
       else if (k === 'like') { const m = v.match(/^(.+?)\s*\((.+)\)$/); d.like = m ? { name: m[1], spec: m[2] } : { name: v, spec: '' }; }
       else if (k === 'remember') d.remember = v;
+      else if (k === 'base') d.base = v;
+      else if (k === 'taste') d.taste = v;
     }
     else if (ing && d) { const same = d.lines.find(l => l.name === ing.name && l.unit === ing.unit); if (same) problems.push({ no, text: t, why: 'is on this drink twice' }); else d.lines.push(ing); }
     else if (blank && !ing) start(body);
@@ -126,7 +131,7 @@ function parseMenu(text) {
 
 const nice = n => { if (n == null) return ''; const w = Math.floor(n), f = +(n - w).toFixed(2), g = { 0: '', .25: '¼', .5: '½', .75: '¾', .33: '⅓', .67: '⅔' }[f]; return g === undefined ? String(+n.toFixed(2)) : (w || !g ? w : '') + g; };
 const pour = l => l.max ? `${nice(l.amount)} to ${pour({ ...l, amount: l.max, max: 0 })}` : l.unit === 'oz' ? nice(l.amount) + ' oz' : l.unit === 'slices' || l.unit === 'barspoon' ? l.amount + ' ' + l.unit.replace(/s$/, '') + (l.amount === 1 ? '' : 's') : l.unit === 'dash' ? l.amount + (l.amount === 1 ? ' dash' : ' dashes') : l.unit === 'drop' ? l.amount + (l.amount === 1 ? ' drop' : ' drops') : l.unit === 'leaves' ? l.amount + (l.amount === 1 ? ' leaf' : ' leaves') : l.note || l.unit;
-const toText = d => [`# ${d.name}${d.zero ? ' (zero proof)' : ''}`, d.glass && 'Glass: ' + d.glass, d.ice && 'Ice: ' + d.ice, d.method && 'Method: ' + d.method,
+const toText = d => [`# ${d.name}${d.zero ? ' (zero proof)' : ''}`, d.glass && 'Glass: ' + d.glass, d.ice && 'Ice: ' + d.ice, d.method && 'Method: ' + d.method, d.base && 'Base: ' + d.base, d.taste && 'Taste: ' + d.taste,
   ...d.lines.map(l => l.amount != null ? `${l.amount}${l.max ? '-' + l.max : ''} ${l.unit} ${l.name}` : `${l.unit} ${l.name}${l.note ? ', ' + l.note : ''}`),
   d.garnish && 'Garnish: ' + d.garnish, d.like && `Like: ${d.like.name}${d.like.spec ? ` (${d.like.spec})` : ''}`, d.remember && 'Remember: ' + d.remember].filter(Boolean).join('\n');
 
@@ -193,6 +198,49 @@ function familyOf(d) {
   return 'other';
 }
 
+// Which spirit a drink is built on: the biggest pour of a spirit. A tie counts for both, like a drink with an ounce of gin and an ounce of tequila.
+const SPIRITS = [
+  ['vodka', 'Vodka', /vodka|tito|ketel one|absolut|stoli|grey goose|belvedere|chopin|smirnoff|skyy|haku|\bcrop\b/i],
+  ['gin', 'Gin', /\bgin\b|tanqueray|sipsmith|hendrick|bombay|beefeater|plymouth|empress|monkey 47|botanist/i],
+  ['rum', 'Rum', /\brum\b|bacardi|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|cacha[cç]a|captain morgan|havana club/i],
+  ['mezcal', 'Mezcal', /mezcal|siete misterios|del maguey|smoked agave/i],
+  ['tequila', 'Tequila', /tequila|hornitos|patr[oó]n|casamigos|lalo|cazadores|don julio|espol[oò]n|herradura|milagro|reposado|a[nñ]ejo|blanco/i],
+  ['scotch', 'Scotch', /scotch|glen(fiddich|livet|morangie|fiddle)|laphroaig|lagavulin|ardbeg|talisker|monkey shoulder|dewar|macallan|johnnie walker|chivas/i],
+  ['whiskey', 'Whiskey', /whisk|bourbon|\brye\b|jameson|maker|woodford|michter|four roses|knob creek|bulleit|buffalo trace|jim beam|jack daniel|bhakta/i],
+  ['cognac', 'Cognac', /cognac|hennessy|courvoisier|r[eé]my|martell|pierre ferrand/i],
+  ['brandy', 'Brandy', /brandy|applejack|calvados|armagnac|pisco|st\.? george pear/i],
+  ['other', 'Liqueur, wine and bubbles', null], ['zero', 'Zero proof', null],
+];
+const spiritKey = n => (SPIRITS.find(s => s[2] && s[2].test(n)) || [])[0];
+function spiritsOf(d) {
+  if (d.zero) return ['zero']; const said = d.base && (SPIRITS.find(s => strip(s[1]) === strip(d.base)) || [])[0] || d.base && spiritKey(d.base); if (said) return [said];
+  const sum = {}; let rest = 0; for (const l of d.lines) { const oz = ozOf(l), k = l.shelf === 'spirits' && l.unit !== 'top' && spiritKey(l.name); if (k) sum[k] = (sum[k] || 0) + oz; else if (['spirits', 'liqueurs', 'wine'].includes(l.shelf)) rest = Math.max(rest, oz); }
+  const top = Math.max(0, ...Object.values(sum)); if (!Object.keys(sum).length || rest >= top * 2 && rest > 1) return ['other']; return SPIRITS.map(s => s[0]).filter(k => sum[k] !== undefined && sum[k] >= top - .01);
+}
+
+// What a drink tastes like, worked out from the pours, so "something sweet with vodka" has an answer. A drink can be several.
+// A "Taste: sweet, spicy" line in the recipe settles it by hand.
+const TASTES = [['sweet', 'Sweet'], ['tart', 'Tart'], ['bitter', 'Bitter'], ['strong', 'Strong'], ['fruity', 'Fruity'], ['fresh', 'Fresh and herbal'], ['spicy', 'Spicy'], ['smoky', 'Smoky'], ['cozy', 'Warm spice'], ['dessert', 'Dessert'], ['fizzy', 'Fizzy']];
+const sugarOf = l => { const n = l.name; if (/grapefruit|walnut bitters/i.test(n) && l.shelf !== 'syrups' && l.shelf !== 'liqueurs') return .3; if (l.shelf === 'syrups') return /shrub|pur[ée]e/i.test(n) ? .6 : 1; if (l.shelf === 'liqueurs') return BITTER.test(n) ? .35 : /dry cura|yuzu cura|cointreau|combier|triple sec|chartreuse|absinthe|italicus/i.test(n) ? .5 : .75; if (l.shelf === 'juices') return isSour(l) ? 0 : /cranberry|kalamansi|pomegranate/i.test(n) ? .35 : .4; if (l.shelf === 'wine') return /sweet|port|antica|lillet|bianco/i.test(n) ? .35 : .05; if (l.shelf === 'extras') return /cream(?!y)|almond milk|apple juice|sugar/i.test(n) ? .5 : 0; if (l.shelf === 'bubbles') return /ginger beer|cider|soda$/i.test(n) && !/soda water/i.test(n) ? .25 : /tonic/i.test(n) ? .2 : .08; return /vanilla|chocolate vodka|coconut rum|jameson orange/i.test(n) ? .3 : 0; };
+const BITTER = /campari|aperol|amaro|nonino|montenegro|cynar|suze|foro|bitter|aperiti[fv]|sarti|fernet/i;
+function tastesOf(d) {
+  if (d.taste) { const t = list(d.taste).map(strip), k = TASTES.filter(([k, n]) => t.includes(k) || t.includes(strip(n))).map(x => x[0]); if (k.length) return k; }
+  const L = d.lines, oz = l => l.unit === 'barspoon' ? .17 : l.unit === 'add' ? .25 : ozOf(l), sum = f => L.filter(f).reduce((s, l) => s + oz(l), 0), all = L.map(l => l.name).join(' | '), out = new Set();
+  const sugar = L.reduce((s, l) => s + oz(l) * sugarOf(l), 0), acid = sum(isSour) + .35 * sum(l => /grapefruit juice|kalamansi/i.test(l.name)) + .3 * sum(l => /shrub/i.test(l.name)), total = sum(l => l.shelf !== 'bitters'), booze = sum(l => l.shelf === 'spirits' || l.shelf === 'liqueurs' || l.shelf === 'wine'), base = sum(l => l.shelf === 'spirits'), bubbles = sum(l => l.shelf === 'bubbles');
+  const neat = !d.zero && !bubbles && booze >= total * .8 && base >= 1 && acid < .4, bit = sum(l => BITTER.test(l.name) && l.shelf === 'liqueurs');
+  if (!(neat && bit >= .75) && (sugar >= .7 && sugar - acid >= .4 || sugar >= 1 && sugar >= acid * 1.35)) out.add('sweet'); if (acid >= .5 && sugar - acid < .4) out.add('tart');
+  if (bit >= .5 && bit >= sugar * .4 || /aperiti[fv]/i.test(all) && bit >= .5) out.add('bitter');
+  if (sum(l => (/pur[ée]e|berr|peach|juliette|passion|chinola|pear|apple|lychee|pineapple|mango|pomegranate|pama|cassis|chambord|cherry liqueur|banana|apricot|tangerine|orange juice|blood orange|pamplemousse|strawberr|watermelon|raspberr|fig|m[uû]re|sangria|coconut/i.test(l.name)) && l.shelf !== 'bitters') >= .25) out.add('fruity');
+  if (/mint|basil|rosemary|sage|thyme|cucumber|cilantro|chartreuse|benedictine|absinthe|matcha|\btea\b|earl grey|elderflower|st\.? germain|hibiscus|lavender|violette|ancho verde|italicus|veggie|rose ?bud|juniper/i.test(all)) out.add('fresh');
+  if (/ghost|jalape|ancho|spicy|firewater|szechuan|gochujang|chil[ei]|taj[ií]n|peppercorn salt|ginger/i.test(all)) out.add('spicy');
+  if (/mezcal|siete misterios|laphroaig|peated|smoked|smoky/i.test(all + d.garnish)) out.add('smoky');
+  if (/cinnamon|allspice|pimento|walnut|clove|mulling|spiced|cardamom|falernum|nutmeg|spiced pear/i.test(all + ' ' + d.garnish)) out.add('cozy');
+  if (/espresso|chocolate|cacao|cream\b|baileys|coffee|kahl|frangelico|pistachio|meringue|vanilla almond|coconut (cream|pur)|banana|vanilla vodka/i.test(all)) out.add('dessert');
+  if (neat && !out.has('dessert')) out.add('strong');
+  if (bubbles >= .5) { if (!out.size && sugar > .3) out.add('sweet'); out.add('fizzy'); }
+  if (!out.size) out.add(sugar > acid ? 'sweet' : base ? 'strong' : 'fresh'); return TASTES.map(t => t[0]).filter(k => out.has(k));
+}
+
 function stationOf(drinks) {
   const by = {}; for (const [k] of SHELVES) by[k] = [];
   for (const d of drinks) for (const l of d.lines) {
@@ -206,6 +254,6 @@ function stationOf(drinks) {
 const unitsFor = b => ({ spirits: ['oz', 'rinse'], liqueurs: ['oz', 'rinse'], wine: ['oz', 'rinse'], bitters: ['dash', 'drop'], syrups: ['oz', 'splash'], juices: ['oz', 'splash'], bubbles: ['oz', 'splash', 'top'],
   extras: /mint|basil|leaves|sage/i.test(b.name) ? ['leaves'] : /taj|salt|sugar/i.test(b.name) ? ['rim'] : /foam$/i.test(b.name) ? ['top'] : /matcha/i.test(b.name) ? ['barspoon'] : /cucumber/i.test(b.name) ? ['slices'] : /meringue/i.test(b.name) ? ['rim'] : /water|espresso|cream|milk|tea|coffee|egg/i.test(b.name) ? ['oz', 'splash'] : ['add'] }[b.shelf]).concat(b.units).filter((u, i, a) => a.indexOf(u) === i);
 
-const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, FAMILIES, familyOf, stationOf, unitsFor };
+const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor };
 if (typeof module !== 'undefined') module.exports = api; else root.BT = api;
 })(typeof window !== 'undefined' ? window : globalThis);
