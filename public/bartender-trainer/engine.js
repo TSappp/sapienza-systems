@@ -14,16 +14,16 @@ const SHELVES = [
 // First match wins, so the narrow words come before the broad ones.
 const RULES = [
   ['spirits', /smoked agave|empress|vodka/i],
-  ['liqueurs', /liqueur|limoncello|citruscello/i],
-  ['wine', /lambrusco|^ros[eé]$|sherry|port\b/i],
+  ['liqueurs', /liqueur|limoncello|citruscello|caramel cream|rumchata/i],
+  ['wine', /lambrusco|merlot|riesling|red wine|^na white wine|lillet|^ros[eé]$|sherry|port\b/i],
   ['bitters', /\bbitters\b|saline|fee foam|foamer|lavender oil/i],
-  ['bubbles', /soda|tonic|prosecco|champagne|sparkling|ginger (ale|beer)|cava\b|brut/i],
-  ['syrups', /syrup/i],
-  ['extras', /leaves|\bmint\b|basil|rosemary|thyme|sage$|matcha|foam$|meringue|taj[ií]n|salt|sugar rim|jalape|egg|water|cream|milk|espresso|coffee$|tea$|cucumber|sugar$|pepper$|peppercorn|star anise|juniper|spices$|berries$|wedges?$|peel$|chunks?$|^muddled|firewater|hot apple/i],
+  ['bubbles', /soda|sprite|\bbeer$|tonic|prosecco|champagne|sparkling|ginger (ale|beer)|cava\b|brut/i],
+  ['syrups', /syrup|cordial/i],
+  ['extras', /lemonade|cilantro|\bclove\b|nutmeg|green beans?$|\bmix$|half (and|&) half|^lavender$|^ginger$|almond$|citrus$|spice$|blossom water|pepper rim$|leaves|\bmint\b|basil|rosemary|thyme|sage$|matcha|foam$|meringue|taj[ií]n|salt|sugar rim|jalape|egg|water|cream|milk|espresso|coffee$|tea$|cucumber|sugar$|pepper$|peppercorn|star anise|juniper|spices$|berries$|wedges?$|peel$|chunks?$|^muddled|firewater|hot apple/i],
   ['syrups', /syrup|agave|honey|pur[ée]e|cordial|grenadine|orgeat|shrub|simple$/i],
-  ['juices', /juice|cider|^(lemon|lime|orange|pineapple|grapefruit|cranberry)$/i],
+  ['juices', /juice|cider|^(lemon|lime|orange|pineapple|grapefruit|cranberry|passion fruit)$/i],
   ['wine', /vermouth|carpano|antica|lillet|sherry|port\b|cocchi|punt e mes|dolin/i],
-  ['liqueurs', /liqueur|juliette|benedictine|ancho|falernum|italicus|foro|amaro|campari|aperol|aperiti[fv]|aperif|triple sec|cointreau|chartreuse|maraschino|violette|mathilde|st.? ?germain|cynar|curaçao|amaretto|kahl|bitter bianco|fluere bitter|flu[eè]re bitter|dram\b|licor|cr[eè]me de|absinthe|montenegro|nonino|suze|sarti|dry cura|chambord|chinola|combier|acqua di cedro|frangelico|drambuie|baileys|chocolate 43|heering|pama\b/i],
+  ['liqueurs', /liqueur|juliette|benedictine|ancho|falernum|italicus|foro|amaro|campari|aperol|aperiti[fv]|aperif|triple sec|cointreau|chartreuse|maraschino|violette|mathilde|st.? ?germain|cynar|curaçao|amaretto|kahl|bitter bianco|fluere bitter|flu[eè]re bitter|dram\b|licor|cr[eè]me de|absinthe|montenegro|nonino|suze|sarti|dry cura|pernod|cassis|mr\.? black|borghetti|ramazzotti|chambord|chinola|combier|acqua di cedro|frangelico|drambuie|baileys|chocolate 43|heering|pama\b/i],
 ];
 const shelfOf = name => (RULES.find(r => r[1].test(name)) || ['spirits'])[0];
 
@@ -66,7 +66,7 @@ function line(amount, unit, name) {
   let note = half ? 'half rim' : ''; if (unit === 'add') { const m = name.match(/^([^,]+),\s*(.+)$/); if (m) { name = m[1]; note = m[2].trim(); } } // "add Blackberries, 3 muddled"
   if (!name.trim()) return null;
   const n = tidy(name);
-  return { name: n, amount: COUNTED.includes(unit) ? amount : null, unit, shelf: shelfOf(n), ...(note ? { note } : {}) };
+  return { name: n, amount: COUNTED.includes(unit) ? amount : null, unit, shelf: unit === 'rim' ? 'extras' : shelfOf(n), ...(note ? { note } : {}) };
 }
 // Accepts "2 oz Maker's", "Maker's: 2 oz", "top Soda", "Soda: top" and "Mint Leaves: 8".
 function readIngredient(raw) {
@@ -141,7 +141,9 @@ const factsOf = d => [d.glass && { key: 'glass', kind: 'glass', want: d.glass },
   ...d.lines.map(l => ({ key: 'i:' + strip(l.name) + ':' + l.unit, kind: 'pour', want: l })),
   d.method && { key: 'method', kind: 'method', want: d.method },
   ...list(d.garnish).map(g => ({ key: 'g:' + strip(g), kind: 'garnish', want: g }))].filter(Boolean);
-const amountOk = (g, w) => g.unit === w.unit && (w.amount == null || Math.abs(g.amount - w.amount) < .02 || (w.max && g.amount > w.amount && g.amount <= w.max + .02));
+// A printed menu often says what goes in but not how much. Then any pour of the right bottle is right.
+const measured = d => d.lines.some(l => l.amount != null);
+const amountOk = (g, w) => w.unit === 'add' || g.unit === w.unit && (w.amount == null || Math.abs(g.amount - w.amount) < .02 || (w.max && g.amount > w.amount && g.amount <= w.max + .02));
 
 // build = { glass, ice, method, garnish: [names], pours: [{name, unit, amount}] }
 // Every fact counts once, and so does everything that should not have gone in.
@@ -177,6 +179,8 @@ function changes(was, now) {
 const isSour = l => /lemon|lime|yuzu/i.test(l.name) && l.shelf === 'juices';
 const ROLE = l => l.shelf === 'spirits' ? 'strong' : isSour(l) ? 'sour' : l.shelf === 'liqueurs' || l.shelf === 'wine' ? 'liqueur' : l.shelf === 'syrups' ? 'sweet' : l.shelf === 'bitters' ? 'bitter' : l.shelf === 'juices' || l.shelf === 'bubbles' ? 'long' : 'other';
 const ozOf = l => l.unit === 'oz' ? (l.max ? (l.amount + l.max) / 2 : l.amount) : l.unit === 'top' ? 2.5 : l.unit === 'splash' ? .5 : l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .15 : 0;
+// For the picture and the taste of a drink with no amounts only. A guess is never shown, asked or graded.
+const volOf = l => l.unit !== 'add' ? ozOf(l) : { spirits: 2, liqueurs: .75, wine: 1, syrups: .5, juices: isSour(l) ? .75 : 1, bitters: .03, bubbles: 2.5 }[l.shelf] || (/espresso|coffee|\btea\b|milk|lemonade|half (and|&) half|^cream$|coconut cream|\bmix$/i.test(l.name) ? 1 : 0);
 const FAMILIES = {
   sour: ['Sour', 'Strong, sour and sweet, shaken cold. The Daiquiri is the plain version.'],
   daisy: ['Sour with a liqueur', 'A sour where a liqueur brings some or all of the sweetness, like a Margarita or a Sidecar.'],
@@ -201,7 +205,7 @@ function familyOf(d) {
 // Which spirit a drink is built on: the biggest pour of a spirit. A tie counts for both, like a drink with an ounce of gin and an ounce of tequila.
 const SPIRITS = [
   ['vodka', 'Vodka', /vodka|tito|ketel one|absolut|stoli|grey goose|belvedere|chopin|smirnoff|skyy|haku|\bcrop\b/i],
-  ['gin', 'Gin', /\bgin\b|tanqueray|sipsmith|hendrick|bombay|beefeater|plymouth|empress|monkey 47|botanist/i],
+  ['gin', 'Gin', /\bgin\b|tanqueray|sipsmith|hendrick|bombay|beefeater|plymouth|farmer'?s|empress|monkey 47|botanist/i],
   ['rum', 'Rum', /\brum\b|bacardi|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|cacha[cç]a|captain morgan|havana club/i],
   ['mezcal', 'Mezcal', /mezcal|siete misterios|del maguey|smoked agave/i],
   ['tequila', 'Tequila', /tequila|hornitos|patr[oó]n|casamigos|lalo|cazadores|don julio|espol[oò]n|herradura|milagro|reposado|a[nñ]ejo|blanco/i],
@@ -225,14 +229,14 @@ const sugarOf = l => { const n = l.name; if (/grapefruit|walnut bitters/i.test(n
 const BITTER = /campari|aperol|amaro|nonino|montenegro|cynar|suze|foro|bitter|aperiti[fv]|sarti|fernet/i;
 function tastesOf(d) {
   if (d.taste) { const t = list(d.taste).map(strip), k = TASTES.filter(([k, n]) => t.includes(k) || t.includes(strip(n))).map(x => x[0]); if (k.length) return k; }
-  const L = d.lines, oz = l => l.unit === 'barspoon' ? .17 : l.unit === 'add' ? .25 : ozOf(l), sum = f => L.filter(f).reduce((s, l) => s + oz(l), 0), all = L.map(l => l.name).join(' | '), out = new Set();
+  const L = d.lines, paper = !measured(d), oz = l => paper ? volOf(l) || .25 : l.unit === 'barspoon' ? .17 : l.unit === 'add' ? .25 : ozOf(l), sum = f => L.filter(f).reduce((s, l) => s + oz(l), 0), all = L.map(l => l.name).join(' | '), out = new Set();
   const sugar = L.reduce((s, l) => s + oz(l) * sugarOf(l), 0), acid = sum(isSour) + .35 * sum(l => /grapefruit juice|kalamansi/i.test(l.name)) + .3 * sum(l => /shrub/i.test(l.name)), total = sum(l => l.shelf !== 'bitters'), booze = sum(l => l.shelf === 'spirits' || l.shelf === 'liqueurs' || l.shelf === 'wine'), base = sum(l => l.shelf === 'spirits'), bubbles = sum(l => l.shelf === 'bubbles');
   const neat = !d.zero && !bubbles && booze >= total * .8 && base >= 1 && acid < .4, bit = sum(l => BITTER.test(l.name) && l.shelf === 'liqueurs');
   if (!(neat && bit >= .75) && (sugar >= .7 && sugar - acid >= .4 || sugar >= 1 && sugar >= acid * 1.35)) out.add('sweet'); if (acid >= .5 && sugar - acid < .4) out.add('tart');
   if (bit >= .5 && bit >= sugar * .4 || /aperiti[fv]/i.test(all) && bit >= .5) out.add('bitter');
   if (sum(l => (/pur[ée]e|berr|peach|juliette|passion|chinola|pear|apple|lychee|pineapple|mango|pomegranate|pama|cassis|chambord|cherry liqueur|banana|apricot|tangerine|orange juice|blood orange|pamplemousse|strawberr|watermelon|raspberr|fig|m[uû]re|sangria|coconut/i.test(l.name)) && l.shelf !== 'bitters') >= .25) out.add('fruity');
   if (/mint|basil|rosemary|sage|thyme|cucumber|cilantro|chartreuse|benedictine|absinthe|matcha|\btea\b|earl grey|elderflower|st\.? germain|hibiscus|lavender|violette|ancho verde|italicus|veggie|rose ?bud|juniper/i.test(all)) out.add('fresh');
-  if (/ghost|jalape|ancho|spicy|firewater|szechuan|gochujang|chil[ei]|taj[ií]n|peppercorn salt|ginger/i.test(all)) out.add('spicy');
+  if (/ghost|habanero|jalape|ancho|spicy|firewater|szechuan|gochujang|chil[ei]|taj[ií]n|peppercorn salt|ginger/i.test(all)) out.add('spicy');
   if (/mezcal|siete misterios|laphroaig|peated|smoked|smoky/i.test(all + d.garnish)) out.add('smoky');
   if (/cinnamon|allspice|pimento|walnut|clove|mulling|spiced|cardamom|falernum|nutmeg|spiced pear/i.test(all + ' ' + d.garnish)) out.add('cozy');
   if (/espresso|chocolate|cacao|cream\b|baileys|coffee|kahl|frangelico|pistachio|meringue|vanilla almond|coconut (cream|pur)|banana|vanilla vodka/i.test(all)) out.add('dessert');
@@ -254,6 +258,6 @@ function stationOf(drinks) {
 const unitsFor = b => ({ spirits: ['oz', 'rinse'], liqueurs: ['oz', 'rinse'], wine: ['oz', 'rinse'], bitters: ['dash', 'drop'], syrups: ['oz', 'splash'], juices: ['oz', 'splash'], bubbles: ['oz', 'splash', 'top'],
   extras: /mint|basil|leaves|sage/i.test(b.name) ? ['leaves'] : /taj|salt|sugar/i.test(b.name) ? ['rim'] : /foam$/i.test(b.name) ? ['top'] : /matcha/i.test(b.name) ? ['barspoon'] : /cucumber/i.test(b.name) ? ['slices'] : /meringue/i.test(b.name) ? ['rim'] : /water|espresso|cream|milk|tea|coffee|egg/i.test(b.name) ? ['oz', 'splash'] : ['add'] }[b.shelf]).concat(b.units).filter((u, i, a) => a.indexOf(u) === i);
 
-const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor };
+const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor };
 if (typeof module !== 'undefined') module.exports = api; else root.BT = api;
 })(typeof window !== 'undefined' ? window : globalThis);

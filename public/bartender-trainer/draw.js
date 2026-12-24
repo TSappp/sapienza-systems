@@ -19,7 +19,7 @@ function look(l) { // colour, opacity and strength of one pour
   if (l.shelf === 'juices' || /pur[ée]e|milk|cream|foam|orgeat|matcha|egg/i.test(l.name)) return [c, .9, 1.1];
   return [c, lum > .86 ? .3 : .74, lum > .86 ? .3 : 1];
 }
-const mixOf = ls => { let w = 0, a = 0, v = 0; const c = [0, 0, 0]; for (const l of ls) { const [q, o, k] = look(l), oz = Math.max(E.ozOf(l), l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .5 : 0), x = oz * k; w += x; v += oz; a += o * oz; q.forEach((n, i) => c[i] += n * n * x); } if (ls.some(l => /empress/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[222, 128, 178], .8]; /* butterfly pea turns pink with citrus */ if (ls.some(l => /cranberry juice/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[228, 104, 122], .82]; return w ? [c.map(n => Math.sqrt(n / w)), a / v] : null; };
+const mixOf = ls => { let w = 0, a = 0, v = 0; const c = [0, 0, 0]; for (const l of ls) { const [q, o, k] = look(l), oz = Math.max(E.volOf(l), l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .5 : 0), x = oz * k; w += x; v += oz; a += o * oz; q.forEach((n, i) => c[i] += n * n * x); } if (ls.some(l => /empress/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[222, 128, 178], .8]; /* butterfly pea turns pink with citrus */ if (ls.some(l => /cranberry juice/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[228, 104, 122], .82]; return w ? [c.map(n => Math.sqrt(n / w)), a / v] : null; };
 const cloudy = l => l.shelf === 'juices' || /pur[ée]e|milk|cream|foam|orgeat|matcha|egg|espresso/i.test(l.name);
 
 const PROF = {};
@@ -47,23 +47,23 @@ class Glass { // b = { glass, ice, garnish: [], pours: [], mixed: how many pours
     const key = JSON.stringify([b.glass, b.ice, b.garnish, b.pours, b.mixed]); if (key === this.key) return; this.key = key;
     const fresh = this.kind !== b.glass; this.kind = b.glass; this.b = b; cancelAnimationFrame(this.raf);
     if (!b.glass) { this.svg.replaceChildren(); this.lv = 0; return; }
-    const P = prof(FILE[b.glass] || 'collins'), wet = b.pours.filter(l => E.ozOf(l) > 0), room = 1 - (ICEROOM[b.ice] || 0), cap = P.z0 + (P.z1 - P.z0) * .9;
-    let v = 0; wet.forEach((l, i) => { if (l.unit !== 'top') v += E.ozOf(l) * OZ * (i < (b.mixed || 0) ? 1.2 : 1) / room; });
+    const P = prof(FILE[b.glass] || 'collins'), wet = b.pours.filter(l => E.volOf(l) > 0), room = 1 - (ICEROOM[b.ice] || 0), cap = P.z0 + (P.z1 - P.z0) * .9;
+    let v = 0; wet.forEach((l, i) => { if (l.unit !== 'top') v += E.volOf(l) * OZ * (i < (b.mixed || 0) ? 1.2 : 1) / room; });
     const topped = wet.some(l => l.unit === 'top'); if (topped) v = Math.max(v * 1.05, v + 20);
     const goal = !wet.length ? P.z0 : Math.min(cap, Math.max(topped ? P.z0 + (P.z1 - P.z0) * .84 : 0, P.level(v))), from = fresh ? P.z0 : Math.max(P.z0, this.lv), t0 = performance.now(), D = anim && !window.CALM ? 620 : 0;
     const step = t => { const k = D ? Math.min(1, (t - t0) / D) : 1, e = 1 - (1 - k) ** 2; this.lv = from + (goal - from) * e; this.paint(P); if (k < 1) this.raf = requestAnimationFrame(step); };
     D ? this.raf = requestAnimationFrame(step) : step(0);
   }
   paint(P) {
-    const b = this.b, z = this.lv, wet = b.pours.filter(l => E.ozOf(l) > 0), file = FILE[b.glass] || 'collins', kids = [], mug = file === 'mug', n = Math.min(b.mixed || 0, wet.length), rimY = Y(P.z1), R = P.r(P.z1);
+    const b = this.b, z = this.lv, wet = b.pours.filter(l => E.volOf(l) > 0), file = FILE[b.glass] || 'collins', kids = [], mug = file === 'mug', n = Math.min(b.mixed || 0, wet.length), rimY = Y(P.z1), R = P.r(P.z1);
     const has = wet.length && z > P.z0 + .02, body = [];
     if (has) {
       const pts = [], S = 22; for (let i = 0; i <= S; i++) { const q = P.z0 + (z - P.z0) * i / S; pts.push([P.r(q), Y(q)]); }
       pts[0][0] = P.bottom; const L = pts.map(p => `${f2(CX - p[0])} ${f2(p[1])}`), Rt = pts.map(p => `${f2(CX + p[0])} ${f2(p[1])}`), rb = P.bottom;
       const path = `M${L.slice().reverse().join('L')}${rb > .05 ? `A${f2(rb)} ${f2(rb * T)} 0 0 0 ${Rt[0]}` : ''}L${Rt.join('L')}Z`;
       // colours by height: what was shaken together is one colour, what went in after sits on top until it is mixed
-      const bands = []; if (n) { const m = wet.slice(0, n), c = mixOf(m), milky = m.some(cloudy); if (c) bands.push([m.reduce((s, l) => s + E.ozOf(l), 0) * 1.2, milky ? c[0].map(x => x + (255 - x) * .1) : c[0], milky ? Math.max(.93, c[1]) : Math.max(.5, c[1])]); }
-      for (const l of wet.slice(n)) { const k = look(l); bands.push([E.ozOf(l), k[0], l.shelf === 'bitters' ? .35 : k[1]]); }
+      const bands = []; if (n) { const m = wet.slice(0, n), c = mixOf(m), milky = m.some(cloudy); if (c) bands.push([m.reduce((s, l) => s + E.volOf(l), 0) * 1.2, milky ? c[0].map(x => x + (255 - x) * .1) : c[0], milky ? Math.max(.93, c[1]) : Math.max(.5, c[1])]); }
+      for (const l of wet.slice(n)) { const k = look(l); bands.push([E.volOf(l), k[0], l.shelf === 'bitters' ? .35 : k[1]]); }
       const sum = bands.reduce((s, x) => s + x[0], 0); let at = 0; const stops = []; for (const [w, c, a] of bands) { const mid = .12 * w / sum; stops.push([at / sum + mid, c, a], [(at + w) / sum - mid, c, a]); at += w; }
       const gid = this.id + 'g', y0 = Y(P.z0) + rb * T, y1 = Y(z); kids.push(el('defs', {}, [el('linearGradient', { id: gid, gradientUnits: 'userSpaceOnUse', x1: 0, x2: 0, y1: f2(y0), y2: f2(y1) }, stops.map(([o, c, a]) => el('stop', { offset: f2(o), 'stop-color': css(c, 1), 'stop-opacity': f2(a) }))),
         el('linearGradient', { id: this.id + 's', x1: 0, x2: 1, y1: 0, y2: 0 }, [[0, .34], [.16, 0], [.8, 0], [1, .28]].map(([o, a]) => el('stop', { offset: o, 'stop-color': '#180800', 'stop-opacity': a })))]));
@@ -104,8 +104,9 @@ class Glass { // b = { glass, ice, garnish: [], pours: [], mixed: how many pours
   }
 }
 
-// A drink as the recipe says it should look.
-const asBuilt = d => { const last = l => l.unit === 'top' || (l.shelf === 'bubbles' && !/build/i.test(d.method || '')), pours = [...d.lines.filter(l => !last(l)), ...d.lines.filter(last)]; return { glass: d.glass || 'Rocks', ice: d.ice || 'None', garnish: E.list(d.garnish), pours, mixed: pours.filter(l => E.ozOf(l) > 0 && !last(l)).length }; };
+// A drink as the recipe says it should look. Without a glass on the menu the picture uses the usual one for its kind.
+const guessGlass = d => /martini|cosmo/i.test(d.name) ? 'Martini' : /mimos|royal|75/i.test(d.name) ? 'Flute' : /spritz|sangria/i.test(d.name) ? 'Wine' : d.lines.some(l => l.shelf === 'bubbles') ? 'Collins' : 'Rocks';
+const asBuilt = d => { const last = l => l.unit === 'top' || (l.shelf === 'bubbles' && !/build/i.test(d.method || '')), pours = [...d.lines.filter(l => !last(l)), ...d.lines.filter(last)]; return { glass: d.glass || guessGlass(d), ice: d.ice || 'None', garnish: E.list(d.garnish), pours, mixed: pours.filter(l => E.volOf(l) > 0 && !last(l)).length }; };
 const picture = d => { const s = document.createElement('span'); s.className = 'pic'; new Glass(s).set(asBuilt(d)); return s; };
 
 const SHORT = /\s*(syrup|juice|liqueur|bitters|water|purée|puree|beer|na)$/i;
