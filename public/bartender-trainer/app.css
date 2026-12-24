@@ -133,3 +133,6 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius
 .svc .cats [aria-pressed=true]:hover,.svc .tabs [aria-pressed=true]:hover{background:var(--brass2);color:#2a1b05}
 .ed.off{opacity:.55}.ed.off .ev{filter:grayscale(1)}.ed .ck{font-weight:600;padding-top:.7rem}.lead-in{max-width:70ch}
 .ed-end{margin:1.2rem 0 2rem}.add-own{margin-top:.8rem;min-height:44px;color:inherit}
+.lists{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem 1.2rem;align-items:center}.show{display:inline-flex;align-items:center;gap:.6rem;font-weight:600;margin-left:auto}.show select{color:var(--ink)}
+.blk+.blk{margin-top:2.8rem}.blk>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .9rem;padding-bottom:.6rem;margin-bottom:1rem;border-bottom:1px solid #ffffff2e}.blk>header h2{color:var(--brass2);font-size:clamp(1.6rem,3vw,2.1rem);overflow-wrap:anywhere}.blk>header span{opacity:.85}
+@media (max-width:699px){.show{margin-left:0}}
