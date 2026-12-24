@@ -61,7 +61,7 @@
   <h2>Open one and try it</h2>
   <p class="lead">HouseList and the Bartender Trainer came out of <a href="#restaurants">my 17 years in restaurants</a>.</p>
   <ul>
-    <li class="big"><a href="https://garden.valtaragame.com"><img src="img/coffee-tile.jpg" width="960" height="540" loading="lazy" alt="A toy city at night, with AI players standing in a stadium"></a><h3>The Coffee Table</h3><p><b>For questions worth more than one answer.</b> Claude, ChatGPT and Grok compete on the same job in a toy city, and blind scoring picks the winner.</p><a class="open" href="https://garden.valtaragame.com">Watch them compete</a></li>
+    <li class="big"><a href="https://garden.valtaragame.com/?watch"><img src="img/coffee-tile.jpg" width="960" height="540" loading="lazy" alt="A toy city at night, with AI players standing in a stadium"></a><h3>The Coffee Table</h3><p><b>For questions worth more than one answer.</b> Claude, ChatGPT and Grok compete on the same job in a toy city, and blind scoring picks the winner.</p><a class="open" href="https://garden.valtaragame.com/?watch">Watch them compete</a></li>
     <li class="big"><a href="https://project-bound.fly.dev"><img src="img/valtara.jpg" width="960" height="540" loading="lazy" alt="VALTARA’s start screen: a robot pilot in a glowing ring"></a><h3>VALTARA</h3><p><b>For anyone with a browser.</b> An online robot shooter. Click the link and you’re in a fight, with no download and no signup.</p><a class="open" href="https://project-bound.fly.dev">Play it now</a></li>
     <li class="small"><a href="https://philosophercouncil.net/debate"><img src="img/council.jpg" width="960" height="540" loading="lazy" alt="The debate page, Socrates against Nietzsche"></a><h3>Council of Philosophers</h3><p><b>For a second opinion.</b> Ask fifty AI philosophers a question, or make two of them debate it.</p><a class="open" href="https://philosophercouncil.net/debate">Start a debate</a></li>
     <li class="small"><a href="https://sapientempires.com/leaders"><img src="img/sapient-empires.jpg" width="960" height="540" loading="lazy" alt="A dark battlefield with one lit camp"></a><h3>Sapient Empires</h3><p><b>For people who like strategy.</b> Describe a leader in up to 90 words. Your civilization plays the whole match on them.</p><a class="open" href="https://sapientempires.com/leaders">Create your leader</a></li>
@@ -74,7 +74,8 @@
 <section class="check">
   <h2>I also check whether AI is right</h2>
   <div>
-    <p>I had AI judges review 37 of my film decisions, and they agreed with me on every one. Then I took their instructions away, and they still agreed on almost all of them. The perfect score had come from how I worded the cases, so I threw it out.</p>
+    <p>I use AI critics to improve my short films, one round at a time. The scores looked great, so I checked them against what I’d actually kept. They did about as well as a coin flip, and some of the highest came from an AI grading its own work.</p>
+    <p>I rebuilt the process. Now the critics compare two versions without knowing which one is new, and a change in score has to beat their margin of error before I count it.</p>
     <p>I decide what gets built and what gets sent back. Claude writes most of the code.</p>
     <p class="go"><a href="#research">Read the research</a></p>
   </div>
@@ -152,12 +153,13 @@
 <div id="deep">
 <section class="top" id="research">
   <h1>The research</h1>
-  <p>Five things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
+  <p>Six things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
   <p>On everything here, I decide what gets built and what gets sent back. Claude writes most of the code.</p>
   <ul>
     <li><a href="#bot">A bot that learned my game by practice</a> It beats the hard bot about 96% of the time.</li>
-    <li><a href="#judges">AI judges with a perfect score</a> The score turned out to mean nothing.</li>
-    <li><a href="#film">Predicting which film edits I’d keep</a> No model reliably beat a plain average.</li>
+    <li><a href="#critics">Finding out if AI critics can be trusted</a> Their scores went up and the films didn’t.</li>
+    <li><a href="#judges">Checking a perfect AI score</a> The questions were giving the answers away.</li>
+    <li><a href="#film">Predicting which film edits I’d keep</a> Four methods, tested on films they had never seen.</li>
     <li><a href="#money">A spending limit with a hole in it</a> Ten calls at once got past it.</li>
     <li><a href="#netcode">Making an online game feel instant</a> You can play with the delay yourself.</li>
   </ul>
@@ -180,9 +182,38 @@
   </dl>
 </section>
 
+<section class="case judges" id="critics">
+  <div class="text">
+    <h2>My AI critics’ scores went up. The films didn’t.</h2>
+    <p>I improve my short films in rounds: AI critics score a version, I have the problems fixed, and new critics score it again. That’s called hill climbing, and it only works if the score means something.</p>
+    <p>So I went back through the records. On 13 songs, speeches and cuts, the critics’ scores predicted what I kept about as well as a coin flip. Nine had scored 9.5 or higher, and I’d kept three of those. At least three of the misses had the same cause: the AI that wrote the work had also scored it.</p>
+    <p>The rounds had a second problem. One film climbed from 5.5 to 7.2 in three rounds, then went seven more without a clear gain. Two critics scoring the same cut can differ by about that much, so I couldn’t tell progress from noise.</p>
+    <p>I rebuilt the loop. The writer never scores its own work. New critics compare the old and new versions in both orders, without knowing which is which. A score has to move by more than 0.6 to count, and there’s a rule for when to stop. In the first full round, two changes each beat the old version in both orders, and I kept both. One round is a start, so I can’t say yet how much better the new loop is.</p>
+  </div>
+  <figure class="songs">
+    <table>
+      <caption>Scores an AI gave its own work</caption>
+      <thead><tr><th scope="col">Work</th><th scope="col">AI score</th><th scope="col">Me</th></tr></thead>
+      <tbody>
+        <tr class="off"><th scope="row">Pull Up a Chair, a song</th><td>10</td><td><b class="no">Replaced it</b></td></tr>
+        <tr class="off"><th scope="row">Till Morning, a song</th><td>9.9</td><td><b class="no">Dropped it</b></td></tr>
+        <tr class="off"><th scope="row">A film’s first cut</th><td>9.9</td><td><b class="no">4 out of 10</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The film’s 9.9 was given on paper, before the cut was built.</p>
+    <table class="tight">
+      <caption>One film, ten rounds of scores</caption>
+      <tbody>
+        <tr><th scope="row">Rounds 1 to 3</th><td>5.5, 6.5, 7.2</td></tr>
+        <tr><th scope="row">Rounds 4 to 10</th><td>6.8, 7.6, 7.6, 7.8, 7.8, 7.6, 7.4</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+
 <section class="case judges" id="judges">
   <div class="text">
-    <h2>My AI judges scored 100%. Then I took their instructions away.</h2>
+    <h2>My AI reviewers got a perfect score, so I checked why</h2>
     <p>I make short films inside VALTARA, and AI critics review every cut. To see if I could trust them, I had them judge decisions I’d already made, using a scorecard of my rules. They matched me on every case I’d held back. I took that as proof that the scorecard worked.</p>
     <p>Then I ran the check I’d skipped: the same cases with no scorecard and no rules. One model still matched me on 35 of 37 and the other on 36. The answers were in how I’d written the cases. I had described each problem so plainly that any judge would catch it.</p>
     <p>So that perfect score says nothing about the scorecard. The next test has to use the raw scenes, before and after, and the run with no instructions goes first.</p>
@@ -215,7 +246,7 @@
 
 <section class="case film" id="film">
   <div class="text">
-    <h2>No model reliably beat a plain average, so I shipped nothing</h2>
+    <h2>Can a model predict which film edits I’ll keep?</h2>
     <p>I also wanted to know if a model could predict which changes to a film I’d keep. That would tell me what to try first. I had 301 labelled changes from 14 films.</p>
     <p>Changes to one film share a story and a cast, so a random split would leak. Each test hides a whole film. The newest film, with 80 changes, stayed out of training and model choice completely.</p>
     <p>The rule in the code: keep the simple pooled rate unless something fancier beats it in 80% of resamples. Boosted trees managed 52%. Then the pooled rate had to beat always guessing the average, and it didn’t. The 90% range on the difference runs from 0.033 better to 0.057 worse, so I shipped nothing.</p>
@@ -250,7 +281,7 @@
     <p>The Coffee Table lets Claude, ChatGPT and Grok compete for jobs on paid APIs. Each has a daily limit. The first version checked the total, then made the call. Send ten calls at the same moment and every one sees room.</p>
     <p>Now each call sets aside the most it could cost before it’s sent. If that doesn’t fit, it’s never sent. If a call times out and nobody can say what it cost, the full amount counts. The limit may stop an AI too early, and that’s the side I want it to miss on.</p>
     <p>It’s only as good as the guess at “most”. That guess counts two bytes a token when ordinary text runs three or four, includes tools, pictures and hidden thinking, and assumes the longest answer allowed. Very unusual text could still beat it.</p>
-    <p class="go"><a href="https://garden.valtaragame.com">Open The Coffee Table</a></p>
+    <p class="go"><a href="https://garden.valtaragame.com/?watch">Open The Coffee Table</a></p>
   </div>
   <figure class="race" id="race">
     <div class="meter"><div id="bars" role="img" aria-label="Spending against a two dollar limit"></div><i><span>$2 limit</span></i></div>
@@ -316,34 +347,33 @@ catch (e) {
   <article>
     <h1 id="cv">Thomas Sapienza</h1>
     <p class="line">Applied AI and software. Boston, MA. <a href="mailto:TSapienza03@gmail.com">TSapienza03@gmail.com</a> <a href="https://sapienzasystems.com">sapienzasystems.com</a> <a href="https://github.com/TSappp">github.com/TSappp</a></p>
-    <p>Builder of AI systems, online games and web apps, with six years in regulated drug manufacturing, now as a scientist. I set the design, the tests and the bar for shipping, and use AI coding tools to write most of the code. I test software the way I run experiments, with pass rules set in advance.</p>
+    <p>I build AI systems, online games and web apps, and I’ve spent six years in regulated drug manufacturing, now as a scientist. I decide what gets built and how it’s tested, and I use AI coding tools to write most of the code. I test software the way I run experiments: decide what counts as a pass first, then run it.</p>
     <h2>Skills</h2>
-    <p><b>AI and machine learning:</b> LLM integration, multi-agent workflows, AI evaluation, reinforcement learning (PPO), explaining models with input hiding and decision trees, PyTorch, scikit-learn.</p>
+    <p><b>AI and machine learning:</b> LLM integration, multi-agent workflows, AI evaluation, reinforcement learning (PPO), model interpretability, PyTorch, scikit-learn.</p>
     <p><b>Software:</b> TypeScript, Python, Node.js, Next.js, WebSockets, WebGL2, SQLite, Git, Vercel, Fly.io.</p>
-    <p><b>Practice:</b> automated testing, simulation, designed experiments, root-cause investigation, technical writing.</p>
+    <p><b>Methods:</b> automated testing, simulation, designed experiments, root-cause investigation, technical writing.</p>
     <h2>Selected projects</h2>
-    <p><b>Learning bot (December 2026).</b> Directed a project where a bot learned VALTARA by practice (PPO, PyTorch). Each of three training runs won about 96% of 1,600 final matches against the game’s hard scripted bot, and did as well on two maps it had never seen. Rules fixed before training.</p>
-    <p><b>AI judge test (December 2026).</b> My scorecard had AI judges matching me on 37 of 37 cases. With no instructions at all they still matched 35 and 36, so the score came from how the cases were worded.</p>
-    <p><b>Film prediction study.</b> Tested whether models could predict which film edits I’d keep, using 301 labeled changes and hiding whole films. None reliably beat a simple average, so none shipped.</p>
-    <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task. It reserves each call’s estimated cost up front, so simultaneous calls don’t overspend.</p>
-    <p><b>VALTARA.</b> Real-time multiplayer browser game. The server decides every hit, and each browser predicts movement to hide delay. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
-    <p><b>Council of Philosophers.</b> Debate and advice app with 50 AI personas. <a href="https://philosophercouncil.net">philosophercouncil.net</a></p>
-    <p><b>Sapient Empires.</b> Live strategy game where a leader you describe in 90 words plays the whole match. <a href="https://sapientempires.com">sapientempires.com</a></p>
-    <p><b>HouseList and Bartender Trainer.</b> A guest loyalty dashboard and a drink-ticket training game for restaurants. <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
+    <p><b>VALTARA.</b> Online multiplayer shooter that runs in a web browser, with no download. The server decides every hit, and the game predicts movement so it still feels quick on a slow connection. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
+    <p><b>Self-taught game bot.</b> Led a project to train a bot to play VALTARA through practice alone (reinforcement learning, PyTorch). Trained three separate times, it won about 96% of 1,600 test matches each time against the game’s hard bot, and just as often on two maps it had never seen.</p>
+    <p><b>AI evaluation.</b> Used AI critics to improve my short films round by round (hill climbing). When I checked their scores against my own decisions on 13 pieces, they did about as well as a coin flip, and I traced several inflated scores to an AI grading its own work. I rebuilt the process with blind side-by-side comparisons, a measured margin of error and a rule for when to stop.</p>
+    <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task, and blind scoring picks the winner. It sets aside each call’s estimated cost first, to stay under a daily limit. <a href="https://garden.valtaragame.com/?watch">garden.valtaragame.com</a></p>
+    <p><b>Council of Philosophers.</b> Ask 50 AI philosophers for advice, or have two debate. <a href="https://philosophercouncil.net">philosophercouncil.net</a></p>
+    <p><b>Sapient Empires.</b> Strategy game where you describe a leader in up to 90 words, and your civilization plays the whole match from that description. <a href="https://sapientempires.com">sapientempires.com</a></p>
+    <p><b>HouseList and Bartender Trainer.</b> A dashboard demo that helps restaurant staff recognize returning guests, and a game that trains new bartenders. <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
     <h2>Experience</h2>
     <h3>Process Development Scientist I <span>Fall 2022 to present</span></h3>
     <p class="where">Oligonucleotide drug manufacturer, Massachusetts (joined November 2020)</p>
     <ul>
       <li>Technical lead on selected client programs, from lab work and weekly updates to final reports.</li>
-      <li>Used designed experiments and manufacturing data to support a change that improved product purity by about 4 percentage points without measurable loss.</li>
+      <li>Used designed experiments and manufacturing data to support a process change that raised product purity by about 4 percentage points with no measurable product loss.</li>
       <li>Led the investigation that traced a manufacturing discrepancy to an input concentration.</li>
-      <li>Helped set up a personalized medicine suite and led its three-scientist team for the first four campaigns.</li>
-      <li>Prototyped a PDF-to-Excel tool for analytical reports to cut manual transcription.</li>
+      <li>Helped set up a personalized medicine suite and led its three-scientist team through the first four campaigns.</li>
+      <li>Built a prototype tool that pulls data from PDF lab reports into Excel, to cut manual copying.</li>
     </ul>
     <h3>Senior Research Associate, Process Development <span>December 2021 to fall 2022</span></h3>
     <ul><li>Ran and analyzed hundreds of experiments across every stage of production.</li></ul>
     <h3>Manufacturing Technician I and II <span>November 2020 to December 2021</span></h3>
-    <ul><li>Promoted within four months. Informal floor lead for about 7 of 14 technicians.</li></ul>
+    <ul><li>Promoted within four months. Informally led about 7 of the 14 technicians on the floor.</li></ul>
     <h3>Chemistry instructor roles, MCPHS University <span>2016 to 2020</span></h3>
     <ul><li>Taught organic chemistry and spectroscopy labs, and ran two review sessions a week for 30 to 40 students.</li></ul>
     <h3>Bartender, Boston restaurants <span>2015 to present</span></h3>
