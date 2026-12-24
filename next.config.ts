@@ -9,6 +9,8 @@ const moved: Record<string, string[]> = {
   "/#projects": ["/houselist"],
   "/": ["/insights", "/insights/:slug", "/index.html"],
   "/#resume": ["/resume"],
+  // The trainer's files use relative paths, so its page needs its full address.
+  "/bartender-trainer/index.html": ["/bartender-trainer"],
 };
 
 const nextConfig: NextConfig = {
