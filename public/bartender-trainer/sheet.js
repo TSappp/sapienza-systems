@@ -42,8 +42,8 @@ const G1 = new RegExp(`^(?:(?:in|into|an?|the|chilled|large|small|short|tall|dou
 const glassOf = t => { t = t.replace(/\bcouple glass/i, 'coupe glass'); const m = t.match(G1) || t.match(G2) || t.match(G3) || t.split(/\s*[,.;]\s*/).slice(1).map(x => x.match(G1)).find(Boolean); if (!m) return ''; const s = m[1].toLowerCase(); return (G.find(g => g[0].test(s)) || [])[1] || ''; };
 function iceOf(t) {
   if (/\b(no ice|without ice|straight up|served up|neat)\b|(^|,\s*)up$|\bup\b\s*$/i.test(t) && !/top up/i.test(t)) return 'None'; if (/cube.*crush/i.test(t)) return 'Cubes, topped with crushed'; if (/\bspear\b/i.test(t) && !/garnish|olive|cucumber|pineapple/i.test(t) || /collins ice/i.test(t)) return 'Spear';
-  if (/crush(ed)?\b.*\bice|\bcrushed$|pebble|nugget ice/i.test(t)) return 'Crushed'; if (/\b(big|large|king|one|single|giant)\s+(format\s+)?(ice\s+)?(rock|cube|block)\b(?!s)|\blarge ice\b(?! cubes)|\b2x2\b|\bsphere\b/i.test(t)) return 'Big rock';
-  if (/\bcubed (ice|rocks|glass)\b|\bice cubes\b|^(over |on )?(the )?(cubes?|cubed|ice|rocks ice|regular ice)$|\b(over|on|fresh) (fresh |cubed |new |regular )?ice\b|on the rocks|with ice$/i.test(t) && !/(shake|stir|add|tin)[^.]*with ice$/i.test(t)) return 'Cubes'; return '';
+  if (/crush(ed)?\b.*\bice|\bcrushed$|[,;.]\s*crushed\s*[,;.]|pebble|nugget ice/i.test(t)) return 'Crushed'; if (/\b(big|large|king|one|single|giant)\s+(format\s+)?(ice\s+)?(rock|cube|block)\b(?!s)|\blarge ice\b(?! cubes)|\b2x2\b|\bsphere\b/i.test(t)) return 'Big rock';
+  if (/[,;.]\s*(over |on )?cube[sd]\s*($|[,;.])|^cube[sd]\s*[,;.]|(glass|rocks|collins|highball|coupe|mug|tumbler)\s*[,;]\s*(over )?ice\s*($|[,;.])|\bcubed (ice|rocks|glass)\b|\bice cubes\b|^(over |on )?(the )?(cubes?|cubed|ice|rocks ice|regular ice)$|\b(over|on|fresh) (fresh |cubed |new |regular )?ice\b|on the rocks|with ice$/i.test(t) && !/(shake|stir|add|tin)[^.]*with ice$/i.test(t)) return 'Cubes'; return '';
 }
 function methodOf(t) {
   const sh = /\b(shake|shaken|shakes|dry shake|whip)\b/i.test(t), st = /\b(stir|stirred)\b/i.test(t), mu = /\bmuddled?\b/i.test(t), dbl = /\b(double|dbl|fine)[- ]?strain/i.test(t);
