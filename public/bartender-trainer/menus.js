@@ -1,4 +1,16 @@
 window.DEMO = true;
+window.LOCKED = [
+ {
+  "id": "fall",
+  "name": "Lenox Fall 2026",
+  "about": "22 drinks"
+ },
+ {
+  "id": "library",
+  "name": "The seasonal library",
+  "about": "127 drinks from 14 lists, 2019 to 2026"
+ }
+];
 window.MENUS = {
  "classics": {
   "name": "Classics",

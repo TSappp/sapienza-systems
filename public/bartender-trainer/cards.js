@@ -4,11 +4,15 @@
 const E = root.BT || require('./engine.js'), F = root.FSRS || require('./fsrs.js'), DAY = 864e5;
 const spec = d => JSON.stringify([d.glass, d.ice, d.method, d.garnish, d.lines.map(l => [l.name, l.unit, l.amount, l.max || 0])]);
 
+// How a drink is sorted in the library: its base spirit, and whether it is stirred, shaken, or tall and fizzy.
+const styleOf = d => { const f = E.familyOf(d); return SETS.tall.includes(f) ? 'tall' : /stir/i.test(d.method) ? 'stirred' : /shake/i.test(d.method) ? 'shaken' : SETS.stirred.includes(f) ? 'stirred' : 'shaken'; };
+const facets = d => ({ family: E.familyOf(d), spirits: E.spiritsOf(d), style: styleOf(d), tastes: E.tastesOf(d) });
+
 // menus: [{id, name, year, classic, drinks}]. The current menu decides what is new and what is old.
 function catalogue(menus, currentId, mine = {}) {
   const cur = menus.find(m => m.id === currentId) || menus.filter(m => !m.classic).sort((a, b) => b.year - a.year)[0] || menus[0], out = new Map(); if (!cur) return [];
   const others = menus.filter(m => m !== cur && !m.classic).sort((a, b) => b.year - a.year), before = others.filter(m => m.year < cur.year);
-  const add = (d, m, status) => { const x = { key: d.id, d, menu: m.id, menus: [m.id], menuName: m.name, status, family: E.familyOf(d) }; out.set(d.id, x); return x; };
+  const add = (d, m, status) => { const x = { key: d.id, d, menu: m.id, menus: [m.id], menuName: m.name, status, ...facets(d) }; out.set(d.id, x); return x; };
   for (const d of cur.drinks) {
     const past = before.map(m => ({ m, d: m.drinks.find(x => x.id === d.id) })).find(x => x.d), x = add(d, cur, cur.classic ? 'classic' : past ? 'same' : 'new');
     if (past) { x.menus.push(past.m.id); const c = E.changes(past.d, d); if (c.length) { x.status = 'changed'; x.changes = c; x.wasOn = past.m.name; x.was = past.d; } }
@@ -20,8 +24,11 @@ function catalogue(menus, currentId, mine = {}) {
 }
 
 const DECKS = [['new', 'New this menu'], ['changed', 'Changed spec'], ['same', 'Carried over'], ['old', 'Older menus'], ['classic', 'Classics']];
+const SPIRITS = E.SPIRITS.map(s => s[0]), STYLES = [['stirred', 'Stirred'], ['shaken', 'Shaken'], ['tall', 'Tall and fizzy']];
 const SETS = { stirred: ['old', 'manhattan', 'negroni'], shaken: ['sour', 'daisy', 'other'], tall: ['tall', 'spritz'] }; // how the public version splits the classics
-const inDecks = (x, picks) => picks.includes(x.status) || (picks.includes('zero') && !!x.d.zero) || (x.status === 'classic' && picks.some(k => SETS[k] && SETS[k].includes(x.family)));
+// picks says where the drinks come from. by narrows that to some spirits, or to stirred, shaken or tall.
+const inDecks = (x, picks, by = []) => { const sp = by.filter(k => SPIRITS.includes(k)), st = by.filter(k => STYLES.some(s => s[0] === k)); return from(x, picks) && (!sp.length || x.spirits.some(k => sp.includes(k))) && (!st.length || st.includes(x.style)); };
+const from = (x, picks) => picks.includes('all') || picks.includes(x.status) || (picks.includes('zero') && !!x.d.zero) || (x.status === 'classic' && picks.some(k => SETS[k] && SETS[k].includes(x.family)));
 
 const KINDS = { spec: ['Full recipe', 'See the name, recall every ingredient and amount'], serve: ['Glass, ice, method, garnish', 'See the name, recall how it is served'], amounts: ['Amounts only', 'See the ingredients, recall each pour'], name: ['Name the drink', 'See the ingredients, recall the name'], change: ['What changed', 'For drinks whose spec is different from an earlier menu'] };
 const cardsOf = (x, kinds) => ['spec', 'serve', 'amounts', 'name', 'change'].filter(k => kinds.includes(k) && (k !== 'change' || x.changes) && (k !== 'serve' || x.d.glass || x.d.garnish) && (k !== 'amounts' || x.d.lines.some(l => l.amount != null))).map(k => ({ id: x.key + '|' + k, kind: k, x }));
@@ -79,6 +86,6 @@ function ticket(pool, n, mem, now, recent = [], rnd = Math.random) {
   }
   return out;
 }
-const api = { DECKS, KINDS, DAY, catalogue, inDecks, cardsOf, review, preview, gap, recall, dayOf, dayEnd, queue, next, fromService, strength, met, ticket, spec };
+const api = { DECKS, STYLES, facets, KINDS, DAY, catalogue, inDecks, cardsOf, review, preview, gap, recall, dayOf, dayEnd, queue, next, fromService, strength, met, ticket, spec };
 if (typeof module !== 'undefined') module.exports = api; else root.CARDS = api;
 })(typeof window !== 'undefined' ? window : globalThis);

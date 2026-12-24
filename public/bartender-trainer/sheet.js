@@ -83,7 +83,7 @@ const field = t.match(/^(glass(?:ware)?|ice|method|ingredients?|build|directions
     if (field && /^ice/i.test(field[1]) && !o.ice) o.ice = /^(none|no|n\/?a|-)\b/i.test(t) ? 'None' : /cube|ice|reg/i.test(t) ? 'Cubes' : '';
     if (field && !/^ing/i.test(field[1]) && !o.pours.length) { if (!o.method && !o.glass && !o.ice) o.left = field[0]; return { ...o, kind: 'serve' }; }
     if (!o.pours.length && !o.method && !o.glass && !o.ice && !o.garnish.length) { const q = all.split(/\s*,\s*/); if (garnishy(t)) return { ...o, kind: 'garnish', maybe: true, garnish: bits(t).map(deco) }; return { ...o, kind: 'text' }; }
-    // “Pear Martini” or “Old Fashioned” alone may be a name, not a glass
+    // “Apple Martini” or “Old Fashioned” alone may be a name, not a glass
     if (o.glass && !o.method && !o.ice && !o.pours.length && !/glass/i.test(t) && /^(martini|old[- ]fashioned|cocktail|spritz|champagne cocktail|highball|collins)$/i.test(t)) o.either = true;
   }
   return { ...o, kind: o.pours.length ? 'pour' : o.garnish.length && !o.method && !o.glass && !o.ice ? 'garnish' : 'serve' };
@@ -105,7 +105,7 @@ function read(input) {
     const l = rows[i], nx = rows[i + 1], full = d && d.pours.length > 0;
     if (l.head) { open(l.head); put(l); continue; }
     if (l.either && (!full || d.glass || l.gap)&& !(d && !full && !d.glass && !l.gap)) l.kind = 'text';
-    // “Ruby Leaf” reads like a garnish, but it starts a drink: the last one is complete and pours follow
+    // “Mint Leaf” reads like a garnish, but it starts a drink: the last one is complete and pours follow
     if (l.kind === 'garnish' && l.maybe && (!d || full && solid(nx) && (d.garnish.length || nx.kind === 'pour' && d.pours.length > 1 && (d.glass || d.method) || l.big && l.gap))) l.kind = 'text';
     if (l.kind === 'pour' && !d) continue; if (l.kind !== 'text') { if (d) put(l); continue; }
     const run = [l]; while (rows[i + run.length] && rows[i + run.length].kind === 'text' && !rows[i + run.length].head) run.push(rows[i + run.length]); const after = rows[i + run.length];
