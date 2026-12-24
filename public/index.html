@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thomas Sapienza | AI systems, games and apps | Sapienza Systems</title>
+<meta name="description" content="Thomas Sapienza is a scientist in Boston who builds AI systems, online games and apps, then tests whether they work. Play the projects, read the research, or print the one-page resume.">
+<link rel="canonical" href="https://www.sapienzasystems.com/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sapienza Systems">
+<meta property="og:title" content="I build things, then I try to break them.">
+<meta property="og:description" content="AI systems, online games and apps by Thomas Sapienza. Open one and try it.">
+<meta property="og:url" content="https://www.sapienzasystems.com/">
+<meta property="og:image" content="https://www.sapienzasystems.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The front page of Sapienza Systems, with a replay of a trained game bot">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d62b3">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to the projects</a>
+<header id="top">
+  <a class="brand" href="#top"><svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true"><path fill="#ffcb3d" d="M12 0l12 6.5-12 6.5L0 6.5z"/><path fill="#ff5a3c" d="M0 6.5L12 13v13L0 19.5z"/><path fill="#fff" d="M24 6.5L12 13v13l12-6.5z"/></svg>Sapienza Systems</a>
+  <nav aria-label="Main">
+    <a href="#projects">Projects</a><a href="#background">Career</a><a href="#research">Research</a><a class="cv" href="#resume">Resume</a>
+    <a class="hire" href="#hire">Hire me</a>
+  </nav>
+</header>
+
+<main>
+<div id="front">
+<section class="hero">
+  <div class="who">
+    <h1>I build things, then I try to break them.</h1>
+    <p>I’m Thomas Sapienza, a scientist in Boston who builds AI systems, online games and apps.</p>
+    <p class="want">I’m looking for a job in AI. I’m open to freelance projects too.</p>
+    <p class="go"><a href="#resume">One-page resume</a><a href="#hire">Hire me</a></p>
+  </div>
+  <div class="show">
+    <div id="fight-front"><figure class="watch">
+    <div class="bars"><div><span>Learner</span><i id="hp-me"></i><b id="hp-me-n">100</b></div><div><span>Hard bot</span><i id="hp-foe"></i><b id="hp-foe-n">100</b></div></div>
+    <canvas id="fight" role="img" aria-label="A recorded round between the learning bot and the hard bot, seen from above"></canvas>
+    <div class="stages" id="stages" role="group" aria-label="How much practice it has had">
+      <button type="button" data-f="random" data-say="Pressing buttons at random. That wins about 2 matches in 100." aria-pressed="false">No practice</button>
+      <button type="button" data-f="s30" data-say="After 9 hours of game time, 30 seconds on the computer. It wins about 28 matches in 100." aria-pressed="false">9 hours</button>
+      <button type="button" data-f="m2" data-say="After 36 hours of game time, about 2 minutes on the computer. It’s level with the hard bot." aria-pressed="false">36 hours</button>
+      <button type="button" data-f="trained" data-say="After 29 days of game time, half an hour on the computer. It wins 96 matches in 100." aria-pressed="true">29 days</button>
+    </div>
+    <div class="under"><button type="button" id="play">Play</button><p id="fight-said" role="status"></p></div>
+    <figcaption>One real round, replayed from above: same map, same weapons, same start. Only the practice changes. I took the first match of a fresh set, not the best one, so luck shows. The 9-hour bot happens to win this round, and the 36-hour one loses it.</figcaption>
+  </figure></div>
+    <p>The orange one is a bot I had trained to play my robot game. It learned by practice, and now it beats the game’s hard bot about 96% of the time. It has only fought other bots so far. <a href="#bot">How I tested it</a></p>
+  </div>
+</section>
+
+<section class="shelf" id="projects">
+  <h2>Open one and try it</h2>
+  <p class="lead">HouseList and the Bartender Trainer came out of <a href="#restaurants">my 17 years in restaurants</a>.</p>
+  <ul>
+    <li class="big"><a href="https://garden.valtaragame.com"><img src="img/coffee-tile.jpg" width="960" height="540" loading="lazy" alt="A toy city at night, with AI players standing in a stadium"></a><h3>The Coffee Table</h3><p><b>For questions worth more than one answer.</b> Claude, ChatGPT and Grok compete on the same job in a toy city, and blind scoring picks the winner.</p><a class="open" href="https://garden.valtaragame.com">Watch them compete</a></li>
+    <li class="big"><a href="https://project-bound.fly.dev"><img src="img/valtara.jpg" width="960" height="540" loading="lazy" alt="VALTARA’s start screen: a robot pilot in a glowing ring"></a><h3>VALTARA</h3><p><b>For anyone with a browser.</b> An online robot shooter. Click the link and you’re in a fight, with no download and no signup.</p><a class="open" href="https://project-bound.fly.dev">Play it now</a></li>
+    <li class="small"><a href="https://philosophercouncil.net/debate"><img src="img/council.jpg" width="960" height="540" loading="lazy" alt="The debate page, Socrates against Nietzsche"></a><h3>Council of Philosophers</h3><p><b>For a second opinion.</b> Ask fifty AI philosophers a question, or make two of them debate it.</p><a class="open" href="https://philosophercouncil.net/debate">Start a debate</a></li>
+    <li class="small"><a href="https://sapientempires.com/leaders"><img src="img/sapient-empires.jpg" width="960" height="540" loading="lazy" alt="A dark battlefield with one lit camp"></a><h3>Sapient Empires</h3><p><b>For people who like strategy.</b> Describe a leader in up to 90 words. Your civilization plays the whole match on them.</p><a class="open" href="https://sapientempires.com/leaders">Create your leader</a></li>
+    <li class="small"><a href="https://houselist-demo.vercel.app"><img src="img/houselist.jpg" width="960" height="540" loading="lazy" alt="HouseList’s manager dashboard with sample numbers"></a><h3>HouseList</h3><p><b>For restaurants that forget their regulars.</b> Guests join with one scan. Staff see who’s back, what they like, and what to do next. This is a demo with sample guests.</p><a class="open" href="https://houselist-demo.vercel.app">Try the demo</a></li>
+    <li class="small"><a href="https://bartender-trainer.replit.app/training"><img src="img/bartender-trainer.jpg" width="960" height="540" loading="lazy" alt="The Bartender Trainer’s start screen"></a><h3>Bartender Trainer</h3><p><b>For new bartenders.</b> Drink tickets come in against a clock, so the mistakes happen before a shift.</p><a class="open" href="https://bartender-trainer.replit.app/training">Take a shift</a></li>
+  </ul>
+  <p class="go"><a href="#hire">Tell me what you need built</a><a href="#all">More projects</a></p>
+</section>
+
+<section class="check">
+  <h2>I also check whether AI is right</h2>
+  <div>
+    <p>I had AI judges review 37 of my film decisions, and they agreed with me on every one. Then I took their instructions away, and they still agreed on almost all of them. The perfect score had come from how I worded the cases, so I threw it out.</p>
+    <p>I decide what gets built and what gets sent back. Claude writes most of the code.</p>
+    <p class="go"><a href="#research">Read the research</a></p>
+  </div>
+</section>
+
+<section class="back" id="background">
+  <div>
+    <h2>By day I’m a scientist</h2>
+    <p>I’ve spent six years at a company that makes synthetic strands of DNA and RNA for medicines. I started on the production floor. Now I’m the technical lead on some of its client programs.</p>
+    <p class="go"><a href="#resume">One-page resume</a></p>
+  </div>
+  <ol>
+    <li><b>2022 to now</b><div><h3>Process Development Scientist I</h3><p>Helped raise product purity by about 4 points. Led three scientists through the first four campaigns of a new personalized medicine suite.</p></div></li>
+    <li><b>2020 to 2022</b><div><h3>Technician, then Senior Research Associate</h3><p>Promoted within four months of starting. Went on to run hundreds of experiments.</p></div></li>
+    <li><b>2016 to 2020</b><div><h3>Chemistry instructor, MCPHS University</h3><p>Taught labs and review sessions. BS in Chemistry, 2017, plus graduate coursework.</p></div></li>
+  </ol>
+</section>
+
+<section class="bar-job" id="restaurants">
+  <div>
+    <h2>On weekends I’m behind a bar</h2>
+    <p>I’ve worked in restaurants for 17 years, the last 11 in high-end Boston ones. The biggest thing it taught me is customer service: work out what someone needs, get it right while the room is full, and fix it fast when it goes wrong.</p>
+    <p>That’s how I want to treat the people who use what I build.</p>
+  </div>
+  <div>
+    <h3 id="ladder">The jobs I worked my way up through</h3>
+    <ol aria-labelledby="ladder"><li>Busboy</li><li>Dishwasher</li><li>Prep cook</li><li>Line cook</li><li>Host</li><li>Barback</li><li>Bartender</li></ol>
+  </div>
+  <dl>
+    <div><dt>Looking after people</dt><dd>I tended bar at Stephanie’s on Newbury from 2015 to 2020, and I’ve been at the Lenox Hotel since 2021. I built up regulars by knowing the food, the drinks and people’s allergies.</dd></div>
+    <div><dt>Picking up the next job</dt><dd>At my first pub I’d wash dishes one shift and cook on the line the next. I covered whatever the night needed.</dd></div>
+    <div><dt>Doing it all at once</dt><dd>I worked in restaurants the whole way through college. I also earned an EMT certification and worked nights watching over patients at a Boston hospital.</dd></div>
+  </dl>
+</section>
+
+<section class="city" id="city" aria-label="Type an idea and see it built">
+  <div class="sun" id="sun" aria-hidden="true"></div>
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="intro">
+    <h2>Got something you want built?</h2>
+    <p>Every building here is one of my projects. Type yours and the crew will put it up on the empty lot.</p>
+    <form id="idea-form">
+      <label for="idea">Your idea</label>
+      <input id="idea" type="text" maxlength="60" autocomplete="off" placeholder="A booking app for my barbershop">
+      <button type="submit">Build it</button>
+    </form>
+    <p class="try">Or try <button type="button">a game about pirates</button> <button type="button">a robot that answers my email</button></p>
+  </div>
+  <div class="signs" id="signs" role="group" aria-label="Visit a building"></div>
+  <article class="card" id="card" aria-live="polite" hidden></article>
+</section>
+
+<section class="lot" id="hire">
+  <div class="pitch">
+    <h2>Hire me</h2>
+    <p><b>For a job.</b> I want to work on AI: building it into products, testing whether it’s right, or training it.</p>
+    <p><b>For a project.</b> I build games, apps, websites and tools that take a boring job off your hands. Tell me what you need in a sentence or two and I’ll tell you what I’d build first.</p>
+    <p class="go"><a href="mailto:TSapienza03@gmail.com">Email me</a><a href="#resume">Resume</a><a href="https://github.com/TSappp">GitHub</a></p>
+  </div>
+  <form id="form">
+    <fieldset><legend>It’s about</legend>
+      <label><input type="radio" name="kind" id="k0" value="a job" checked><span>A job</span></label>
+      <label><input type="radio" name="kind" id="k1" value="a game"><span>A game</span></label>
+      <label><input type="radio" name="kind" id="k2" value="an app or website"><span>An app or website</span></label>
+      <label><input type="radio" name="kind" id="k3" value="an AI system"><span>An AI system</span></label>
+    </fieldset>
+    <label for="msg">Message</label>
+    <textarea id="msg" rows="5"></textarea>
+    <button type="submit">Open it as an email</button>
+    <p id="sent" role="status">This fills in an email for you to check and send.</p>
+  </form>
+</section>
+</div>
+
+<div id="deep">
+<section class="top" id="research">
+  <h1>The research</h1>
+  <p>Five things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
+  <p>On everything here, I decide what gets built and what gets sent back. Claude writes most of the code.</p>
+  <ul>
+    <li><a href="#bot">A bot that learned my game by practice</a> It beats the hard bot about 96% of the time.</li>
+    <li><a href="#judges">AI judges with a perfect score</a> The score turned out to mean nothing.</li>
+    <li><a href="#film">Predicting which film edits I’d keep</a> No model reliably beat a plain average.</li>
+    <li><a href="#money">A spending limit with a hole in it</a> Ten calls at once got past it.</li>
+    <li><a href="#netcode">Making an online game feel instant</a> You can play with the delay yourself.</li>
+  </ul>
+</section>
+<section class="case bot" id="bot">
+  <div class="text">
+    <h2>I let a bot teach itself VALTARA. It learned to stop getting hit.</h2>
+    <p>My game already had opponents with hand-written rules. I wanted to know if a program could learn the same fight from practice alone. So I had one built with reinforcement learning, PPO in PyTorch. Ten times a second it gets numbers a player could work out from the screen: health, distance, walls, the arena’s edge, the five nearest shots. It never gets the opponent’s cooldowns. Then it picks a direction and a button. Winning a round earns a point. Keeping more health than the other side earns a little.</p>
+    <p>The test was locked before any training: which matches count, what would count as beating the hard bot, and that every run gets reported, good or bad. Two maps and two fighting styles stayed out of practice completely.</p>
+    <p>It was trained three times from different random starts. All three beat the hard bot, winning about 96% of 1,600 matches each. A second hard bot in the same seat wins half. On the two maps they had never seen, they won just as often. Each one practiced for 29 days of game time. The simulator got through that in about half an hour.</p>
+    <p>It deals about as much damage as the hard bot does. It just takes less than half as much. Its weak spot is the rail gun: it wins 77% with that one. The hard bot wins 28% with it.</p>
+    <p class="note">Every opponent here is a program. It hasn’t played a person yet, and some of its edge may come from habits only a scripted bot has.</p>
+  </div>
+  <div id="fight-deep"></div>
+  <div class="scroll"><table class="scores"><caption>How often it won<small>Three bots trained from different random starts. 1,600 matches each per row, 400 for the unseen maps. Give or take 1 point, or 2 for the unseen maps.</small></caption><thead><tr><th scope="col">Opponent</th><th scope="col">Bot 1</th><th scope="col">Bot 2</th><th scope="col">Bot 3</th></tr></thead><tbody><tr><th scope="row">Easy bot</th><td>99.9%</td><td>99.9%</td><td>99.9%</td></tr><tr><th scope="row">Normal bot</th><td>99.8%</td><td>99.8%</td><td>99.6%</td></tr><tr><th scope="row">Hard bot</th><td>96.1%</td><td>95.8%</td><td>95.9%</td></tr><tr><th scope="row">Hard bot on the two unseen maps</th><td>96.5%</td><td>95.8%</td><td>96.8%</td></tr><tr><th scope="row">Unseen aggressive style</th><td>96.2%</td><td>96.3%</td><td>96.8%</td></tr><tr><th scope="row">Unseen careful style</th><td>95.5%</td><td>95.6%</td><td>95.1%</td></tr></tbody></table></div>
+  <dl class="facts wide">
+    <div><dt>Can I explain what it does?</dt><dd>Partly. A small decision tree, four questions deep, picks the same button about 85% of the time on matches the tree never saw. Always guessing “press nothing” would get about 56%. For which way it moves, a tree that size gets 66 to 73%.</dd></div>
+    <div><dt>What it leans on</dt><dd>Two things. Hiding the arena’s edge costs it 22 to 26 wins in 100. Hiding incoming shots costs 13 to 17. Hiding anything else, one group at a time, cost 4 or less. It never trained with missing inputs, so take these as a rough guide.</dd></div>
+    <div><dt>What the simulator already told me</dt><dd>Before this I ran 52,800 matches between scripted bots to see which weapons are too strong. A first pass flagged 43 of 300 checks. I haven’t run the confirming pass, so I haven’t changed the game.</dd></div>
+  </dl>
+</section>
+
+<section class="case judges" id="judges">
+  <div class="text">
+    <h2>My AI judges scored 100%. Then I took their instructions away.</h2>
+    <p>I make short films inside VALTARA, and AI critics review every cut. To see if I could trust them, I had them judge decisions I’d already made, using a scorecard of my rules. They matched me on every case I’d held back. I took that as proof that the scorecard worked.</p>
+    <p>Then I ran the check I’d skipped: the same cases with no scorecard and no rules. One model still matched me on 35 of 37 and the other on 36. The answers were in how I’d written the cases. I had described each problem so plainly that any judge would catch it.</p>
+    <p>So that perfect score says nothing about the scorecard. The next test has to use the raw scenes, before and after, and the run with no instructions goes first.</p>
+    <p>Songs were different, because the judges got the real lyrics. All three put one I’d rejected first and failed the one I love. I pick songs by listening now.</p>
+  </div>
+  <figure class="songs">
+    <table>
+      <caption>Matches with my own decisions, out of 37</caption>
+      <thead><tr><th scope="col">What the judges were given</th><th scope="col">Model A</th><th scope="col">Model B</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">The full scorecard</th><td>37</td><td>37</td></tr>
+        <tr><th scope="row">The scorecard, minus lines that gave cases away</th><td>37</td><td>37</td></tr>
+        <tr><th scope="row">Only its 12 row titles</th><td>37</td><td>37</td></tr>
+        <tr class="off"><th scope="row">Nothing at all</th><td>35</td><td>36</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Two Claude models, five separate judges each, majority vote. Six more cases turned out to be quoted inside the scorecard itself, so I scored those apart.</p>
+    <table class="tight">
+      <caption>Same songs, two verdicts</caption>
+      <thead><tr><th scope="col">Song</th><th scope="col">Me</th><th scope="col">All three judges</th></tr></thead>
+      <tbody>
+        <tr class="off"><th scope="row">Let ’Em Have the Night</th><td><b class="yes">Loved it</b></td><td><b class="no">Fail</b> 3rd or 4th</td></tr>
+        <tr class="off"><th scope="row">Somebody’s Kids</th><td><b class="no">Rejected</b></td><td><b class="yes">Pass</b> 1st</td></tr>
+        <tr><th scope="row">Then It’s Us</th><td><b class="no">Rejected</b></td><td><b class="no">Fail</b> 2nd</td></tr>
+        <tr><th scope="row">Exact Change</th><td><b class="no">Rejected</b></td><td><b class="no">Fail</b> 3rd or 4th</td></tr>
+      </tbody>
+    </table>
+  </figure>
+</section>
+
+<section class="case film" id="film">
+  <div class="text">
+    <h2>No model reliably beat a plain average, so I shipped nothing</h2>
+    <p>I also wanted to know if a model could predict which changes to a film I’d keep. That would tell me what to try first. I had 301 labelled changes from 14 films.</p>
+    <p>Changes to one film share a story and a cast, so a random split would leak. Each test hides a whole film. The newest film, with 80 changes, stayed out of training and model choice completely.</p>
+    <p>The rule in the code: keep the simple pooled rate unless something fancier beats it in 80% of resamples. Boosted trees managed 52%. Then the pooled rate had to beat always guessing the average, and it didn’t. The 90% range on the difference runs from 0.033 better to 0.057 worse, so I shipped nothing.</p>
+    <p>On the newest film the average did badly, and the pooled rate and my hand-written rule both beat it. I had kept 67% of changes on the others, and 19% on this one. That film was rewritten almost from scratch more than once, and a change that gets rewritten counts as not kept. My best guess is that the labels partly measure how settled a film is. I haven’t tested that yet, and one film isn’t enough to promote anything.</p>
+  </div>
+  <figure class="chart">
+    <figcaption><b>Prediction error on films the model never saw</b><br>Brier score, lower is better. Python, scikit-learn, networkx and SQLite.</figcaption>
+    <table class="two">
+      <thead><tr><td></td><th scope="col">13 films, one hidden at a time<br><small>221 changes</small></th><th scope="col">The newest film<br><small>80 changes</small></th></tr></thead>
+      <tbody>
+      <tr><th scope="row">Plain average</th><td><i class="best" style="--v:.232"></i><span>0.232</span></td><td><i style="--v:.385"></i><span>0.385</span></td></tr>
+      <tr><th scope="row">Boosted trees</th><td><i style="--v:.256"></i><span>0.256</span></td><td><i style="--v:.392"></i><span>0.392</span></td></tr>
+      <tr><th scope="row">Pooled rate per type of change</th><td><i style="--v:.257"></i><span>0.257</span></td><td><i style="--v:.256"></i><span>0.256</span></td></tr>
+      <tr><th scope="row">Logistic regression</th><td><i style="--v:.272"></i><span>0.272</span></td><td><i style="--v:.534"></i><span>0.534</span></td></tr>
+      <tr><th scope="row">Hand-written rule</th><td><i style="--v:.286"></i><span>0.286</span></td><td><i class="best" style="--v:.234"></i><span>0.234</span></td></tr>
+    </tbody></table>
+  </figure>
+  <details class="more"><summary>How the test was set up, and what I didn’t train</summary>
+  <dl class="facts wide">
+    <div><dt>What the model may see</dt><dd>Only what’s known before a change is judged. A test fails if a later score or my verdict gets into the inputs.</dd></div>
+    <div><dt>What it takes to ship</dt><dd>Every version is stored with its data version, inputs, settings and results. A new one has to beat the average to be promoted, and going back is one command. Version 8 hasn’t earned it.</dd></div>
+    <div><dt>What the labels miss</dt><dd>I wrote down 148 approvals and only 26 rejections. The rest come from what survived later edits, so the target is closer to “will it last” than “is it good”.</dd></div>
+    <div><dt>Scripts as graphs</dt><dd>Each script becomes a graph of who knows what and what causes what, then rules look for holes. On one script of 251 nodes, 3 of 37 warnings were real. That’s 8%, so it’s a list of places to look and nothing more.</dd></div>
+    <div><dt>What it says and how sure</dt><dd>Retiming a shot lasted most often: 74%, with an 80% range of 60 to 87. Rewriting a single line lasted least: 36%, range 25 to 47.</dd></div>
+    <div><dt>What I didn’t train, and why</dt><dd>A graph network: I had a handful of graphs and no labels, so it would have memorised them. A learned policy for picking edits: nobody recorded the odds of past choices, so I couldn’t test one against history. New experiments record them.</dd></div>
+  </dl></details>
+</section>
+
+<section class="case money" id="money">
+  <div class="text">
+    <h2>My $2 spending limit had a hole in it</h2>
+    <p>The Coffee Table lets Claude, ChatGPT and Grok compete for jobs on paid APIs. Each has a daily limit. The first version checked the total, then made the call. Send ten calls at the same moment and every one sees room.</p>
+    <p>Now each call sets aside the most it could cost before it’s sent. If that doesn’t fit, it’s never sent. If a call times out and nobody can say what it cost, the full amount counts. The limit may stop an AI too early, and that’s the side I want it to miss on.</p>
+    <p>It’s only as good as the guess at “most”. That guess counts two bytes a token when ordinary text runs three or four, includes tools, pictures and hidden thinking, and assumes the longest answer allowed. Very unusual text could still beat it.</p>
+    <p class="go"><a href="https://garden.valtaragame.com">Open The Coffee Table</a></p>
+  </div>
+  <figure class="race" id="race">
+    <div class="meter"><div id="bars" role="img" aria-label="Spending against a two dollar limit"></div><i><span>$2 limit</span></i></div>
+    <p id="spent" role="status">Ten calls, $0.30 each, at the same moment.</p>
+    <div class="pair"><button type="button" id="naive">Check, then call</button><button type="button" id="safe">Set aside first</button></div>
+<pre tabindex="0" aria-label="Code from the fix"><code>const hold = purse.hold(most);
+if (!hold) throw new OverLimit(most);
+let r: T;
+try { r = await call(); }
+catch (e) {
+  if (notBilled(e)) hold.release();
+  else hold.keep();   // unknown: count all of it
+  …
+}</code></pre>
+    <figcaption>From <code>server/paid.ts</code>. The test fires ten overlapping calls and fails if the total passes $2. All 38 spending tests passed on 23 December 2026.</figcaption>
+  </figure>
+</section>
+
+<section class="case first" id="netcode">
+  <div class="text">
+    <h2>VALTARA had to feel instant over a bad connection</h2>
+    <p>It’s an online arena shooter that runs in a browser tab. The server has the final say on every hit, so editing your own copy can’t give you extra health or damage. The cost is that your move takes a full round trip to be confirmed.</p>
+    <p>So your browser runs the same simulation as the server and moves you right away. When the server’s answer comes back, the game rewinds to it, replays every input the server hasn’t seen yet, and blends away the difference. The demo here is a small version of the same idea, written for this page.</p>
+    <p class="go"><a href="https://project-bound.fly.dev">Play it now</a></p>
+  </div>
+  <div>
+    <figure class="lab" id="net">
+    <canvas id="arena" tabindex="0" role="application" aria-label="Netcode demo. Use the arrow keys or drag to move the pilot." aria-describedby="netcap"></canvas>
+    <div class="controls">
+      <label class="range">Round trip <output id="ms">240 ms</output><input id="lag" type="range" min="0" max="500" step="20" value="240"></label>
+      <label class="switch"><input id="predict" type="checkbox" checked><span></span>Prediction</label>
+      <button type="button" id="shove">Shove me</button>
+    </div>
+    <figcaption id="netcap"><b id="readout">Drag, or use the arrow keys.</b> The solid pilot is what you see. The outline is where the last server update put you. Turn prediction off to feel the lag it hides.</figcaption>
+  </figure>
+  <dl class="facts">
+    <div><dt>Decision</dt><dd>One simulation, shared by server, browser and offline play. Randomness is seeded, so the same inputs give the same match.</dd></div>
+    <div><dt>What it cost</dt><dd>Hit pauses and screen shake can’t touch the simulation. They have to be drawn on top, or the two sides drift apart.</dd></div>
+    <div><dt>How I know</dt><dd>One test replays a pilot from a server update and requires an exact match. 64 simulation and network tests passed on 23 December 2026.</dd></div>
+    <div><dt>Built with</dt><dd>TypeScript, a small WebGL2 renderer, Node and WebSockets. The server runs at 60 steps a second and sends 30 updates.</dd></div>
+  </dl>
+  </div>
+</section>
+
+<section class="wrong" id="wrong">
+  <h2>What I got wrong</h2>
+  <ul>
+    <li><h3>I let the writer mark its own homework</h3><p>At first, the AI that fixed a script also scored the fix. The numbers climbed and the films didn’t. That’s how a 9.9 turned out to be a 4.</p></li>
+    <li><h3>I fixed one case and broke the next</h3><p>One judging rule went in to correct a single miss on the practice set. It made the song test worse, so I took it out. A new rule now needs new cases to prove itself, because the old ones have been used.</p></li>
+    <li><h3>I let a correct warning get waved through</h3><p>My script checker flagged a character with no reason to leave. The AI reviewing the flags marked it as intended. A second AI, without the checker, found the same gap, and four AI judges preferred its fix. A warning about a main character’s big choice now gets tested, not dismissed.</p></li>
+  </ul>
+</section>
+
+<section class="all" id="all">
+  <h2>More projects, and how finished they are</h2>
+  <ul id="rest"></ul>
+</section>
+<p class="part"><a href="#top">Back to the front page</a> <a href="#resume">One-page resume</a> <a href="#hire">Hire me</a></p>
+</div>
+</main>
+<section class="sheet" id="resume" aria-labelledby="cv">
+  <div class="bar"><a href="#top">Back to the site</a><button type="button" id="print">Print or save as PDF</button></div>
+  <article>
+    <h1 id="cv">Thomas Sapienza</h1>
+    <p class="line">Applied AI and software. Boston, MA. <a href="mailto:TSapienza03@gmail.com">TSapienza03@gmail.com</a> <a href="https://sapienzasystems.com">sapienzasystems.com</a> <a href="https://github.com/TSappp">github.com/TSappp</a></p>
+    <p>Builder of AI systems, online games and web apps, with six years in regulated drug manufacturing, now as a scientist. I set the design, the tests and the bar for shipping, and use AI coding tools to write most of the code. I test software the way I run experiments, with pass rules set in advance.</p>
+    <h2>Skills</h2>
+    <p><b>AI and machine learning:</b> LLM integration, multi-agent workflows, AI evaluation, reinforcement learning (PPO), explaining models with input hiding and decision trees, PyTorch, scikit-learn.</p>
+    <p><b>Software:</b> TypeScript, Python, Node.js, Next.js, WebSockets, WebGL2, SQLite, Git, Vercel, Fly.io.</p>
+    <p><b>Practice:</b> automated testing, simulation, designed experiments, root-cause investigation, technical writing.</p>
+    <h2>Selected projects</h2>
+    <p><b>Learning bot (December 2026).</b> Directed a project where a bot learned VALTARA by practice (PPO, PyTorch). Each of three training runs won about 96% of 1,600 final matches against the game’s hard scripted bot, and did as well on two maps it had never seen. Rules fixed before training.</p>
+    <p><b>AI judge test (December 2026).</b> My scorecard had AI judges matching me on 37 of 37 cases. With no instructions at all they still matched 35 and 36, so the score came from how the cases were worded.</p>
+    <p><b>Film prediction study.</b> Tested whether models could predict which film edits I’d keep, using 301 labeled changes and hiding whole films. None reliably beat a simple average, so none shipped.</p>
+    <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task. It reserves each call’s estimated cost up front, so simultaneous calls don’t overspend.</p>
+    <p><b>VALTARA.</b> Real-time multiplayer browser game. The server decides every hit, and each browser predicts movement to hide delay. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
+    <p><b>Council of Philosophers.</b> Debate and advice app with 50 AI personas. <a href="https://philosophercouncil.net">philosophercouncil.net</a></p>
+    <p><b>Sapient Empires.</b> Live strategy game where a leader you describe in 90 words plays the whole match. <a href="https://sapientempires.com">sapientempires.com</a></p>
+    <p><b>HouseList and Bartender Trainer.</b> A guest loyalty dashboard and a drink-ticket training game for restaurants. <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
+    <h2>Experience</h2>
+    <h3>Process Development Scientist I <span>Fall 2022 to present</span></h3>
+    <p class="where">Oligonucleotide drug manufacturer, Massachusetts (joined November 2020)</p>
+    <ul>
+      <li>Technical lead on selected client programs, from lab work and weekly updates to final reports.</li>
+      <li>Used designed experiments and manufacturing data to support a change that improved product purity by about 4 percentage points without measurable loss.</li>
+      <li>Led the investigation that traced a manufacturing discrepancy to an input concentration.</li>
+      <li>Helped set up a personalized medicine suite and led its three-scientist team for the first four campaigns.</li>
+      <li>Prototyped a PDF-to-Excel tool for analytical reports to cut manual transcription.</li>
+    </ul>
+    <h3>Senior Research Associate, Process Development <span>December 2021 to fall 2022</span></h3>
+    <ul><li>Ran and analyzed hundreds of experiments across every stage of production.</li></ul>
+    <h3>Manufacturing Technician I and II <span>November 2020 to December 2021</span></h3>
+    <ul><li>Promoted within four months. Informal floor lead for about 7 of 14 technicians.</li></ul>
+    <h3>Chemistry instructor roles, MCPHS University <span>2016 to 2020</span></h3>
+    <ul><li>Taught organic chemistry and spectroscopy labs, and ran two review sessions a week for 30 to 40 students.</li></ul>
+    <h3>Bartender, Boston restaurants <span>2015 to present</span></h3>
+    <ul><li>17 years in restaurants, from busboy up, alongside college, teaching and lab work. Now at the Lenox Hotel.</li></ul>
+    <h2>Education</h2>
+    <p>BS in Chemistry, MCPHS University, May 2017. Graduate coursework in Pharmaceutical Chemistry.</p>
+  </article>
+</section>
+
+<footer><span>Sapienza Systems</span><a href="#top">Back to the top</a></footer>
+<script type="module" src="page.js"></script>
+<script type="module" src="net.js"></script>
+<script type="module" src="fight.js"></script>
+</body>
+</html>
