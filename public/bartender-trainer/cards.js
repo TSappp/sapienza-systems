@@ -11,7 +11,8 @@ const facets = d => ({ family: E.familyOf(d), spirits: E.spiritsOf(d), style: st
 // menus: [{id, name, year, classic, drinks}]. The current menu decides what is new and what is old.
 function catalogue(menus, currentId, mine = {}) {
   const cur = menus.find(m => m.id === currentId) || menus.filter(m => !m.classic).sort((a, b) => b.year - a.year)[0] || menus[0], out = new Map(); if (!cur) return [];
-  const others = menus.filter(m => m !== cur && !m.classic).sort((a, b) => b.year - a.year), before = others.filter(m => m.year < cur.year);
+  // A printed menu has no amounts, so it never counts as an earlier recipe, and a measured recipe of the same drink always comes first.
+  const others = menus.filter(m => m !== cur && !m.classic && !m.printed).sort((a, b) => b.year - a.year), printed = menus.filter(m => m !== cur && !m.classic && m.printed).sort((a, b) => b.year - a.year), before = others.filter(m => m.year < cur.year);
   const add = (d, m, status) => { const x = { key: d.id, d, menu: m.id, menus: [m.id], menuName: m.name, status, ...facets(d) }; out.set(d.id, x); return x; };
   for (const d of cur.drinks) {
     const past = before.map(m => ({ m, d: m.drinks.find(x => x.id === d.id) })).find(x => x.d), x = add(d, cur, cur.classic ? 'classic' : past ? 'same' : 'new');
@@ -19,6 +20,7 @@ function catalogue(menus, currentId, mine = {}) {
   }
   for (const m of others) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'old'); }
   for (const m of menus) if (m.classic && m !== cur) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'classic'); }
+  for (const m of printed) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'old'); }
   for (const x of out.values()) if (mine[x.key]) x.status = mine[x.key];
   return [...out.values()];
 }

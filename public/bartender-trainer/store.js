@@ -79,7 +79,7 @@ async function unlock(password) {
 async function recheck() {
   if (!keys().length) return; try { const r = await ask({ tokens: Object.fromEntries(keys().map(l => [l.id, S.open[l.id].token])) }); if (!r.ok) return; const v = await r.json(), shut = v.shut || []; for (const id of shut) delete S.open[id]; take(v.open || []); if (shut.length) tell(true); } catch {}
 }
-const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: parsed(id, all[id]) })).sort((a, b) => (a.classic - b.classic) || b.year - a.year); };
+const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, printed: !!all[id].printed, own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: parsed(id, all[id]) })).sort((a, b) => (a.classic - b.classic) || b.year - a.year); };
 const current = () => { const m = menus(); return m.find(x => x.id === S.current) || m.find(x => !x.classic) || m[0]; };
 let cat = null, sig = '';
 const catalogue = () => { const s = JSON.stringify([keys().map(l => S.open[l.id].token), S.current, S.mine, Object.keys(S.menus).map(k => [k, S.menus[k].at])]); if (!cat || s !== sig) { sig = s; cat = C.catalogue(menus(), current().id, S.mine); } return cat; };

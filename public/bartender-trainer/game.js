@@ -79,7 +79,7 @@ function ticketBody() {
 }
 function refresh(anim = true) {
   G.orders.forEach((o, i) => { views[i].set(o.b, anim); const m = $$('.mat')[i]; m.classList.toggle('on', i === G.cur); m.classList.toggle('empty', !o.b.glass); m.classList.toggle('done', !!(o.b.method || !o.x.d.method) && !!o.b.pours.length && !!o.b.glass); $('.spot', m).setAttribute('aria-pressed', i === G.cur); $('.spot', m).setAttribute('aria-label', `${o.x.d.name}: ${o.b.glass ? o.b.glass + ' glass, ' + (o.b.pours.length || 'no') + ' pours' : 'no glass yet'}`); });
-  ticketBody(); inside(); marks(); const live = { ...G, orders: undefined }; T.S.live = G.mode === 'service' ? { at: Date.now(), g: { no: G.no, right: G.right, total: G.total, served: G.served, perfect: G.perfect, streak: G.streak, best: G.best, tickets: G.tickets, misses: G.misses, left: G.left, spent: G.spent, cur: G.cur, reaches: G.reaches, log: G.log }, per: G.per, pace: G.pace, pool: G.pool.map(x => x.key), orders: G.orders.map(o => ({ key: o.x.key, b: o.b, peek: o.peek })) } : null; T.save();
+  ticketBody(); inside(); marks(); if (G.hand && $('#hand').dataset.m !== String(E.measured(cur().x.d))) hand(); const live = { ...G, orders: undefined }; T.S.live = G.mode === 'service' ? { at: Date.now(), g: { no: G.no, right: G.right, total: G.total, served: G.served, perfect: G.perfect, streak: G.streak, best: G.best, tickets: G.tickets, misses: G.misses, left: G.left, spent: G.spent, cur: G.cur, reaches: G.reaches, log: G.log }, per: G.per, pace: G.pace, pool: G.pool.map(x => x.key), orders: G.orders.map(o => ({ key: o.x.key, b: o.b, peek: o.peek })) } : null; T.save();
 }
 function inside() {
   const o = cur(), b = o.b, chip = (t, act, v, c) => `<button class="chip" data-g="${act}" data-v="${esc(v)}" aria-label="Take out ${esc(t)}">${c ? `<i style="background:${c}"></i>` : ''}${esc(t)}<span aria-hidden="true">×</span></button>`;
@@ -88,8 +88,8 @@ function inside() {
   $('#inglass').innerHTML = rp + (has ? [b.glass && chip(b.glass, 'un', 'glass'), b.ice && chip(b.ice === 'None' ? 'No ice' : b.ice, 'un', 'ice'), ...b.pours.map((l, i) => chip(`${E.pour(l)} ${l.name}`, 'unpour', i, D.colour(l))), b.method && chip(METHOD_ART(b.method)[1], 'un', 'method'), ...b.garnish.map(g => chip(g, 'ungarnish', g))].filter(Boolean).join('') + (b.pours.length > 1 ? '<button class="chip dump" data-g="dump">Dump it</button>' : '') : `<p>${G.orders.length > 1 ? 'Line up all your glasses first, then build.' : 'Start with the glass.'}</p>`);
 }
 function hand() {
-  const h = $('#hand'), b = G.hand; if (!b) { h.className = 'hand idle'; h.innerHTML = `<p>Pick up a bottle, then tap how much. It stays in your hand, so you can pour it into the next glass too.</p>`; return; }
-  const us = E.unitsFor(b), num = us.filter(u => AMOUNTS[u]), wd = us.filter(u => WORD[u]); let n = 0;
+  const h = $('#hand'), b = G.hand, o = cur(), full = !o || E.measured(o.x.d); h.dataset.m = full; if (!b) { h.className = 'hand idle'; h.innerHTML = `<p>Pick up a bottle, then tap how much. It stays in your hand, so you can pour it into the next glass too.</p>`; return; }
+  const us = full ? E.unitsFor(b) : ['add'], num = us.filter(u => AMOUNTS[u]), wd = us.filter(u => WORD[u]); let n = 0;
   h.className = 'hand'; h.innerHTML = `<div class="held">${D.bottle(b, true)}<b>${esc(b.name)}</b></div><div class="pours">${num.map((u, i) => `<div class="unit" role="group" aria-label="${u}">${i || num.length > 1 || u !== 'oz' ? `<small>${{ oz: 'oz', dash: 'dashes', drop: 'drops', leaves: 'leaves', slices: 'slices', barspoon: 'barspoons' }[u]}</small>` : ''}${amounts(u).map(a => `<button data-g="pour" data-u="${u}" data-v="${a}"${n++ < 9 ? ` title="Key ${n}"` : ''} aria-label="${E.pour({ unit: u, amount: a })}">${E.nice(a)}</button>`).join('')}</div>`).join('')}${wd.length ? `<div class="unit words">${wd.map(u => `<button data-g="pour" data-u="${u}">${WORD[u]}</button>`).join('')}</div>` : ''}</div><button class="down" data-g="down" aria-label="Put the bottle back">×</button>`;
 }
 
@@ -115,13 +115,13 @@ function act(a, v, btn) {
   const o = cur(); if (!G || (G.paused && !['next', 'finish', 'again', 'after'].includes(a))) return;
   if (a === 'glass') { const i = G.cur; o.b.glass = v; SOUND('glass'); const e = G.orders.findIndex((x, j) => j > i && !x.b.glass), f = e < 0 ? G.orders.findIndex(x => !x.b.glass) : e; refresh(); const m = $$('.gv')[i]; !CALM && m.animate([{ transform: 'translateY(-22px)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 190, easing: 'ease-in' }); if (f >= 0) { G.cur = f; refresh(); } else { if (G.orders.length > 1 && G.orders.every(x => !x.b.pours.length)) G.cur = 0; if (G.tab === 'glass') { G.tab = 'ice'; } refresh(); } }
   else if (a === 'ice') { o.b.ice = v; SOUND(v === 'None' ? 'tap' : 'ice'); refresh(); }
-  else if (a === 'method') { o.b.method = v; o.b.mixed = o.b.pours.filter(l => E.ozOf(l) > 0 && l.unit !== 'top').length; SOUND(/stir/i.test(v) ? 'stir' : /shake/i.test(v) ? 'shake' : 'stir'); if (o.b.glass) mixFx(v, G.cur); refresh(); }
+  else if (a === 'method') { o.b.method = v; o.b.mixed = o.b.pours.filter(l => E.volOf(l) > 0 && l.unit !== 'top').length; SOUND(/stir/i.test(v) ? 'stir' : /shake/i.test(v) ? 'shake' : 'stir'); if (o.b.glass) mixFx(v, G.cur); refresh(); }
   else if (a === 'garnish') { const i = o.b.garnish.indexOf(v); if (i < 0) o.b.garnish.push(v); else o.b.garnish.splice(i, 1); SOUND('garnish'); refresh(); }
   else if (a === 'bottle') { const b = G.station[btn.dataset.shelf].find(x => x.name === v); if (G.hand && G.hand.name === v) { G.hand = null; } else { G.hand = b; G.reaches++; } SOUND('bottle'); hand(); marks(); }
   else if (a === 'down') { G.hand = null; hand(); marks(); }
   else if (a === 'pour') { const b = G.hand; if (!b) return; const u = btn.dataset.u, l = { name: b.name, shelf: b.shelf, unit: u, amount: v == null ? null : +v }; const same = o.b.pours.find(x => x.name === l.name && x.unit === l.unit); if (same && l.amount != null) same.amount = +(same.amount + l.amount).toFixed(2); else if (!same) o.b.pours.push(l); SOUND(u === 'dash' || u === 'drop' ? 'dash' : u === 'top' || b.shelf === 'bubbles' ? 'top' : ['leaves', 'slices', 'add', 'rim', 'barspoon'].includes(u) ? 'garnish' : 'pour'); if (o.b.glass && !['leaves', 'slices', 'add', 'rim', 'barspoon'].includes(u)) pourFx(b, G.cur, u); refresh(); }
   else if (a === 'un') { o.b[v] = ''; if (v === 'method') o.b.mixed = 0; SOUND('tap'); refresh(); }
-  else if (a === 'unpour') { const l = o.b.pours.splice(+v, 1)[0]; if (l && E.ozOf(l) > 0 && +v < o.b.mixed) o.b.mixed--; SOUND('tap'); refresh(); }
+  else if (a === 'unpour') { const l = o.b.pours.splice(+v, 1)[0]; if (l && E.volOf(l) > 0 && +v < o.b.mixed) o.b.mixed--; SOUND('tap'); refresh(); }
   else if (a === 'ungarnish') { o.b.garnish = o.b.garnish.filter(x => x !== v); SOUND('tap'); refresh(); }
   else if (a === 'dump') { o.b.pours = []; o.b.method = ''; o.b.mixed = 0; SOUND('top'); refresh(); }
   else if (a === 'mat') { G.cur = +v; SOUND('tap'); refresh(); }
