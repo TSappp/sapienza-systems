@@ -131,3 +131,5 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius
 @media (max-width:899px) and (orientation:landscape) and (max-height:500px){.svc{grid-template:44px 40px 46px minmax(0,1fr) auto/minmax(0,42%) minmax(0,1fr);grid-template-areas:"top top" "in in" "bar tabs" "bar dock" "bar hand"}.hand,.hand.idle{height:92px}}
 .shelves h3{justify-content:flex-end}
 .svc .cats [aria-pressed=true]:hover,.svc .tabs [aria-pressed=true]:hover{background:var(--brass2);color:#2a1b05}
+.ed.off{opacity:.55}.ed.off .ev{filter:grayscale(1)}.ed .ck{font-weight:600;padding-top:.7rem}.lead-in{max-width:70ch}
+.ed-end{margin:1.2rem 0 2rem}.add-own{margin-top:.8rem;min-height:44px;color:inherit}
