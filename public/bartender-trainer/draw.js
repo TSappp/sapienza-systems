@@ -11,7 +11,9 @@ const artOf = b => { const n0 = slug(b.name), k = (A.hid && A.hid[n0]) || n0; //
 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const css = (c, a) => `rgba(${c.map(Math.round).join()},${f2(a)})`;
+const TINT = [[/grenadine/i, [178, 28, 48], .85, 2.5], [/pepsi|\bcola\b/i, [62, 30, 18], .88, 3], [/ristretto|coffee brandy/i, [58, 32, 20], .92, 2.5], [/heavy cream|half (and|&) half/i, [246, 236, 220], .96, 1.6]]; // bottles with no picture of their own
 function look(l) { // colour, opacity and strength of one pour
+  const tint = TINT.find(x => x[0].test(l.name)); if (tint) return tint.slice(1);
   const c = rgb(A.b[artOf(l)][2]), lum = (.3 * c[0] + .59 * c[1] + .11 * c[2]) / 255;
   if (l.shelf === 'spirits' && lum > .88) return [[232, 240, 238], .16, .1];
   if (l.shelf === 'bubbles') return [lum > .93 ? [240, 246, 244] : c, lum > .93 ? .2 : .55, .3];
@@ -84,7 +86,7 @@ class Glass { // b = { glass, ice, garnish: [], pours: [], mixed: how many pours
       else if (how === 'perch') spots.front.push(pic(k, CX - R * .5, rimY + .9, .72));
       else { const s = rimN++ % 2 ? -1 : 1; spots.front.push(how === 'twist' ? pic(k, CX + s * R * .74, rimY + 3.1, .82, s * 10) : pic(k, CX + s * R * .8, rimY + 1.9, .78, s * 8)); }
     }
-    const herbs = b.pours.filter(l => l.unit === 'leaves' || l.unit === 'slices' || (l.unit === 'add' && l.shelf === 'extras')).slice(0, 2).flatMap((l, i) => mug ? [] : [0, 1].map(j => { const k = l.unit === 'slices' && /cuc/i.test(l.name) ? 'cucumber-slice' : /rosemary/i.test(l.name) ? 'rosemary-sprig' : /jala/i.test(l.name) ? 'jalapeno' : 'basil-leaf'; return pic(k, CX + (j ? 1 : -1) * P.r(P.z0 + 1.6) * .42, Y(P.z0 + .5 + i), .38, j ? 40 : -50, { opacity: .9 }); }));
+    const herbs = b.pours.filter(l => l.unit === 'leaves' || l.unit === 'slices' || (l.unit === 'add' && l.shelf === 'extras' && !/salt|egg|sugar|cream|milk|cranks|^(black )?pepper$/i.test(l.name))).slice(0, 2).flatMap((l, i) => mug ? [] : [0, 1].map(j => { const k = l.unit === 'slices' && /cuc/i.test(l.name) ? 'cucumber-slice' : /rosemary/i.test(l.name) ? 'rosemary-sprig' : /jala/i.test(l.name) ? 'jalapeno' : 'basil-leaf'; return pic(k, CX + (j ? 1 : -1) * P.r(P.z0 + 1.6) * .42, Y(P.z0 + .5 + i), .38, j ? 40 : -50, { opacity: .9 }); }));
     const rim = b.pours.filter(l => l.unit === 'rim').map(l => { const c = rgb(A.b[artOf(l)][2]), half = /half/.test(l.note || ''), w = R + .12; return el('path', { d: `M${f2(CX - w)} ${f2(rimY)}A${f2(w)} ${f2(w * T)} 0 0 ${half ? '0' : '0'} ${f2(CX + (half ? 0 : w))} ${f2(rimY + (half ? w * T : 0))}${half ? '' : `A${f2(w)} ${f2(w * T)} 0 0 0 ${f2(CX - w)} ${f2(rimY)}`}`, fill: 'none', stroke: css(c, .95), 'stroke-width': .42, 'stroke-dasharray': '.13 .07', 'stroke-linecap': 'round' }); });
     if (mug) { const m = has ? [el('ellipse', { cx: CX, cy: f2(rimY + .12), rx: f2(R * .95), ry: f2(R * T * .9), fill: this.surf.getAttribute('fill') })] : []; kids.push(...spots.back, glass, ...m, ...ice, ...spots.in, ...spots.front, ...rim); }
     else kids.push(...ice.map(x => x.cloneNode()), ...(has && ice.length ? body.map(x => x.cloneNode(true)) : body), ...(has ? ice.map(x => { x.setAttribute('opacity', .5); return x; }) : []), ...herbs, ...spots.in, ...spots.back, glass, ...rim, ...spots.front);
