@@ -1,0 +1,30 @@
+{
+ "name": "Surprise me",
+ "short_name": "Surprise me",
+ "description": "A cocktail finder that thinks like a bartender. Say what you are in the mood for and get a drink, or a new one built for you.",
+ "id": "/surprise-me/",
+ "start_url": "/surprise-me/index.html",
+ "scope": "/surprise-me/",
+ "display": "standalone",
+ "background_color": "#3a0d20",
+ "theme_color": "#3a0d20",
+ "icons": [
+  {
+   "src": "icon/192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
