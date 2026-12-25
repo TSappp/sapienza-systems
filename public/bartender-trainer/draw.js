@@ -51,7 +51,7 @@ class Glass { // b = { glass, ice, garnish: [], pours: [], mixed: how many pours
     if (!b.glass) { this.svg.replaceChildren(); this.lv = 0; return; }
     const P = prof(FILE[b.glass] || 'collins'), wet = b.pours.filter(l => E.volOf(l) > 0), room = 1 - (ICEROOM[b.ice] || 0), cap = P.z0 + (P.z1 - P.z0) * .9;
     let v = 0; wet.forEach((l, i) => { if (l.unit !== 'top') v += E.volOf(l) * OZ * (i < (b.mixed || 0) ? 1.2 : 1) / room; });
-    const topped = wet.some(l => l.unit === 'top'); if (topped) v = Math.max(v * 1.05, v + 20);
+    const topped = wet.some(l => l.unit === 'top' && l.shelf !== 'bitters'); if (topped) v = Math.max(v * 1.05, v + 20);
     const goal = !wet.length ? P.z0 : Math.min(cap, Math.max(topped ? P.z0 + (P.z1 - P.z0) * .84 : 0, P.level(v))), from = fresh ? P.z0 : Math.max(P.z0, this.lv), t0 = performance.now(), D = anim && !window.CALM ? 620 : 0;
     const step = t => { const k = D ? Math.min(1, (t - t0) / D) : 1, e = 1 - (1 - k) ** 2; this.lv = from + (goal - from) * e; this.paint(P); if (k < 1) this.raf = requestAnimationFrame(step); };
     D ? this.raf = requestAnimationFrame(step) : step(0);

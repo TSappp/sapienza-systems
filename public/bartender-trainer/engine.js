@@ -13,7 +13,7 @@ const SHELVES = [
 ];
 // First match wins, so the narrow words come before the broad ones.
 const RULES = [
-  ['spirits', /smoked agave|empress|vodka/i],
+  ['spirits', /smoked agave|empress|vodka|\bgin$/i],
   ['liqueurs', /liqueur|coffee brandy|limoncello|citruscello|caramel cream|rumchata/i],
   ['wine', /lambrusco|merlot|riesling|red wine|^na white wine|lillet|^ros[eé]$|sherry|port\b/i],
   ['bitters', /\bbitters\b|saline|fee foam|foamer|lavender oil/i],
@@ -178,7 +178,7 @@ function changes(was, now) {
 // Most drinks are one of a few skeletons. Knowing the skeleton leaves less to memorize.
 const isSour = l => /lemon|lime|yuzu/i.test(l.name) && l.shelf === 'juices';
 const ROLE = l => l.shelf === 'spirits' ? 'strong' : isSour(l) ? 'sour' : l.shelf === 'liqueurs' || l.shelf === 'wine' ? 'liqueur' : l.shelf === 'syrups' ? 'sweet' : l.shelf === 'bitters' ? 'bitter' : l.shelf === 'juices' || l.shelf === 'bubbles' ? 'long' : 'other';
-const ozOf = l => l.unit === 'oz' ? (l.max ? (l.amount + l.max) / 2 : l.amount) : l.unit === 'top' ? 2.5 : l.unit === 'splash' ? .5 : l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .15 : 0;
+const ozOf = l => l.unit === 'oz' ? (l.max ? (l.amount + l.max) / 2 : l.amount) : l.unit === 'top' ? (l.shelf === 'bitters' ? .03 : 2.5) : l.unit === 'splash' ? .5 : l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .15 : 0;
 // For the picture and the taste of a drink with no amounts only. A guess is never shown, asked or graded.
 const volOf = l => l.unit !== 'add' ? ozOf(l) : { spirits: 2, liqueurs: .75, wine: 1, syrups: .5, juices: isSour(l) ? .75 : 1, bitters: .03, bubbles: 2.5 }[l.shelf] || (/espresso|coffee|\btea\b|milk|lemonade|half (and|&) half|^cream$|coconut cream|\bmix$/i.test(l.name) ? 1 : 0);
 const FAMILIES = {
