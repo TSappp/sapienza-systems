@@ -5,6 +5,7 @@ window.CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MENUS = Object.keys(window.MENUS).map(id => ({ id, ...window.MENUS[id], drinks: E.parseMenu(window.MENUS[id].text).drinks })).sort((a, b) => !!a.classic - !!b.classic || b.year - a.year).concat({ id: 'world', name: 'Published classics and winners', year: 0, classic: true, drinks: W.drinks(E) });
 const OWN = window.OWN; // only in the public version: the bar's drinks, already scored, with no amounts
 const KEY = 'surprise-me', kept = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
+const TRAINER = '/bartender-trainer';
 const pref = { list: '', deep: false, amounts: true, have: [], extra: [], only: false, saved: [], at: 0 };
 const take = v => { for (const k in pref) if (v[k] !== undefined && typeof v[k] === typeof pref[k]) pref[k] = v[k]; if (!MENUS.some(m => m.id === pref.list)) pref.list = ''; };
 take(kept);
@@ -60,7 +61,7 @@ function home() {
       <div class="say"><h1>Surprise me</h1><p>Say what you’re in the mood for and get one drink picked, or invented, for you.</p><button class="go" data-act="ask">Ask me</button><button class="go alt" data-act="tick">Let me tick a few things</button></div></section>
   </div><footer class="set"><label>Drinks from <select id="list" data-ch="list"><option value="">${OWN ? 'Every drink' : 'Every list'}</option>${MENUS.map(m => `<option value="${m.id}"${m.id === pref.list ? ' selected' : ''}>${esc(m.name)}</option>`).join('')}</select></label>
     <span class="how">Questions ${seg('mode', [[0, 'Quick'], [1, 'In depth']], +pref.deep)}</span>
-    ${OWN ? '' : `<label class="chk"><input type="checkbox" id="amt" data-ch="amounts"${pref.amounts ? ' checked' : ''}> Show guests the amounts</label>`}<button class="txt" data-act="about">How drinks are sorted</button>${OWN ? '<a class="by" href="/">By Sapienza Systems</a>' : ''}</footer>`;
+    ${OWN ? '' : `<label class="chk"><input type="checkbox" id="amt" data-ch="amounts"${pref.amounts ? ' checked' : ''}> Show guests the amounts</label>`}<button class="txt" data-act="about">How drinks are sorted</button><a class="go alt" href="${TRAINER}"${OWN ? '' : ' target="_blank" rel="noopener"'}>Open Bartender Trainer</a>${OWN ? '<a class="by" href="/">By Sapienza Systems</a>' : ''}</footer>`;
   $('.hero').append(picture(hero.d));
 }
 
