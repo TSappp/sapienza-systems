@@ -2,7 +2,7 @@
 // the same data is also kept in their own private space, so it follows them to other devices.
 (function () {
 const DEMO = !!window.DEMO, KEY = DEMO ? 'bartender-trainer-public' : 'bartender-trainer-2', E = window.BT, C = window.CARDS;
-const base = () => ({ v: 2, dev: Math.random().toString(36).slice(2, 8), menus: {}, current: '', mine: {}, prefAt: 0, set: { fresh: 12, max: 200, keep: .9, kinds: ['spec', 'serve', 'name', 'change'], sound: true, per: 2, pace: 0, picks: [DEMO ? 'stirred' : 'new'], by: [], help: true }, mem: {}, miss: {}, memAt: {}, days: {}, best: {}, live: null, open: {} });
+const base = () => ({ v: 2, dev: Math.random().toString(36).slice(2, 8), menus: {}, current: '', mine: {}, prefAt: 0, set: { fresh: 12, max: 200, keep: .9, kinds: ['spec', 'serve', 'name', 'change'], sound: true, per: 2, pace: 0, picks: [DEMO ? 'stirred' : 'new'], by: [], help: true, glass: {}, fit: true, melt: { by: 'drink', shake: null, stir: null, drink: {} } }, mem: {}, miss: {}, memAt: {}, days: {}, best: {}, live: null, open: {} });
 let S = base(), timer, listeners = [], canSave = true;
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.v === 2) S = { ...S, ...v, set: { ...S.set, ...v.set } }; else {
   const old = !DEMO && JSON.parse(localStorage.getItem('bartender-trainer-1')); // menus added in the first version come along
@@ -64,6 +64,9 @@ const day = key => { const o = { rev: 0, fresh: 0, ok: 0, right: 0, total: 0, dr
 
 const memo = {};
 const parsed = (id, m) => { const k = m.text; if (!memo[id] || memo[id].k !== k) memo[id] = { k, r: E.parseMenu(m.text) }; return memo[id].r.drinks; };
+// Your glasses: once a size is in and the switch is on, every recipe in the app is the resized one. The recipe as written stays on it as raw.
+const TALL = { Collins: 'Highball' }, sizeOf = g => +S.set.glass[g] || +S.set.glass[TALL[g]] || 0, sizing = () => JSON.stringify([S.set.fit, S.set.glass, S.set.melt]), fits = {};
+const fitted = (id, ds) => { if (!S.set.fit || !Object.values(S.set.glass).some(Number)) return ds; const k = sizing(), f = fits[id]; if (f && f.k === k && f.ds === ds) return f.out; const out = ds.map(d => { const x = E.fit(d, sizeOf(d.glass), S.set.melt); return x.no ? d : x; }); fits[id] = { k, ds, out }; return out; };
 // Locked lists on the public version. The recipes are not in this page: the server sends them once a password is right, and they stay on this device.
 const LOCKED = window.LOCKED || [], API = '/api/trainer', keys = () => LOCKED.filter(l => S.open[l.id]);
 const shipped = () => Object.assign({}, window.MENUS, ...keys().map(l => S.open[l.id].lists));
@@ -79,11 +82,11 @@ async function unlock(password) {
 async function recheck() {
   if (!keys().length) return; try { const r = await ask({ tokens: Object.fromEntries(keys().map(l => [l.id, S.open[l.id].token])) }); if (!r.ok) return; const v = await r.json(), shut = v.shut || []; for (const id of shut) delete S.open[id]; take(v.open || []); if (shut.length) tell(true); } catch {}
 }
-const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, printed: !!all[id].printed, own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: parsed(id, all[id]) })).sort((a, b) => (a.classic - b.classic) || b.year - a.year); };
+const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, printed: !!all[id].printed, own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: fitted(id, parsed(id, all[id])) })).sort((a, b) => (a.classic - b.classic) || b.year - a.year); };
 const current = () => { const m = menus(); return m.find(x => x.id === S.current) || m.find(x => !x.classic) || m[0]; };
 let cat = null, sig = '';
-const catalogue = () => { const s = JSON.stringify([keys().map(l => S.open[l.id].token), S.current, S.mine, Object.keys(S.menus).map(k => [k, S.menus[k].at])]); if (!cat || s !== sig) { sig = s; cat = C.catalogue(menus(), current().id, S.mine); } return cat; };
-window.STORE = { get S() { return S; }, save, touch, acct, connect, onAccount: f => listeners.push(f), get canSave() { return canSave; }, count, day, menus, shipped, LOCKED, unlock, recheck, isOpen: id => !!S.open[id], current, catalogue, local,
+const catalogue = () => { const s = JSON.stringify([sizing(), keys().map(l => S.open[l.id].token), S.current, S.mine, Object.keys(S.menus).map(k => [k, S.menus[k].at])]); if (!cat || s !== sig) { sig = s; cat = C.catalogue(menus(), current().id, S.mine); } return cat; };
+window.STORE = { get S() { return S; }, save, touch, acct, connect, onAccount: f => listeners.push(f), get canSave() { return canSave; }, count, day, menus, shipped, LOCKED, unlock, recheck, isOpen: id => !!S.open[id], current, catalogue, local, sizeOf,
   pref(o) { Object.assign(S, o); S.prefAt = Date.now(); touch('prefs'); }, setting(o) { Object.assign(S.set, o); S.prefAt = Date.now(); touch('prefs'); },
   card(id, m) { S.mem[id] = m; touch('mem-' + id.split('|')[0]); }, unCard(id) { delete S.mem[id]; touch('mem-' + id.split('|')[0]); },
   missed(key, facts) { const m = S.miss[key] || (S.miss[key] = {}); for (const [f, ok] of facts) { const a = m[f] || (m[f] = [0, 0]); a[1]++; if (!ok) a[0]++; } S.memAt[key] = Date.now(); touch('mem-' + key); },
