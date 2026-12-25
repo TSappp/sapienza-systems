@@ -5,7 +5,7 @@ let G = null, root, views = [];
 const AMOUNTS = { oz: [.25, .5, .75, 1, 1.25, 1.5, 2, 2.5, 3, 4], dash: [1, 2, 3, 4, 5], drop: [1, 2, 3, 4, 5, 6], leaves: [2, 3, 4, 6, 8, 10], slices: [1, 2, 3, 4], barspoon: [1, 2, 3] }, WORD = { top: 'Top it up', rinse: 'Rinse', splash: 'Splash', rim: 'Rim', add: 'Add it' };
 const METHOD_ART = m => /muddle/i.test(m) ? ['tin', 'Muddle, shake, double strain'] : /double/i.test(m) ? ['tin', 'Shake, double strain'] : /shake/i.test(m) ? ['tin', 'Shake, strain'] : /stir/i.test(m) ? ['mixing-glass', 'Stir, strain'] : ['spoon', /build/i.test(m) ? 'Build in glass' : m];
 const ICE_ART = { None: '', Cubes: 'ice-cube', 'Big rock': 'ice-rock', Crushed: 'ice-crushed', Spear: 'ice-spear', 'Cubes, topped with crushed': 'ice-crushed' };
-const amounts = u => u === 'oz' ? [...new Set([.25, .5, .75, 1, 1.5, 2, 2.5, 3, ...G.oz])].sort((a, b) => a - b) : AMOUNTS[u];
+const amounts = u => u === 'oz' ? [...new Set([.25, .5, .75, 1, 1.5, 2, 2.5, 3, ...(G.fit ? [4, 5, 6, ...G.oz.filter(a => a * 4 % 1)] : G.oz)])].sort((a, b) => a - b) : AMOUNTS[u];
 const blank = () => ({ glass: '', ice: '', method: '', garnish: [], pours: [], mixed: 0 });
 const uniq = a => [...new Set(a.filter(Boolean))];
 
@@ -14,6 +14,7 @@ function open(opt) { // { pool, per, pace, mode: 'service' | 'open' | 'closed', 
   G = { ...opt, station: st, no: 0, recent: [], right: 0, total: 0, served: 0, perfect: 0, streak: 0, best: 0, tickets: 0, misses: {}, log: [], left: opt.pace ? opt.pace * 60 : 0, spent: 0, cat: E.SHELVES.find(([k]) => st[k].length)[0], tab: 'glass', q: '', reaches: 0, paused: false,
     ices: uniq([...E.ICES.slice(0, 3), 'Crushed', ...(ds.some(d => d.ice === 'Spear') ? ['Spear'] : []), ...ds.map(d => d.ice)]), methods: uniq([...E.METHODS, ...ds.map(d => d.method)]), glasses: uniq([...E.GLASSES, ...ds.map(d => d.glass)]), garnish: uniq([...ds.flatMap(d => E.list(d.garnish))].sort((a, b) => a.localeCompare(b))) };
   G.oz = ds.flatMap(d => d.lines.filter(l => l.unit === 'oz').map(l => l.amount));
+  G.fit = ds.some(d => d.fit && !d.fit.stay);
   for (const k in st) st[k].sort((a, b) => a.name.localeCompare(b.name));
   if (opt.live) Object.assign(G, opt.live.g, { orders: opt.live.orders.map(o => ({ x: cat.find(x => x.key === o.key), b: o.b, peek: o.peek })).filter(o => o.x) });
   root = $('#stage'); document.body.classList.add('in-service'); shell(); if (opt.live && G.orders.length) paintTicket(); else nextTicket();

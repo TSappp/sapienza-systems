@@ -130,7 +130,7 @@ function parseMenu(text) {
 }
 
 const nice = n => { if (n == null) return ''; const w = Math.floor(n), f = +(n - w).toFixed(2), g = { 0: '', .25: '¼', .5: '½', .75: '¾', .33: '⅓', .67: '⅔' }[f]; return g === undefined ? String(+n.toFixed(2)) : (w || !g ? w : '') + g; };
-const pour = l => l.max ? `${nice(l.amount)} to ${pour({ ...l, amount: l.max, max: 0 })}` : l.unit === 'oz' ? nice(l.amount) + ' oz' : l.unit === 'slices' || l.unit === 'barspoon' ? l.amount + ' ' + l.unit.replace(/s$/, '') + (l.amount === 1 ? '' : 's') : l.unit === 'dash' ? l.amount + (l.amount === 1 ? ' dash' : ' dashes') : l.unit === 'drop' ? l.amount + (l.amount === 1 ? ' drop' : ' drops') : l.unit === 'leaves' ? l.amount + (l.amount === 1 ? ' leaf' : ' leaves') : l.note || l.unit;
+const pour = l => l.fill ? `top with ${nice(l.fill)} oz` : l.max ? `${nice(l.amount)} to ${pour({ ...l, amount: l.max, max: 0 })}` : l.unit === 'oz' ? nice(l.amount) + ' oz' : l.unit === 'slices' || l.unit === 'barspoon' ? l.amount + ' ' + l.unit.replace(/s$/, '') + (l.amount === 1 ? '' : 's') : l.unit === 'dash' ? l.amount + (l.amount === 1 ? ' dash' : ' dashes') : l.unit === 'drop' ? l.amount + (l.amount === 1 ? ' drop' : ' drops') : l.unit === 'leaves' ? l.amount + (l.amount === 1 ? ' leaf' : ' leaves') : l.note || l.unit;
 const toText = d => [`# ${d.name}${d.zero ? ' (zero proof)' : ''}`, d.glass && 'Glass: ' + d.glass, d.ice && 'Ice: ' + d.ice, d.method && 'Method: ' + d.method, d.base && 'Base: ' + d.base, d.taste && 'Taste: ' + d.taste,
   ...d.lines.map(l => l.amount != null ? `${l.amount}${l.max ? '-' + l.max : ''} ${l.unit} ${l.name}` : `${l.unit} ${l.name}${l.note ? ', ' + l.note : ''}`),
   d.garnish && 'Garnish: ' + d.garnish, d.like && `Like: ${d.like.name}${d.like.spec ? ` (${d.like.spec})` : ''}`, d.remember && 'Remember: ' + d.remember].filter(Boolean).join('\n');
@@ -258,6 +258,61 @@ function stationOf(drinks) {
 const unitsFor = b => ({ spirits: ['oz', 'rinse'], liqueurs: ['oz', 'rinse'], wine: ['oz', 'rinse'], bitters: ['dash', 'drop'], syrups: ['oz', 'splash'], juices: ['oz', 'splash'], bubbles: ['oz', 'splash', 'top'],
   extras: /mint|basil|leaves|sage/i.test(b.name) ? ['leaves'] : /taj|salt|sugar/i.test(b.name) ? ['rim'] : /foam$/i.test(b.name) ? ['top'] : /matcha/i.test(b.name) ? ['barspoon'] : /cucumber/i.test(b.name) ? ['slices'] : /meringue/i.test(b.name) ? ['rim'] : /water|espresso|cream|milk|tea|coffee|egg/i.test(b.name) ? ['oz', 'splash'] : ['add'] }[b.shelf]).concat(b.units).filter((u, i, a) => a.indexOf(u) === i);
 
-const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor };
+// ---- Your glasses: the same recipe, resized to fill a glass ----
+// A size is the finished drink: what fits with the fresh ice already in. Water from shaking or stirring is a share of what goes in the tin.
+// Rough strength of an ingredient, only used to work out how much water the ice adds.
+const abvOf = l => { const n = strip(l.name); if (/\bna\b|non alc|zero|0%/.test(n)) return 0;
+  if (l.shelf === 'spirits') return /overproof|cask|barrel proof|bonded|navy/.test(n) ? .5 : .4; if (l.shelf === 'bitters') return .45; if (l.shelf === 'wine') return /vermouth|sherry|port|lillet|cocchi|madeira/.test(n) ? .17 : .12;
+  return l.shelf !== 'liqueurs' ? 0 : /absinthe/.test(n) ? .6 : /green chartreuse/.test(n) ? .55 : /cointreau|chartreuse|benedictine|drambuie|grand marnier|fernet/.test(n) ? .4 : /nonino|maraschino|triple sec|curacao/.test(n) ? .32 : /aperol|falernum/.test(n) ? .11 : .24; };
+const isFill = l => l.unit === 'top' && (l.shelf === 'bubbles' || /juice|tea|lemonade/i.test(l.name)), inTin = l => l.shelf !== 'bubbles' && l.unit !== 'top';
+// Dave Arnold's measured curves (Liquid Intelligence, 2014): water added, as a share of the mix, from the strength of the mix.
+const CURVE = { shaken: x => -1.567 * x * x + 1.742 * x + .203, stirred: x => -1.21 * x * x + 1.246 * x + .145 };
+function dilution(d, melt = {}) {
+  const m = d.method || '', how = /shake/i.test(m) ? 'shaken' : /stir/i.test(m) ? 'stirred' : m ? 'built' : d.lines.some(l => l.shelf === 'juices' || /cream|egg/i.test(l.name)) ? 'shaken' : 'stirred', mix = d.lines.filter(inTin), v = mix.reduce((s, l) => s + ozOf(l), 0);
+  const abv = v && !d.zero ? mix.reduce((s, l) => s + ozOf(l) * abvOf(l), 0) / v : 0;
+  return { how, abv, guessed: !m, own: how !== 'built' && melt.drink && melt.drink[d.id] != null, should: how === 'built' ? 0 : CURVE[how](abv), rate: how === 'built' ? 0 : melt.drink && melt.drink[d.id] != null ? melt.drink[d.id] / 100 : melt.by === 'own' && (how === 'shaken' ? melt.shake : melt.stir) != null ? (how === 'shaken' ? melt.shake : melt.stir) / 100 : CURVE[how](abv) };
+}
+// What ends up in the glass before any topper: water added, volume and strength.
+function finish(d, melt) { const m = dilution(d, melt), tin = d.lines.filter(inTin).reduce((s, l) => s + ozOf(l), 0); return { ...m, tin, water: tin * m.rate, total: tin * (1 + m.rate), strength: m.abv / (1 + m.rate), topped: d.lines.some(l => !inTin(l) && l.shelf !== 'bitters') }; }
+
+// A second opinion, only where the published balance ranges give a real reason. Sugar and acid are in grams per 100 ml, as [least, most] it could be,
+// and nothing is said unless the drink is out of range even with the kindest guess. Ranges: Dave Arnold, Liquid Intelligence (2014).
+const TARGET = { shaken: { sugar: [5, 8.9], acid: [.76, .94] }, stirred: { sugar: [3.7, 5.6] } };
+const sugarIn = l => { const n = strip(l.name); return l.shelf === 'syrups' ? (/simple/.test(n) ? [61.5, 61.5] : /puree|cordial|jam|mix|sour/.test(n) ? null : [45, 85]) : l.shelf === 'liqueurs' ? (/cointreau|triple sec/.test(n) ? [22, 30] : /absinthe/.test(n) ? [0, 1] : [15, 45]) : l.shelf === 'wine' ? (/dry/.test(n) ? [1, 5] : [10, 20]) : /^(fresh )?(lemon|lime)( juice)?$/.test(n) ? [1.6, 1.6] : /orange juice/.test(n) ? [8, 13] : /grapefruit juice/.test(n) ? [7, 11] : /pineapple juice/.test(n) ? [10, 15] : l.shelf === 'juices' ? null : ['spirits', 'bitters'].includes(l.shelf) ? [0, 0] : null; };
+const acidIn = l => { const n = strip(l.name); return /^(fresh )?(lemon|lime)( juice)?$/.test(n) ? [6, 6] : /orange juice/.test(n) ? [.6, 1.1] : /grapefruit juice/.test(n) ? [1.5, 2.6] : /pineapple juice/.test(n) ? [.6, 1.1] : l.shelf === 'wine' ? [.4, .7] : /citruscello|shrub/.test(n) ? null : l.shelf === 'syrups' && !/simple|demerara|cinnamon|vanilla|honey|agave|maple|orgeat|walnut|earl grey|ginger/.test(n) ? [0, 1.2] : [0, 0]; };
+function balance(d) {
+  if (d.zero || !measured(d)) return null; const m = dilution(d), T = TARGET[m.how], ls = d.lines.filter(l => ozOf(l) > .04 || l.unit === 'add'); if (!T || m.guessed || ls.some(l => !inTin(l) || l.max || !['oz', 'dash'].includes(l.unit) && volOf(l) > .04) || d.lines.some(l => !inTin(l) || /egg|cream|foam|milk|coconut|aquafaba/i.test(l.name))) return null;
+  const v = ls.reduce((s, l) => s + ozOf(l), 0) * (1 + m.rate), add = f => { const o = [0, 0]; for (const l of ls) { const r = f(l); if (!r) return null; o[0] += r[0] * ozOf(l) / v; o[1] += r[1] * ozOf(l) / v; } return o; }; const sugar = add(sugarIn), acid = add(acidIn); return sugar && acid && { how: m.how, sugar, acid, T, v, strength: m.abv / (1 + m.rate) };
+}
+function opinion(d) {
+  const b = balance(d); if (!b) return null; const sour = l => l.unit === 'oz' && (acidIn(l) || [0])[0] >= 6, syrup = l => l.unit === 'oz' && l.shelf === 'syrups'; if (b.how === 'shaken' ? !d.lines.some(sour) : !d.lines.some(syrup) || d.lines.some(l => ['liqueurs', 'wine', 'juices'].includes(l.shelf))) return null;
+  const off = (r, t) => (!t ? 0 : r[0] > t[1] * 1.08 ? 1 : r[1] < t[0] * .92 ? -1 : 0), miss = x => { const o = (r, t) => (t ? Math.max(0, r[0] / t[1] - 1, 1 - r[1] / t[0]) : 0); return o(x.sugar, x.T.sugar) + o(x.acid, x.T.acid); }, why = { sugar: off(b.sugar, b.T.sugar), acid: off(b.acid, b.T.acid) }; if (!why.sugar && !why.acid) return null;
+  // The smallest change that fixes it: up to half an ounce either way on the citrus and the syrup, never on the spirit.
+  const so = d.lines.findIndex(sour), sy = d.lines.findIndex(syrup), steps = [0, -.25, .25, -.5, .5]; let best = null;
+  for (const a of so < 0 ? [0] : steps) for (const c of sy < 0 && b.how === 'stirred' ? [0] : steps) { if (!a && !c) continue; const lines = d.lines.map((l, i) => (i === so && a ? { ...l, amount: l.amount + a } : i === sy && c ? { ...l, amount: l.amount + c } : l)); if (sy < 0 && c > 0) lines.push({ name: 'Simple Syrup', shelf: 'syrups', unit: 'oz', amount: c }); else if (sy < 0 && c) continue; if (lines.some(l => l.unit === 'oz' && l.amount < .25)) continue;
+    const nb = balance({ ...d, lines }); if (!nb || off(nb.sugar, nb.T.sugar) || off(nb.acid, nb.T.acid)) continue; const cost = miss(nb) * 4 + Math.abs(a) + Math.abs(c); if (!best || cost < best.cost - 1e-9) best = { cost, lines, now: nb }; }
+  return best && { ...b, why, lines: best.lines, now: best.now, changed: best.lines.filter(l => !d.lines.includes(l)).map(l => ({ l, was: d.lines.find(o => o.name === l.name) })) };
+}
+// Returns the resized drink, or { no: why } when it can't be done honestly.
+function fit(d, size, melt) {
+  if (!(size > 0)) return { no: 'No size yet for this glass.' }; if (!measured(d)) return { no: 'This recipe has no amounts to resize.' };
+  const lost = d.lines.find(l => l.unit === 'add' && volOf(l) > .05); if (lost) return { no: `${lost.name} has no amount on this recipe, so it can’t be resized.` };
+  const { rate, how, guessed, abv } = dilution(d, melt), grow = l => (inTin(l) ? 1 + rate : 1), vol = ls => ls.reduce((s, l) => s + (isFill(l) ? 0 : l.unit === 'top' && l.shelf !== 'bitters' ? 0 : ozOf(l) * grow(l)), 0), fills = d.lines.filter(isFill);
+  const now = vol(d.lines), room = size - (fills.length ? 1 : 0), stay = fills.length && now <= room + 1e-9; // a topped drink keeps its recipe, and the topper fills the glass
+  const fixed = vol(d.lines.filter(l => l.unit === 'splash')), k = stay ? 1 : (room - fixed) / (now - fixed); if (!(k > 0) || !isFinite(k)) return { no: 'This glass is too small for this drink.' };
+  let lines = d.lines.map(l => ({ ...l }));
+  if (!stay) {
+    const mid = l => l.max ? (l.amount + l.max) / 2 : l.amount, whole = l => ['dash', 'drop', 'leaves', 'slices', 'barspoon'].includes(l.unit);
+    lines = lines.map(l => { if (l.amount == null) return l; const { max, ...r } = l; return whole(l) ? { ...r, amount: Math.max(1, Math.round(mid(l) * k)) } : { ...r, amount: 0, exact: mid(l) * k }; });
+    // Quarter-ounce pours: try each line rounded down and up, and keep the set that fills the glass, never spills, and holds the ratio best.
+    const oz = lines.filter(l => l.exact), rest = vol(lines.filter(l => !l.exact)), parts = [...new Set(oz.map(l => l.exact))]; let best = null; // equal parts stay equal
+    for (let c = 0; c < 1 << parts.length; c++) { let sum = rest, off = 0; const a = oz.map(l => { const v = Math.max(.25, (Math.floor(l.exact * 4 + 1e-6) + (c >> parts.indexOf(l.exact) & 1)) / 4); sum += v * grow(l); off += ((v - l.exact) / l.exact) ** 2; return v; }), gap = room - sum, cost = off + (gap < -.02 ? 100 + gap * gap : (6 * gap / room) ** 2); if (!best || cost < best.cost) best = { cost, a, gap }; }
+    if (best.gap < -.02) return { no: 'This glass is too small for quarter-ounce pours of this drink.' }; oz.forEach((l, i) => { l.amount = best.a[i]; });
+  }
+  const tin = lines.filter(inTin).reduce((s, l) => s + ozOf(l), 0), before = vol(lines), each = fills.length ? Math.floor((size - before) / fills.length * 4 + 1e-6) / 4 : 0; if (each) lines = lines.map(l => isFill(l) ? { ...l, fill: each } : l);
+  return { ...d, lines, raw: d, fit: { size, how, guessed, rate, abv, tin, water: tin * rate, total: before + each * fills.length, stay: !!stay, loose: lines.filter(l => l.unit === 'splash' || l.unit === 'add').map(l => l.name) } };
+}
+
+const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, dilution, fit, finish, balance, opinion };
 if (typeof module !== 'undefined') module.exports = api; else root.BT = api;
 })(typeof window !== 'undefined' ? window : globalThis);

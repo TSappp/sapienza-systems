@@ -6,7 +6,7 @@ const spec = d => JSON.stringify([d.glass, d.ice, d.method, d.garnish, d.lines.m
 
 // How a drink is sorted in the library: its base spirit, and whether it is stirred, shaken, or tall and fizzy.
 const styleOf = d => { const f = E.familyOf(d); return SETS.tall.includes(f) ? 'tall' : /stir/i.test(d.method) ? 'stirred' : /shake/i.test(d.method) ? 'shaken' : SETS.stirred.includes(f) ? 'stirred' : 'shaken'; };
-const facets = d => ({ family: E.familyOf(d), spirits: E.spiritsOf(d), style: styleOf(d), tastes: E.tastesOf(d) });
+const facets = f => { const d = f.raw || f; return { family: E.familyOf(d), spirits: E.spiritsOf(d), style: styleOf(d), tastes: E.tastesOf(d) }; };
 
 // menus: [{id, name, year, classic, drinks}]. The current menu decides what is new and what is old.
 function catalogue(menus, currentId, mine = {}) {
@@ -16,7 +16,7 @@ function catalogue(menus, currentId, mine = {}) {
   const add = (d, m, status) => { const x = { key: d.id, d, menu: m.id, menus: [m.id], menuName: m.name, status, ...facets(d) }; out.set(d.id, x); return x; };
   for (const d of cur.drinks) {
     const past = before.map(m => ({ m, d: m.drinks.find(x => x.id === d.id) })).find(x => x.d), x = add(d, cur, cur.classic ? 'classic' : past ? 'same' : 'new');
-    if (past) { x.menus.push(past.m.id); const c = E.changes(past.d, d); if (c.length) { x.status = 'changed'; x.changes = c; x.wasOn = past.m.name; x.was = past.d; } }
+    if (past) { x.menus.push(past.m.id); const c = E.changes(past.d.raw || past.d, d.raw || d); if (c.length) { x.status = 'changed'; x.changes = c; x.wasOn = past.m.name; x.was = past.d; } }
   }
   for (const m of others) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'old'); }
   for (const m of menus) if (m.classic && m !== cur) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'classic'); }
