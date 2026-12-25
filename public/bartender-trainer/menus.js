@@ -8,7 +8,7 @@ window.LOCKED = [
  {
   "id": "library",
   "name": "The seasonal library",
-  "about": "201 drinks from 29 lists, 2011 to 2026"
+  "about": "213 drinks from 30 lists, 2011 to 2026"
  }
 ];
 window.MENUS = {

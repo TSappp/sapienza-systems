@@ -14,10 +14,10 @@ const SHELVES = [
 // First match wins, so the narrow words come before the broad ones.
 const RULES = [
   ['spirits', /smoked agave|empress|vodka/i],
-  ['liqueurs', /liqueur|limoncello|citruscello|caramel cream|rumchata/i],
+  ['liqueurs', /liqueur|coffee brandy|limoncello|citruscello|caramel cream|rumchata/i],
   ['wine', /lambrusco|merlot|riesling|red wine|^na white wine|lillet|^ros[eé]$|sherry|port\b/i],
   ['bitters', /\bbitters\b|saline|fee foam|foamer|lavender oil/i],
-  ['bubbles', /soda|sprite|\bbeer$|tonic|prosecco|champagne|sparkling|ginger (ale|beer)|cava\b|brut/i],
+  ['bubbles', /soda|pepsi|\bcola\b|sprite|\bbeer$|tonic|prosecco|champagne|sparkling|ginger (ale|beer)|cava\b|brut/i],
   ['syrups', /syrup|cordial/i],
   ['extras', /lemonade|cilantro|\bclove\b|nutmeg|green beans?$|\bmix$|half (and|&) half|^lavender$|^ginger$|almond$|citrus$|spice$|blossom water|pepper rim$|leaves|\bmint\b|basil|rosemary|thyme|sage$|matcha|foam$|meringue|taj[ií]n|salt|sugar rim|jalape|egg|water|cream|milk|espresso|coffee$|tea$|cucumber|sugar$|pepper$|peppercorn|star anise|juniper|spices$|berries$|wedges?$|peel$|chunks?$|^muddled|firewater|hot apple/i],
   ['syrups', /syrup|agave|honey|pur[ée]e|cordial|grenadine|orgeat|shrub|simple$/i],
@@ -239,7 +239,7 @@ function tastesOf(d) {
   if (/ghost|habanero|jalape|ancho|spicy|firewater|szechuan|gochujang|chil[ei]|taj[ií]n|peppercorn salt|ginger/i.test(all)) out.add('spicy');
   if (/mezcal|siete misterios|laphroaig|peated|smoked|smoky/i.test(all + d.garnish)) out.add('smoky');
   if (/cinnamon|allspice|pimento|walnut|clove|mulling|spiced|cardamom|falernum|nutmeg|spiced pear/i.test(all + ' ' + d.garnish)) out.add('cozy');
-  if (/espresso|chocolate|cacao|cream\b|baileys|coffee|kahl|frangelico|pistachio|meringue|vanilla almond|coconut (cream|pur)|banana|vanilla vodka/i.test(all)) out.add('dessert');
+  if (/espresso|ristretto|half (and|&) half|chocolate|cacao|cream\b|baileys|coffee|kahl|frangelico|pistachio|meringue|vanilla almond|coconut (cream|pur)|banana|vanilla vodka/i.test(all)) out.add('dessert');
   if (neat && !out.has('dessert')) out.add('strong');
   if (bubbles >= .5) { if (!out.size && sugar > .3) out.add('sweet'); out.add('fizzy'); }
   if (!out.size) out.add(sugar > acid ? 'sweet' : base ? 'strong' : 'fresh'); return TASTES.map(t => t[0]).filter(k => out.has(k));
