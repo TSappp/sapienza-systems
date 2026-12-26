@@ -58,15 +58,15 @@ function sugar(l) {
   const n = l.name;
   if (l.unit === 'rim') return 0;
   if (l.shelf === 'syrups') return /shrub/i.test(n) ? .6 : /pur[ée]e/i.test(n) ? .45 : /demerara|agave|honey|gomme/i.test(n) ? 1.15 : 1;
-  if (l.shelf === 'liqueurs') return /averna|nardini|picon/i.test(n) ? .6 : /fernet|cynar/i.test(n) ? .3 : bitterOf(l) ? .5 : /cointreau|triple sec|combier|cura[cç]ao|chartreuse|absinthe|pastis|ancho/i.test(n) ? .5 : /maraschino|violette|italicus|germain|benedictine|drambuie|juliette|chinola/i.test(n) ? .7 : .8;
+  if (l.shelf === 'liqueurs') return /pimm|becherovka/i.test(n) ? .3 : /averna|nardini|picon/i.test(n) ? .6 : /fernet|cynar/i.test(n) ? .3 : bitterOf(l) ? .5 : /cointreau|triple sec|combier|cura[cç]ao|chartreuse|absinthe|pastis|ancho/i.test(n) ? .5 : /maraschino|violette|italicus|germain|benedictine|drambuie|juliette|chinola/i.test(n) ? .7 : .8;
   if (l.shelf === 'wine') return /ximénez/i.test(n) ? .8 : /sweet|port|antica|bianco|punt e mes|sangria|dubonnet|byrrh|bonal|rosa|lambrusco/i.test(n) ? .3 : /lillet|riesling|ros[eé]/i.test(n) ? .18 : .05;
   if (l.shelf === 'juices') return /lemon|lime|yuzu/i.test(n) ? 0 : /grapefruit|kalamansi|cranberry/i.test(n) ? .15 : .24;
-  if (l.shelf === 'bubbles') return /soda water|brut|champagne/i.test(n) ? .01 : /prosecco|sparkling|cava/i.test(n) ? .04 : .2;
-  if (l.shelf === 'extras') return /sugar$/i.test(n) ? 1.3 : /lemonade|apple juice/i.test(n) ? .22 : /half (&|and) half|coconut milk|almond milk|^cream$|heavy/i.test(n) ? .12 : /cream|sugar$|caramel|meringue|foam/i.test(n) ? .5 : /berr/i.test(n) ? .1 : 0;
+  if (l.shelf === 'bubbles') return /soda water|brut|champagne|lager|stout|wheat beer/i.test(n) ? .01 : /cider/i.test(n) ? .07 : /prosecco|sparkling|cava/i.test(n) ? .04 : .2;
+  if (l.shelf === 'extras') return /sugar$/i.test(n) ? 1.3 : /lemonade|apple juice/i.test(n) ? .22 : /coconut cream/i.test(n) ? .8 : /half (&|and) half|coconut milk|almond milk|^cream$|heavy|^milk$/i.test(n) ? .12 : /cream|sugar$|caramel|meringue|foam/i.test(n) ? .5 : /berr/i.test(n) ? .1 : 0;
   return /vanilla|chocolate|coconut rum|jameson orange|pineapple|prebatch/i.test(n) ? .22 : 0;
 }
 const acid = l => l.unit === 'rim' ? 0 : l.shelf === 'juices' ? /lemon|lime|yuzu/i.test(l.name) ? 1 : /grapefruit|kalamansi|passion|pomegranate|cranberry/i.test(l.name) ? .3 : /orange|pineapple|tangerine|cherry/i.test(l.name) ? .12 : .06 : /shrub/i.test(l.name) ? .35 : /lemonade/i.test(l.name) ? .2 : /chinola/i.test(l.name) ? .3 : 0;
-const proof = l => l.unit === 'rim' || /\bNA\b|empress na|flu[eè]re|non.alcoholic/i.test(l.name) ? 0 : l.shelf === 'spirits' ? (/coconut rum|jameson orange|jim beam (vanilla|pineapple)|prebatch/i.test(l.name) ? .3 : .42) : l.shelf === 'liqueurs' ? (/chartreuse|absinthe|pastis/i.test(l.name) ? .5 : /cointreau|triple|combier|cura|b[eé]n[eé]dictine|drambuie|amaro|cynar|fernet|averna|strega/i.test(l.name) ? .36 : .22) : l.shelf === 'wine' ? .16 : l.shelf === 'bubbles' ? (/prosecco|champagne|sparkling (wine|ros)|cava|brut|cider/i.test(l.name) ? .11 : /beer/i.test(l.name) && !/ginger/i.test(l.name) ? .05 : 0) : 0;
+const proof = l => l.unit === 'rim' || /\bNA\b|empress na|flu[eè]re|non.alcoholic/i.test(l.name) ? 0 : l.shelf === 'spirits' ? (/coconut rum|jameson orange|jim beam (vanilla|pineapple)|prebatch/i.test(l.name) ? .3 : .42) : l.shelf === 'liqueurs' ? (/chartreuse|absinthe|pastis/i.test(l.name) ? .5 : /cointreau|triple|combier|cura|b[eé]n[eé]dictine|drambuie|amaro|fernet|averna|strega|becherovka/i.test(l.name) ? .36 : .22) : l.shelf === 'wine' ? .16 : l.shelf === 'bubbles' ? (/prosecco|champagne|sparkling (wine|ros)|cava|brut/i.test(l.name) ? .11 : /beer|lager|stout|cider/i.test(l.name) && !/ginger/i.test(l.name) ? .05 : 0) : 0;
 
 const FIX = root.FIX || (typeof require !== 'undefined' ? require('./fix.js') : {});
 function score(d) {
