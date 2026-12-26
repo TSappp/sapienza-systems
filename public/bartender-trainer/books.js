@@ -166,36 +166,6 @@ top Grapefruit Soda
 Garnish: Lime Wheel
 From: Haus Alpenz, Ian Burrell | https://alpenz.com/recipe-pMNgt0H88X.html
 
-# Añejo Highball
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-1.5 oz Añejo Tequila
-5 oz Soda Water
-Garnish: Orange Twist
-From: Patrón | https://www.patrontequila.com/cocktails/patron-anejo/anejo-highball.html
-
-# Añejo Julep
-Glass: Mug
-Ice: Crushed
-Method: Build in the glass
-2 oz Añejo Tequila
-0.5 oz Agave Syrup
-6 leaves Mint
-Garnish: Mint Sprig
-Remember: Muddle the mint with the syrup in the cup first.
-From: Patrón, Stephen Halpin | https://www.patrontequila.com/cocktails/patron-anejo/anejo-julep.html
-
-# Añejo Old Fashioned
-Glass: Rocks
-Ice: Big rock
-Method: Build in the glass
-2 oz Añejo Tequila
-0.25 oz Simple Syrup
-1 dash Angostura Bitters
-Garnish: Orange Twist
-From: Patrón | https://www.patrontequila.com/cocktails/patron-anejo/patr-n-old-fashioned.html
-
 # Apple Brandy Alexander
 Glass: Martini
 Ice: None
@@ -425,17 +395,6 @@ Method: Shake and strain
 0.5 oz Lemon Juice
 Garnish: Orange Slice, Mint Sprig, Cherry
 From: Bar Assistant, Vincent Sardi | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bourbon-stone-sour
-
-# Bright Orchard Gin and Tonic
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-0.75 oz Gin
-0.75 oz Apple Juice
-0.25 oz Lemon Juice
-top Tonic Water
-Garnish: Apple Slice, Rosemary Sprig
-From: Bar Assistant, Hugh Anderson | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bright-orchard-gin-and-tonic
 
 # Brown Derby
 Glass: Coupe
