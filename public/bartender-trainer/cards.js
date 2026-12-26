@@ -27,9 +27,9 @@ function catalogue(menus, currentId, mine = {}) {
   return [...out.values()];
 }
 
-const DECKS = [['new', 'New this menu'], ['changed', 'Changed spec'], ['same', 'Carried over'], ['old', 'Older menus'], ['classic', 'Classics'], ['book', 'Published recipes']];
+const DECKS = [['new', 'New this menu'], ['changed', 'Changed spec'], ['same', 'Carried over'], ['old', 'Older menus'], ['classic', 'Classics'], ['book', 'More drinks']];
 const SPIRITS = E.SPIRITS.map(s => s[0]), STYLES = [['stirred', 'Stirred'], ['shaken', 'Shaken'], ['tall', 'Tall and fizzy']];
-const SETS = { stirred: ['old', 'manhattan', 'negroni'], shaken: ['sour', 'daisy', 'other'], tall: ['tall', 'spritz'] }; // how the public version splits the classics
+const SETS = { stirred: ['old', 'manhattan', 'negroni'], shaken: ['sour', 'daisy', 'other'], tall: ['tall', 'spritz', 'highball', 'savory'] }; // how the public version splits the classics
 // picks says where the drinks come from. by narrows that to some spirits, or to stirred, shaken or tall.
 const inDecks = (x, picks, by = []) => { const sp = by.filter(k => SPIRITS.includes(k)), st = by.filter(k => STYLES.some(s => s[0] === k)); return from(x, picks) && (!sp.length || x.spirits.some(k => sp.includes(k))) && (!st.length || st.includes(x.style)); };
 const from = (x, picks) => picks.includes('all') || picks.includes(x.status) || (picks.includes('zero') && !!x.d.zero) || (x.status === 'classic' && picks.some(k => SETS[k] && SETS[k].includes(x.family)));

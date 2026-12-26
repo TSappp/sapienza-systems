@@ -286,14 +286,14 @@ Garnish: Lime Wheel
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bacardi-cocktail
 
 # Barracuda
-Glass: Coupe
-Ice: None
+Glass: Collins
+Ice: Cubes
 Method: Shake and strain
 1.5 oz Aged Rum
 0.5 oz Galliano
-1 dash Lime Juice
-1 dash Prosecco
 2 oz Pineapple Juice
+1 dash Lime Juice
+top Prosecco
 Garnish: Pineapple Wedge, Cherry
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/barracuda
 
@@ -418,6 +418,7 @@ From: Haus Alpenz | https://alpenz.com/recipe-bQkVnoqLlE.html
 
 # Campari Spritz
 Glass: Wine
+Ice: Cubes
 Method: Build in the glass
 2 oz Campari
 3 oz Prosecco
@@ -448,20 +449,6 @@ Method: Build in the glass
 3 oz Soda Water
 Garnish: Grapefruit Twist
 From: Haus Alpenz | https://alpenz.com/recipe-T6cBRKNyN3.html
-
-# Caribbean Ember
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-1.5 oz Dark Rum
-0.5 oz Rye
-0.5 oz Pineapple Juice
-0.25 oz Lime Juice
-0.25 oz Maple Syrup
-5 dashes Angostura Bitters
-top Ginger Beer
-Garnish: Mint Sprig, Lime Wheel, Pineapple Wedge, Edible Flower
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/caribbean-ember-2
 
 # Catalan Cocktail
 Glass: Collins
@@ -527,6 +514,7 @@ From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cockt
 
 # Dead Man's Handle
 Glass: Rocks
+Ice: Cubes
 Method: Shake and strain
 1.5 oz Blanco Tequila
 0.75 oz Aperol
@@ -1045,19 +1033,6 @@ Method: Stir and strain
 Garnish: Orange Twist
 From: Haus Alpenz | https://alpenz.com/recipe-zXcS4lWMDO.html
 
-# Mai-Tai
-Glass: Rocks
-Ice: Cubes
-Method: Shake and strain
-1 oz Dark Rum
-1 oz Rhum Agricole
-0.5 oz Dry Curaçao
-0.5 oz Orgeat
-1 oz Lime Juice
-0.25 oz Simple Syrup
-Garnish: Pineapple Wedge, Mint Sprig, Lime Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/mai-tai
-
 # Man O' War
 Glass: Coupe
 Ice: None
@@ -1295,17 +1270,6 @@ Method: Shake and strain
 4 dashes Orange Bitters
 Garnish: Pineapple Wedge
 From: Haus Alpenz, Ryan Fitzgerald, San Francisco | https://alpenz.com/recipe-rul5fzmTkS.html
-
-# Planter’s Punch
-Glass: Rocks
-Ice: Cubes
-Method: Build in the glass
-1.5 oz Jamaican Rum
-0.5 oz Lime Juice
-1 oz Simple Syrup
-3 dashes Angostura Bitters
-Garnish: Orange Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/planters-punch
 
 # Prado
 Glass: Coupe
@@ -1649,6 +1613,1655 @@ Method: Shake and strain
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/yellow-bird
 `
  },
+ "house": {
+  "name": "Popular drinks",
+  "book": true,
+  "year": 3,
+  "note": "Drinks people order everywhere, with our own measures. The sugar, acid and dilution are worked out, but nobody has tasted them yet.",
+  "text": `
+# Agua de Valencia
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+2 oz Orange Juice
+0.5 oz Vodka
+0.5 oz Gin
+top Sparkling Wine
+Garnish: Orange Slice
+Remember: From Valencia, Spain, 1959.
+From: our own measures, not tasted yet
+
+# Alabama Slammer
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+1 oz Bourbon
+0.5 oz Sloe Gin
+0.5 oz Amaretto
+2 oz Orange Juice
+0.5 oz Lemon Juice
+Garnish: Orange Slice, Cherry
+From: our own measures, not tasted yet
+
+# Apple Martini
+Glass: Martini
+Ice: None
+Method: Shake and strain
+2 oz Vodka
+1 oz Apple Schnapps
+0.75 oz Lemon Juice
+0.25 oz Simple Syrup
+Garnish: Apple Slice
+From: our own measures, not tasted yet
+
+# Arak and Grapefruit
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Arak
+0.25 oz Simple Syrup
+top Grapefruit Juice
+Garnish: Mint Sprig
+Remember: From Israel and Lebanon.
+From: our own measures, not tasted yet
+
+# Army and Navy
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Gin
+0.75 oz Lemon Juice
+0.75 oz Orgeat
+1 dash Angostura Bitters
+Garnish: Lemon Twist
+From: our own measures, not tasted yet
+
+# Arnold Palmer (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+3 oz Lemonade
+3 oz Iced Tea
+Garnish: Lemon Wheel
+From: our own measures, not tasted yet
+
+# Bahama Mama
+Glass: Collins
+Ice: Crushed
+Method: Shake and strain
+1 oz Aged Rum
+0.75 oz Coconut Rum
+0.5 oz Coffee Liqueur
+2 oz Pineapple Juice
+0.5 oz Lemon Juice
+Garnish: Pineapple Wedge, Cherry
+From: our own measures, not tasted yet
+
+# Bamboo
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1.5 oz Fino Sherry
+1.5 oz Dry Vermouth
+1 dash Angostura Bitters
+1 dash Orange Bitters
+Garnish: Lemon Twist
+Remember: Louis Eppinger, Yokohama, 1890s.
+From: our own measures, not tasted yet
+
+# Banana Daiquiri
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1.5 oz Aged Rum
+0.75 oz Banana Liqueur
+0.75 oz Lime Juice
+0.25 oz Simple Syrup
+Garnish: Banana Slice
+From: our own measures, not tasted yet
+
+# Basil Gimlet
+Glass: Coupe
+Ice: None
+Method: Muddle, shake and double strain
+2 oz Gin
+0.75 oz Lime Juice
+0.75 oz Simple Syrup
+6 leaves Basil
+Garnish: Basil Leaf
+From: our own measures, not tasted yet
+
+# Batanga
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Blanco Tequila
+0.5 oz Lime Juice
+top Cola
+rim Salt
+Garnish: Lime Wedge
+Remember: La Capilla, the town of Tequila, Mexico.
+From: our own measures, not tasted yet
+
+# Batida de Coco
+Glass: Rocks
+Ice: Crushed
+Method: Shake and strain
+2 oz Cachaça
+1 oz Coconut Cream
+0.75 oz Lime Juice
+Garnish: Nutmeg
+Remember: From Brazil.
+From: our own measures, not tasted yet
+
+# Batida de Maracujá
+Glass: Rocks
+Ice: Crushed
+Method: Shake and strain
+2 oz Cachaça
+1 oz Passion Fruit Purée
+0.5 oz Lime Juice
+0.75 oz Simple Syrup
+Remember: From Brazil.
+From: our own measures, not tasted yet
+
+# Bee's Knees
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Gin
+0.75 oz Lemon Juice
+0.75 oz Honey Syrup
+Garnish: Lemon Twist
+From: our own measures, not tasted yet
+
+# Beton
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Becherovka
+0.25 oz Lemon Juice
+top Tonic Water
+Garnish: Lemon Wheel
+Remember: From the Czech Republic.
+From: our own measures, not tasted yet
+
+# Black Velvet
+Glass: Flute
+Ice: None
+Method: Build in the glass
+3 oz Stout
+3 oz Champagne
+Remember: Brooks's Club, London, 1861.
+From: our own measures, not tasted yet
+
+# Blackberry Bourbon Smash
+Glass: Rocks
+Ice: Crushed
+Method: Muddle, shake and double strain
+2 oz Bourbon
+0.75 oz Lemon Juice
+0.5 oz Crème de Mûre
+0.5 oz Simple Syrup
+6 leaves Mint
+Garnish: Mint Sprig, Blackberry
+From: our own measures, not tasted yet
+
+# Bloody Caesar
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Vodka
+4 oz Clamato Juice
+0.25 oz Lime Juice
+2 dashes Worcestershire
+2 dashes Hot Sauce
+rim Celery Salt
+Garnish: Celery Stick, Lime Wedge
+Remember: Walter Chell, Calgary, 1969.
+From: our own measures, not tasted yet
+
+# Bloody Maria
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Blanco Tequila
+4 oz Tomato Juice
+0.5 oz Lime Juice
+3 dashes Worcestershire
+3 dashes Hot Sauce
+rim Salt
+Garnish: Lime Wedge, Celery Stick
+From: our own measures, not tasted yet
+
+# Blue Hawaii
+Glass: Collins
+Ice: Crushed
+Method: Shake and strain
+0.75 oz White Rum
+0.75 oz Vodka
+0.5 oz Blue Curaçao
+2 oz Pineapple Juice
+0.75 oz Lemon Juice
+0.5 oz Simple Syrup
+Garnish: Pineapple Wedge, Cherry
+Remember: Harry Yee, Waikiki, 1957.
+From: our own measures, not tasted yet
+
+# Blue Lagoon
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Vodka
+0.75 oz Blue Curaçao
+top Lemonade
+Garnish: Lemon Wheel, Cherry
+Remember: From Harry's New York Bar, Paris.
+From: our own measures, not tasted yet
+
+# Bombardino
+Glass: Mug
+Ice: None
+Method: Build in the glass
+2 oz Advocaat
+1 oz Brandy
+add Whipped Cream
+Garnish: Cinnamon Stick
+Remember: From the ski slopes of Italy, served hot.
+From: our own measures, not tasted yet
+
+# Brandy Sour
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Brandy
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+2 dashes Angostura Bitters
+Garnish: Lemon Wheel
+From: our own measures, not tasted yet
+
+# Cadillac Margarita
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Reposado Tequila
+0.75 oz Lime Juice
+0.75 oz Grand Marnier
+0.25 oz Agave Syrup
+rim Salt
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Caipiroska
+Glass: Rocks
+Ice: Crushed
+Method: Build in the glass
+2 oz Vodka
+add Lime Wedges
+0.75 oz Simple Syrup
+Garnish: Lime Wedge
+Remember: Brazil's Caipirinha, with vodka.
+From: our own measures, not tasted yet
+
+# Cantarito
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Reposado Tequila
+0.5 oz Lime Juice
+1 oz Orange Juice
+1 oz Grapefruit Juice
+top Grapefruit Soda
+rim Salt
+Garnish: Lime Wedge, Orange Slice
+Remember: From Jalisco, Mexico.
+From: our own measures, not tasted yet
+
+# Carajillo
+Glass: Rocks
+Ice: Big rock
+Method: Shake and strain
+1.5 oz Licor 43
+1.5 oz Espresso
+Remember: From Spain, and now Mexico's after-dinner drink.
+From: our own measures, not tasted yet
+
+# Chilcano
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Pisco
+0.5 oz Lime Juice
+2 dashes Angostura Bitters
+top Ginger Ale
+Garnish: Lime Wedge
+Remember: From Peru.
+From: our own measures, not tasted yet
+
+# Chocolate Martini
+Glass: Martini
+Ice: None
+Method: Shake and strain
+1.5 oz Vodka
+1 oz Crème de Cacao
+1 oz Irish Cream
+0.5 oz Heavy Cream
+Garnish: Grated Chocolate
+From: our own measures, not tasted yet
+
+# Cinderella (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+1.5 oz Orange Juice
+1.5 oz Pineapple Juice
+0.75 oz Lemon Juice
+0.25 oz Grenadine
+top Ginger Ale
+Garnish: Orange Slice
+From: our own measures, not tasted yet
+
+# Coquito
+Glass: Rocks
+Ice: None
+Method: Shake and strain
+1.5 oz White Rum
+1 oz Coconut Cream
+1.5 oz Milk
+1 barspoon Cinnamon Syrup
+Garnish: Cinnamon Stick, Nutmeg
+Remember: Puerto Rico's Christmas drink.
+From: our own measures, not tasted yet
+
+# Cucumber Collins
+Glass: Collins
+Ice: Cubes
+Method: Muddle, shake and double strain
+2 oz Gin
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+4 slices Cucumber
+top Soda Water
+Garnish: Cucumber Slice
+From: our own measures, not tasted yet
+
+# Cucumber Cooler (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Muddle, shake and double strain
+4 slices Cucumber
+6 leaves Mint
+0.75 oz Lime Juice
+0.75 oz Simple Syrup
+top Soda Water
+Garnish: Cucumber Slice, Mint Sprig
+From: our own measures, not tasted yet
+
+# Cucumber Gimlet
+Glass: Coupe
+Ice: None
+Method: Muddle, shake and double strain
+2 oz Gin
+0.75 oz Lime Juice
+0.75 oz Simple Syrup
+4 slices Cucumber
+Garnish: Cucumber Slice
+From: our own measures, not tasted yet
+
+# Cynar Spritz
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+2 oz Cynar
+3 oz Prosecco
+1 oz Soda Water
+Garnish: Orange Slice, Olive
+From: our own measures, not tasted yet
+
+# Dawa
+Glass: Rocks
+Ice: Crushed
+Method: Build in the glass
+2 oz Vodka
+add Lime Wedges
+0.75 oz Honey Syrup
+Garnish: Lime Wedge
+Remember: From Nairobi, Kenya; the name means medicine.
+From: our own measures, not tasted yet
+
+# Dirty Shirley
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+0.5 oz Grenadine
+0.25 oz Lime Juice
+top Lemon-Lime Soda
+Garnish: Cherry
+From: our own measures, not tasted yet
+
+# Dirty Vodka Martini
+Glass: Martini
+Ice: None
+Method: Stir and strain
+2.5 oz Vodka
+0.5 oz Dry Vermouth
+0.5 oz Olive Brine
+Garnish: Olive
+From: our own measures, not tasted yet
+
+# Eggnog
+Glass: Rocks
+Ice: None
+Method: Shake and strain
+1 oz Cognac
+1 oz Aged Rum
+0.75 oz Simple Syrup
+1.5 oz Milk
+0.5 oz Heavy Cream
+add Whole Egg
+Garnish: Nutmeg
+From: our own measures, not tasted yet
+
+# El Diablo
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+1.5 oz Reposado Tequila
+0.5 oz Crème de Cassis
+0.75 oz Lime Juice
+top Ginger Beer
+Garnish: Lime Wedge
+Remember: After a 1940s Trader Vic drink.
+From: our own measures, not tasted yet
+
+# Espresso Tonic (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Espresso
+top Tonic Water
+Garnish: Orange Twist
+Remember: From Sweden.
+From: our own measures, not tasted yet
+
+# Fernet and Coke
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Fernet-Branca
+top Cola
+Remember: Argentina's favorite.
+From: our own measures, not tasted yet
+
+# Finnish Long Drink
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Gin
+top Grapefruit Soda
+Garnish: Grapefruit Slice
+Remember: Lonkero, first served at the 1952 Helsinki Olympics.
+From: our own measures, not tasted yet
+
+# Fuzzy Navel
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Peach Schnapps
+4 oz Orange Juice
+Garnish: Orange Slice
+From: our own measures, not tasted yet
+
+# Gibson
+Glass: Martini
+Ice: None
+Method: Stir and strain
+2.5 oz Gin
+0.5 oz Dry Vermouth
+Garnish: Cocktail Onion
+From: our own measures, not tasted yet
+
+# Gin and It
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1.5 oz Gin
+1.5 oz Sweet Vermouth
+1 dash Orange Bitters
+Garnish: Cherry
+From: our own measures, not tasted yet
+
+# Gin and Soda
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Gin
+top Soda Water
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Gin Buck
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Gin
+0.5 oz Lime Juice
+top Ginger Ale
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Gin Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+2 oz Gin
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+top Soda Water
+Garnish: Lemon Wheel
+From: our own measures, not tasted yet
+
+# Gin Mule
+Glass: Mug
+Ice: Cubes
+Method: Build in the glass
+2 oz Gin
+0.5 oz Lime Juice
+top Ginger Beer
+Garnish: Lime Wheel, Mint Sprig
+From: our own measures, not tasted yet
+
+# Gin Rickey
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Gin
+0.75 oz Lime Juice
+top Soda Water
+Garnish: Lime Wedge
+Remember: From Washington, D.C., 1880s.
+From: our own measures, not tasted yet
+
+# Gin Sour
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Gin
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+add Egg White
+Garnish: Lemon Twist
+From: our own measures, not tasted yet
+
+# Godmother
+Glass: Rocks
+Ice: Big rock
+Method: Stir and strain
+2 oz Vodka
+0.5 oz Amaretto
+From: our own measures, not tasted yet
+
+# Greyhound
+Glass: Rocks
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+top Grapefruit Juice
+Garnish: Grapefruit Slice
+From: our own measures, not tasted yet
+
+# Harvard
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1.75 oz Cognac
+0.75 oz Sweet Vermouth
+2 dashes Angostura Bitters
+Garnish: Orange Twist
+From: our own measures, not tasted yet
+
+# Hot Buttered Rum
+Glass: Mug
+Ice: None
+Method: Build in the glass
+2 oz Aged Rum
+0.75 oz Maple Syrup
+1 barspoon Butter
+4 oz Hot Water
+Garnish: Nutmeg
+From: our own measures, not tasted yet
+
+# Hot Toddy
+Glass: Mug
+Ice: None
+Method: Build in the glass
+1.5 oz Bourbon
+0.5 oz Lemon Juice
+0.75 oz Honey Syrup
+4 oz Hot Water
+Garnish: Lemon Wheel, Cinnamon Stick
+From: our own measures, not tasted yet
+
+# Hugo Spritz
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+1 oz Elderflower Liqueur
+0.25 oz Lime Juice
+3 oz Prosecco
+1 oz Soda Water
+Garnish: Mint Sprig, Lime Wheel
+Remember: From South Tyrol, Italy.
+From: our own measures, not tasted yet
+
+# Hurricane
+Glass: Collins
+Ice: Crushed
+Method: Shake and strain
+1 oz White Rum
+1 oz Dark Rum
+1 oz Passion Fruit Purée
+1 oz Orange Juice
+0.5 oz Lime Juice
+0.5 oz Simple Syrup
+0.25 oz Grenadine
+Garnish: Orange Slice, Cherry
+Remember: From New Orleans, 1940s.
+From: our own measures, not tasted yet
+
+# Irish Mule
+Glass: Mug
+Ice: Cubes
+Method: Build in the glass
+2 oz Irish Whiskey
+0.5 oz Lime Juice
+top Ginger Beer
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Jack Rose
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Applejack
+0.75 oz Lime Juice
+0.75 oz Grenadine
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Japanese Slipper
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1 oz Melon Liqueur
+1 oz Cointreau
+0.75 oz Lemon Juice
+Garnish: Cherry
+Remember: Jean-Paul Bourguignon, Melbourne, 1984.
+From: our own measures, not tasted yet
+
+# Japanese Whisky Highball
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Japanese Whisky
+top Soda Water
+Garnish: Lemon Twist
+Remember: How whisky is poured across Japan.
+From: our own measures, not tasted yet
+
+# John Daly
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Vodka
+3 oz Iced Tea
+3 oz Lemonade
+Garnish: Lemon Wheel
+From: our own measures, not tasted yet
+
+# Kalimotxo
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+4 oz Red Wine
+4 oz Cola
+Garnish: Lemon Wedge
+Remember: From the Basque Country.
+From: our own measures, not tasted yet
+
+# Kamikaze
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1.5 oz Vodka
+1 oz Triple Sec
+0.75 oz Lime Juice
+1 barspoon Simple Syrup
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Kir Imperial
+Glass: Flute
+Ice: None
+Method: Build in the glass
+0.5 oz Raspberry Liqueur
+4.5 oz Champagne
+Garnish: Raspberry
+Remember: From France.
+From: our own measures, not tasted yet
+
+# Lemon Chuhai
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Shochu
+0.75 oz Lemon Juice
+0.5 oz Simple Syrup
+top Soda Water
+Garnish: Lemon Wheel
+Remember: From Japan.
+From: our own measures, not tasted yet
+
+# Lemon Drop Martini
+Glass: Martini
+Ice: None
+Method: Shake and strain
+2 oz Vodka
+0.5 oz Triple Sec
+0.75 oz Lemon Juice
+0.5 oz Simple Syrup
+rim Sugar
+Garnish: Lemon Twist
+Remember: Created in San Francisco, 1970s.
+From: our own measures, not tasted yet
+
+# Lemon, Lime and Bitters (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.25 oz Lime Juice
+5 dashes Angostura Bitters
+top Lemon-Lime Soda
+Garnish: Lime Wheel
+Remember: Australia's favorite; the bitters add a trace of alcohol.
+From: our own measures, not tasted yet
+
+# Lillet Spritz
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+2 oz Lillet Blanc
+top Tonic Water
+Garnish: Cucumber Slice, Strawberry
+Remember: From France.
+From: our own measures, not tasted yet
+
+# Lillet Wild Berry
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+1.75 oz Lillet Blanc
+top Berry Soda
+Garnish: Strawberry, Mint Sprig
+Remember: A summer favorite in Germany.
+From: our own measures, not tasted yet
+
+# Limoncello Spritz
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Limoncello
+3 oz Prosecco
+1 oz Soda Water
+0.25 oz Lemon Juice
+Garnish: Lemon Wheel, Mint Sprig
+From: our own measures, not tasted yet
+
+# Lychee Martini
+Glass: Martini
+Ice: None
+Method: Shake and strain
+2 oz Vodka
+1 oz Lychee Liqueur
+0.25 oz Lime Juice
+0.25 oz Dry Vermouth
+Garnish: Lychee
+From: our own measures, not tasted yet
+
+# Madras
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+3 oz Cranberry Juice
+1 oz Orange Juice
+Garnish: Orange Slice
+From: our own measures, not tasted yet
+
+# Malibu Bay Breeze
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Coconut Rum
+2 oz Cranberry Juice
+2 oz Pineapple Juice
+0.25 oz Lime Juice
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Maple Old Fashioned
+Glass: Rocks
+Ice: Big rock
+Method: Stir and strain
+2 oz Rye
+0.25 oz Maple Syrup
+2 dashes Angostura Bitters
+1 dash Orange Bitters
+Garnish: Orange Twist
+From: our own measures, not tasted yet
+
+# Marianito
+Glass: Rocks
+Ice: Cubes
+Method: Stir and strain
+2 oz Sweet Vermouth
+0.5 oz Gin
+0.25 oz Dry Curaçao
+1 dash Angostura Bitters
+Garnish: Olive, Orange Slice
+Remember: From the Basque Country.
+From: our own measures, not tasted yet
+
+# Mezcal Margarita
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Mezcal
+0.75 oz Lime Juice
+0.75 oz Cointreau
+1 barspoon Agave Syrup
+rim Salt
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Michelada
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 oz Lime Juice
+2 dashes Worcestershire
+2 dashes Hot Sauce
+1 oz Tomato Juice
+top Lager
+rim Salt
+Garnish: Lime Wedge
+Remember: From Mexico.
+From: our own measures, not tasted yet
+
+# Midori Sour
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+1.25 oz Melon Liqueur
+0.75 oz Vodka
+0.5 oz Lemon Juice
+0.5 oz Lime Juice
+add Egg White
+top Soda Water
+Garnish: Lemon Wheel, Cherry
+From: our own measures, not tasted yet
+
+# Milano-Torino
+Glass: Rocks
+Ice: Big rock
+Method: Build in the glass
+1.5 oz Campari
+1.5 oz Sweet Vermouth
+Garnish: Orange Slice
+Remember: From Italy, 1860s.
+From: our own measures, not tasted yet
+
+# Monaco
+Glass: Collins
+Ice: None
+Method: Build in the glass
+0.5 oz Grenadine
+3 oz Lemon-Lime Soda
+6 oz Lager
+Garnish: Lemon Wheel
+Remember: From France.
+From: our own measures, not tasted yet
+
+# Monkey Gland
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Gin
+1 oz Orange Juice
+0.5 oz Lemon Juice
+0.5 oz Grenadine
+1 dash Absinthe
+Garnish: Orange Twist
+Remember: Harry MacElhone, Paris, 1920s.
+From: our own measures, not tasted yet
+
+# Mudslide
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+1 oz Vodka
+1 oz Coffee Liqueur
+1 oz Irish Cream
+1 oz Heavy Cream
+Garnish: Grated Chocolate
+From: our own measures, not tasted yet
+
+# Mulled Wine
+Glass: Mug
+Ice: None
+Method: Build in the glass
+5 oz Red Wine
+0.5 oz Brandy
+0.75 oz Cinnamon Syrup
+0.5 oz Orange Juice
+Garnish: Orange Slice, Cinnamon Stick
+Remember: Warm it gently; never let it boil.
+From: our own measures, not tasted yet
+
+# Navy Grog
+Glass: Rocks
+Ice: Crushed
+Method: Shake and strain
+1 oz White Rum
+1 oz Dark Rum
+0.75 oz Lime Juice
+0.75 oz Grapefruit Juice
+0.75 oz Honey Syrup
+1 oz Soda Water
+Garnish: Mint Sprig
+Remember: After Don the Beachcomber's 1940s drink.
+From: our own measures, not tasted yet
+
+# Negroni Sbagliato
+Glass: Rocks
+Ice: Cubes
+Method: Build in the glass
+1 oz Campari
+1 oz Sweet Vermouth
+2 oz Prosecco
+Garnish: Orange Slice
+Remember: Bar Basso, Milan, 1970s.
+From: our own measures, not tasted yet
+
+# Old Pal
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1.5 oz Rye
+0.75 oz Campari
+0.75 oz Dry Vermouth
+Garnish: Lemon Twist
+Remember: Harry MacElhone, Paris, 1920s.
+From: our own measures, not tasted yet
+
+# Ouzo Lemonade
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Ouzo
+top Lemonade
+Garnish: Mint Sprig
+Remember: From Greece.
+From: our own measures, not tasted yet
+
+# Peach Bourbon Smash
+Glass: Rocks
+Ice: Crushed
+Method: Muddle, shake and double strain
+2 oz Bourbon
+0.75 oz Lemon Juice
+0.5 oz Peach Liqueur
+0.5 oz Simple Syrup
+6 leaves Mint
+Garnish: Mint Sprig, Peach Slice
+From: our own measures, not tasted yet
+
+# Pegu Club
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Gin
+0.75 oz Dry Curaçao
+0.75 oz Lime Juice
+0.25 oz Simple Syrup
+1 dash Angostura Bitters
+1 dash Orange Bitters
+Garnish: Lime Wheel
+Remember: Named for a club in Rangoon, 1920s.
+From: our own measures, not tasted yet
+
+# Pimm's Cup
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Pimm's No. 1
+0.25 oz Lemon Juice
+top Lemon-Lime Soda
+Garnish: Cucumber Slice, Strawberry, Mint Sprig
+Remember: England's summer drink.
+From: our own measures, not tasted yet
+
+# Pink Gin
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+2.5 oz Gin
+4 dashes Angostura Bitters
+Garnish: Lemon Twist
+Remember: From the British Royal Navy.
+From: our own measures, not tasted yet
+
+# Pink Lady
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1.5 oz Gin
+0.5 oz Applejack
+0.75 oz Lemon Juice
+0.75 oz Grenadine
+add Egg White
+Garnish: Cherry
+From: our own measures, not tasted yet
+
+# Piscola
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Pisco
+top Cola
+Garnish: Lemon Wheel
+Remember: From Chile.
+From: our own measures, not tasted yet
+
+# Planter's Punch
+Glass: Collins
+Ice: Crushed
+Method: Shake and strain
+2 oz Jamaican Rum
+0.75 oz Lime Juice
+0.75 oz Demerara Syrup
+2 dashes Angostura Bitters
+top Soda Water
+Garnish: Mint Sprig, Orange Slice
+Remember: From Jamaica.
+From: our own measures, not tasted yet
+
+# Poncha
+Glass: Rocks
+Ice: None
+Method: Shake and strain
+2 oz White Rum
+1 oz Lemon Juice
+1 oz Orange Juice
+0.75 oz Honey Syrup
+Garnish: Lemon Twist
+Remember: From Madeira, where it is made with cane rum.
+From: our own measures, not tasted yet
+
+# Porto Tónico
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+2 oz White Port
+4 oz Tonic Water
+Garnish: Orange Slice, Mint Sprig
+Remember: From Porto, Portugal.
+From: our own measures, not tasted yet
+
+# Puccini
+Glass: Flute
+Ice: None
+Method: Build in the glass
+1.5 oz Mandarin Juice
+3.5 oz Prosecco
+Remember: From Cortina, Italy.
+From: our own measures, not tasted yet
+
+# Queen's Park Swizzle
+Glass: Collins
+Ice: Crushed
+Method: Build in the glass
+2 oz Aged Rum
+0.75 oz Lime Juice
+0.75 oz Demerara Syrup
+8 leaves Mint
+4 dashes Angostura Bitters
+Garnish: Mint Sprig
+Remember: From Trinidad, 1920s.
+From: our own measures, not tasted yet
+
+# Raspberry Gin Fizz
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+1.5 oz Gin
+0.5 oz Raspberry Liqueur
+0.75 oz Lemon Juice
+0.5 oz Simple Syrup
+top Soda Water
+Garnish: Raspberry
+From: our own measures, not tasted yet
+
+# Rebujito
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+3 oz Fino Sherry
+0.25 oz Lemon Juice
+top Lemon-Lime Soda
+Garnish: Mint Sprig
+Remember: From Andalusia, Spain.
+From: our own measures, not tasted yet
+
+# Red Sangria
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+4 oz Red Wine
+0.75 oz Brandy
+0.5 oz Triple Sec
+1 oz Orange Juice
+0.25 oz Simple Syrup
+1 oz Soda Water
+Garnish: Orange Slice
+Remember: From Spain, made here by the glass.
+From: our own measures, not tasted yet
+
+# Red Snapper
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Gin
+4 oz Tomato Juice
+0.5 oz Lemon Juice
+3 dashes Worcestershire
+3 dashes Hot Sauce
+Garnish: Celery Stick, Lemon Wedge
+From: our own measures, not tasted yet
+
+# Rock Shandy (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+3 oz Lemonade
+3 dashes Angostura Bitters
+top Soda Water
+Garnish: Lemon Wheel
+Remember: From southern Africa; the bitters add a trace of alcohol.
+From: our own measures, not tasted yet
+
+# Rossini
+Glass: Flute
+Ice: None
+Method: Build in the glass
+1.5 oz Strawberry Purée
+3.5 oz Prosecco
+Garnish: Strawberry
+Remember: From Italy.
+From: our own measures, not tasted yet
+
+# Rum and Coke
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz White Rum
+top Cola
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Rum Old Fashioned
+Glass: Rocks
+Ice: Big rock
+Method: Stir and strain
+2 oz Aged Rum
+0.25 oz Demerara Syrup
+2 dashes Angostura Bitters
+1 dash Orange Bitters
+Garnish: Orange Twist
+From: our own measures, not tasted yet
+
+# Rum Punch
+Glass: Collins
+Ice: Crushed
+Method: Shake and strain
+2 oz Aged Rum
+0.75 oz Lime Juice
+0.5 oz Grenadine
+1.5 oz Orange Juice
+1.5 oz Pineapple Juice
+2 dashes Angostura Bitters
+Garnish: Orange Slice, Nutmeg
+Remember: Poured all over the Caribbean.
+From: our own measures, not tasted yet
+
+# Rum Swizzle
+Glass: Collins
+Ice: Crushed
+Method: Build in the glass
+2 oz Aged Rum
+1 oz Pineapple Juice
+1 oz Orange Juice
+0.75 oz Lime Juice
+0.5 oz Falernum
+2 dashes Angostura Bitters
+Garnish: Orange Slice, Cherry
+Remember: From Bermuda.
+From: our own measures, not tasted yet
+
+# Scotch and Soda
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Scotch
+top Soda Water
+Garnish: Lemon Twist
+From: our own measures, not tasted yet
+
+# Scotch Sour
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Scotch
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+add Egg White
+Garnish: Lemon Twist, Cherry
+From: our own measures, not tasted yet
+
+# Screwdriver
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+top Orange Juice
+Garnish: Orange Slice
+From: our own measures, not tasted yet
+
+# Seven and Seven
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Canadian Whisky
+top Lemon-Lime Soda
+Garnish: Lemon Wedge
+From: our own measures, not tasted yet
+
+# Shandy
+Glass: Collins
+Ice: None
+Method: Build in the glass
+6 oz Lager
+4 oz Lemonade
+Garnish: Lemon Wheel
+Remember: Radler in Germany, panaché in France.
+From: our own measures, not tasted yet
+
+# Shirley Temple (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Grenadine
+0.5 oz Lime Juice
+top Ginger Ale
+Garnish: Cherry
+From: our own measures, not tasted yet
+
+# Siesta Sunrise (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+3 oz Orange Juice
+0.5 oz Lime Juice
+0.5 oz Grenadine
+top Soda Water
+Garnish: Orange Slice
+From: our own measures, not tasted yet
+
+# Skinny Margarita
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Blanco Tequila
+0.75 oz Lime Juice
+0.5 oz Orange Juice
+0.25 oz Agave Syrup
+1 oz Soda Water
+rim Salt
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Sloe Gin Fizz
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+1.5 oz Sloe Gin
+0.5 oz Gin
+0.75 oz Lemon Juice
+0.25 oz Simple Syrup
+top Soda Water
+Garnish: Orange Slice, Cherry
+From: our own measures, not tasted yet
+
+# Snakebite
+Glass: Collins
+Ice: None
+Method: Build in the glass
+6 oz Lager
+6 oz Hard Cider
+Remember: From Britain.
+From: our own measures, not tasted yet
+
+# Somaek
+Glass: Collins
+Ice: None
+Method: Build in the glass
+1.5 oz Soju
+8 oz Lager
+Remember: From South Korea.
+From: our own measures, not tasted yet
+
+# Southside Fizz
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+2 oz Gin
+0.75 oz Lime Juice
+0.75 oz Simple Syrup
+6 leaves Mint
+top Soda Water
+Garnish: Mint Sprig
+From: our own measures, not tasted yet
+
+# Spicy Margarita
+Glass: Rocks
+Ice: Cubes
+Method: Muddle, shake and double strain
+2 oz Blanco Tequila
+0.75 oz Lime Juice
+0.5 oz Cointreau
+0.5 oz Agave Syrup
+3 slices Jalapeño
+rim Salt
+Garnish: Jalapeño Slice, Lime Wheel
+From: our own measures, not tasted yet
+
+# Strawberry Margarita
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Blanco Tequila
+0.75 oz Lime Juice
+0.5 oz Triple Sec
+1 oz Strawberry Purée
+0.25 oz Agave Syrup
+rim Salt
+Garnish: Strawberry
+From: our own measures, not tasted yet
+
+# Szarlotka
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Bison Grass Vodka
+4 oz Apple Juice
+Garnish: Cinnamon Stick
+Remember: From Poland; the name means apple pie.
+From: our own measures, not tasted yet
+
+# Tequila Old Fashioned
+Glass: Rocks
+Ice: Big rock
+Method: Stir and strain
+2 oz Reposado Tequila
+1 barspoon Agave Syrup
+2 dashes Angostura Bitters
+1 dash Orange Bitters
+Garnish: Grapefruit Twist
+From: our own measures, not tasted yet
+
+# Tequila Sour
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Blanco Tequila
+0.75 oz Lime Juice
+0.5 oz Agave Syrup
+add Egg White
+2 dashes Angostura Bitters
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Ti' Punch
+Glass: Rocks
+Ice: None
+Method: Build in the glass
+2 oz Rhum Agricole
+1 barspoon Simple Syrup
+add Lime Wedges
+Garnish: Lime Wedge
+Remember: From Martinique.
+From: our own measures, not tasted yet
+
+# Tinto de Verano
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+4 oz Red Wine
+3 oz Lemon-Lime Soda
+Garnish: Lemon Wheel
+Remember: Spain's summer drink.
+From: our own measures, not tasted yet
+
+# Toasted Almond
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+1 oz Amaretto
+1 oz Coffee Liqueur
+1.5 oz Heavy Cream
+From: our own measures, not tasted yet
+
+# Tommy's Margarita
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Reposado Tequila
+0.75 oz Lime Juice
+0.5 oz Agave Syrup
+Garnish: Lime Wheel
+Remember: Made famous by Julio Bermejo, Tommy's, San Francisco.
+From: our own measures, not tasted yet
+
+# Transfusion
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+1 oz Grape Juice
+0.25 oz Lime Juice
+top Ginger Ale
+Garnish: Lime Wheel
+Remember: The golf course drink.
+From: our own measures, not tasted yet
+
+# Vampiro
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Blanco Tequila
+1 oz Tomato Juice
+1 oz Orange Juice
+0.5 oz Lime Juice
+0.25 oz Grenadine
+3 dashes Hot Sauce
+top Grapefruit Soda
+rim Salt
+Garnish: Lime Wedge
+Remember: From Mexico.
+From: our own measures, not tasted yet
+
+# Virgin Mary (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+4 oz Tomato Juice
+0.5 oz Lemon Juice
+2 dashes Worcestershire
+2 dashes Hot Sauce
+Garnish: Celery Stick, Lemon Wedge
+From: our own measures, not tasted yet
+
+# Virgin Mojito (zero proof)
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 oz Lime Juice
+1 oz Simple Syrup
+8 leaves Mint
+top Soda Water
+Garnish: Mint Sprig, Lime Wheel
+From: our own measures, not tasted yet
+
+# Vodka Collins
+Glass: Collins
+Ice: Cubes
+Method: Shake and strain
+2 oz Vodka
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+top Soda Water
+Garnish: Lemon Wheel, Cherry
+From: our own measures, not tasted yet
+
+# Vodka Cranberry
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+0.25 oz Lime Juice
+top Cranberry Juice
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Vodka Gimlet
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Vodka
+0.75 oz Lime Juice
+0.75 oz Simple Syrup
+Garnish: Lime Wheel
+From: our own measures, not tasted yet
+
+# Vodka Lemonade
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+top Lemonade
+Garnish: Lemon Wheel
+From: our own measures, not tasted yet
+
+# Vodka Sour
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+2 oz Vodka
+0.75 oz Lemon Juice
+0.75 oz Simple Syrup
+add Egg White
+Garnish: Lemon Wheel
+From: our own measures, not tasted yet
+
+# Vodka Tonic
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Vodka
+top Tonic Water
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Washington Apple
+Glass: Rocks
+Ice: Cubes
+Method: Shake and strain
+1.5 oz Canadian Whisky
+1 oz Apple Schnapps
+1.5 oz Cranberry Juice
+0.5 oz Lemon Juice
+Garnish: Apple Slice
+From: our own measures, not tasted yet
+
+# Whiskey and Coke
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Bourbon
+top Cola
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# Whiskey Ginger
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Bourbon
+top Ginger Ale
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+
+# White Sangria
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+4 oz White Wine
+0.75 oz Peach Liqueur
+0.5 oz Brandy
+0.5 oz Lemon Juice
+1 oz Soda Water
+Garnish: Peach Slice, Mint Sprig
+Remember: From Spain, made here by the glass.
+From: our own measures, not tasted yet
+
+# Wisconsin Brandy Old Fashioned
+Glass: Rocks
+Ice: Cubes
+Method: Muddle, shake and double strain
+2 oz Brandy
+0.25 oz Simple Syrup
+add Orange Slices
+3 dashes Angostura Bitters
+top Lemon-Lime Soda
+Garnish: Orange Slice, Cherry
+Remember: The usual in Wisconsin, where brandy beats whiskey.
+From: our own measures, not tasted yet
+
+# Woo Woo
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 oz Vodka
+0.75 oz Peach Schnapps
+3 oz Cranberry Juice
+0.25 oz Lime Juice
+Garnish: Lime Wedge
+From: our own measures, not tasted yet
+`
+ },
  "savoy": {
   "name": "Old cocktail books, 1913 to 1930",
   "book": true,
@@ -1985,7 +3598,7 @@ From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-
 # Bud's Special
 Glass: Coupe
 Ice: None
-Method: Stir and strain
+Method: Shake and strain
 1 dash Angostura Bitters
 1 oz Heavy Cream
 2 oz Cointreau
@@ -2411,28 +4024,6 @@ Method: Stir and strain
 1.5 oz White Rum
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
-# Galvez Fizz
-Glass: Collins
-Ice: None
-Method: Shake and double strain
-1.5 oz Lemon Juice
-1 barspoon Sugar
-4 dashes Raspberry Syrup
-2 oz Gin
-add Egg White
-1 dash Orange Flower Water
-2 oz Heavy Cream
-top Soda Water
-From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
-
-# Gibson
-Glass: Coupe
-Ice: None
-Method: Stir and strain
-1.5 oz Dry Vermouth
-1.5 oz Gin
-From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
-
 # Gilroy
 Glass: Coupe
 Ice: None
@@ -2746,15 +4337,6 @@ Method: Shake and strain
 1 dash Grenadine
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
-# Maiden's Blush
-Glass: Coupe
-Ice: None
-Method: Stir and strain
-1 oz Absinthe
-2 oz Gin
-1 barspoon Grenadine
-From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
-
 # Mamie Taylor
 Glass: Collins
 Ice: Cubes
@@ -2852,6 +4434,7 @@ Method: Shake and strain
 1.5 oz Gin
 0.75 oz Lemon Juice
 0.75 oz Crème de Menthe
+top Champagne
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Moraine Cooler
@@ -3005,17 +4588,6 @@ add Strawberries
 top Soda Water
 From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
 
-# Pegu Club
-Glass: Coupe
-Ice: None
-Method: Stir and strain
-1 dash Angostura Bitters
-1 dash Orange Bitters
-1 barspoon Lime Juice
-1 oz Dry Curaçao
-2 oz Gin
-From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
-
 # Perfect Martini
 Glass: Coupe
 Ice: None
@@ -3042,15 +4614,6 @@ Method: Shake and strain
 1.5 barspoons Sugar
 2 oz White Rum
 top Soda Water
-From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
-
-# Pink Lady
-Glass: Coupe
-Ice: None
-Method: Shake and double strain
-add Egg White
-0.5 oz Grenadine
-2 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Pompier
@@ -3388,14 +4951,6 @@ Method: Shake and strain
 add Egg White
 0.75 oz Dry Vermouth
 0.75 oz Sweet Vermouth
-1.5 oz Gin
-From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
-
-# Silver Stallion
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-1.5 oz Vanilla Ice Cream
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
