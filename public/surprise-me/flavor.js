@@ -62,7 +62,7 @@ function sugar(l) {
   if (l.shelf === 'wine') return /ximénez/i.test(n) ? .8 : /sweet|port|antica|bianco|punt e mes|sangria|dubonnet|byrrh|bonal|rosa|lambrusco/i.test(n) ? .3 : /lillet|riesling|ros[eé]/i.test(n) ? .18 : .05;
   if (l.shelf === 'juices') return /lemon|lime|yuzu/i.test(n) ? 0 : /grapefruit|kalamansi|cranberry/i.test(n) ? .15 : .24;
   if (l.shelf === 'bubbles') return /soda water|brut|champagne/i.test(n) ? .01 : /prosecco|sparkling|cava/i.test(n) ? .04 : .2;
-  if (l.shelf === 'extras') return /lemonade|apple juice/i.test(n) ? .22 : /half (&|and) half|coconut milk|almond milk|^cream$|heavy/i.test(n) ? .12 : /cream|sugar$|caramel|meringue|foam/i.test(n) ? .5 : /berr/i.test(n) ? .1 : 0;
+  if (l.shelf === 'extras') return /sugar$/i.test(n) ? 1.3 : /lemonade|apple juice/i.test(n) ? .22 : /half (&|and) half|coconut milk|almond milk|^cream$|heavy/i.test(n) ? .12 : /cream|sugar$|caramel|meringue|foam/i.test(n) ? .5 : /berr/i.test(n) ? .1 : 0;
   return /vanilla|chocolate|coconut rum|jameson orange|pineapple|prebatch/i.test(n) ? .22 : 0;
 }
 const acid = l => l.unit === 'rim' ? 0 : l.shelf === 'juices' ? /lemon|lime|yuzu/i.test(l.name) ? 1 : /grapefruit|kalamansi|passion|pomegranate|cranberry/i.test(l.name) ? .3 : /orange|pineapple|tangerine|cherry/i.test(l.name) ? .12 : .06 : /shrub/i.test(l.name) ? .35 : /lemonade/i.test(l.name) ? .2 : /chinola/i.test(l.name) ? .3 : 0;
@@ -70,10 +70,10 @@ const proof = l => l.unit === 'rim' || /\bNA\b|empress na|flu[eè]re|non.alcohol
 
 const FIX = root.FIX || (typeof require !== 'undefined' ? require('./fix.js') : {});
 function score(d) {
-  const paper = !E.measured(d), oz = l => l.unit === 'add' && l.shelf === 'extras' && !paper ? .2 : paper ? E.volOf(l) || (l.shelf === 'bitters' ? .03 : .15) : l.unit === 'barspoon' ? .17 : l.unit === 'rim' || l.unit === 'rinse' ? .05 : ['leaves', 'slices'].includes(l.unit) ? 0 : l.unit === 'add' ? E.volOf(l) : E.ozOf(l);
+  const paper = !E.measured(d), oz = l => l.unit === 'add' && l.shelf === 'extras' && !paper ? .2 : paper ? E.volOf(l) || (l.shelf === 'bitters' ? .03 : .15) : l.unit === 'barspoon' ? .17 * (l.amount || 1) : l.unit === 'rim' || l.unit === 'rinse' ? .05 : ['leaves', 'slices'].includes(l.unit) ? 0 : l.unit === 'add' ? E.volOf(l) : E.ozOf(l);
   const L = d.lines, sum = f => L.reduce((s, l) => s + oz(l) * f(l), 0), V = Math.max(1.5, sum(l => 1)), W = 3.5 * Math.sqrt(V / 3.5);
   const S = sum(sugar), A = sum(acid), B = sum(bitterOf), all = L.map(l => l.name).join(' | ') + ' | ' + d.garnish.replace(/twist|wheel|wedge|slice|zest|peel/gi, ''), hot = NOTES.find(n => n[0] === 'hot')[3].test(all);
-  const bubbly = L.some(l => l.shelf === 'bubbles' && oz(l) >= .5), creamy = L.some(l => /(^|\s)cream$|half (&|and) half|coconut (cream|milk|foam)|almond milk|baileys|caramel cream|yogurt|\begg|whole egg|espresso|meringue|salted coconut/i.test(l.name) && l.unit !== 'rim');
+  const bubbly = L.some(l => l.shelf === 'bubbles' && oz(l) >= .5), creamy = L.some(l => /(^|\s)cream$|half (&|and) half|coconut (cream|milk|foam)|almond milk|baileys|caramel cream|yogurt|\begg|whole egg|espresso|meringue|salted coconut/i.test(l.name) && l.unit !== 'rim' || /^(whole |oat )?milk$/i.test(l.name) && oz(l) >= 2);
   const abv = sum(proof) / (V * (bubbly || /build/i.test(d.method) ? 1.12 : /stir/i.test(d.method) ? 1.22 : 1.28));
   const drinks = sum(proof) / .6; // standard drinks in the glass
   // garnish only counts for flavors you would really smell or taste
