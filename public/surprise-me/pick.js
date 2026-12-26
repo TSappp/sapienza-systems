@@ -1,7 +1,7 @@
 // The tasting. How the drink should feel, how dry, which flavor, then the spirit that carries it. Holds the rules, the questions and the order of results.
 (function (root) {
 const E = root.BT || require('./engine.js'), F = root.FLAVOR || require('./flavor.js'), K = root.MAKE || require('./make.js');
-const STYLES = [['shaken', 'Bright and fresh', 'Citrus, shaken cold, like a Daiquiri'], ['tall', 'Long and bubbly', 'Light and fizzy, like a Collins'], ['stirred', 'Slow and strong', 'Spirit first, like an Old Fashioned'], ['bitter', 'Bitter and grown-up', 'Like a Negroni or a Paper Plane'], ['creamy', 'Rich, like dessert', 'Coffee, cream or egg, like an Alexander']];
+const STYLES = [['shaken', 'Bright and fresh', 'Shaken citrus, like a Daiquiri'], ['tall', 'Long and bubbly', 'Light and fizzy, like a Collins'], ['stirred', 'Slow and strong', 'Stirred, like an Old Fashioned'], ['bitter', 'Bitter and grown-up', 'Like a Negroni or a Paper Plane'], ['creamy', 'Rich, like dessert', 'Cream, egg or coffee']];
 // Dry means something different in a sour and in an Old Fashioned, so each style has its own words and its own cuts.
 const PALATE = [['dry', 'Dry'], ['mid', 'Balanced'], ['sweet', 'Sweet']], CUTS = { shaken: [-3.6, -.3], tall: [-3, 1.8], stirred: [1.3, 3.2], creamy: [3.4, 5.6] };
 const TASTE = {
@@ -70,12 +70,12 @@ const order = (cs, axis) => cs.slice().sort((p, q) => AXES[axis].v(p) - AXES[axi
 // Every option is always there. Where the lists run out, the inventor takes over, so no branch is a dead end.
 const opt = (id, name, sub = '') => ({ id, name, sub }), WORD = a => TASTE[a.styles.length === 1 ? a.styles[0] : ''];
 const Q = {
-  style: () => ({ id: 'style', tab: 'Style', ask: 'What kind of drink?', guest: 'What are you in the mood for?', field: 'styles', opts: STYLES.map(s => opt(...s)), any: 'Anything' }),
+  style: () => ({ id: 'style', tab: 'Style', ask: 'What style?', guest: 'What are you in the mood for?', field: 'styles', opts: STYLES.map(s => opt(...s)), any: 'Anything' }),
   palate: a => ({ id: 'palate', tab: 'Dryness', ask: WORD(a).ask, guest: WORD(a).ask, field: 'palate', opts: PALATE.map(([k]) => opt(k, ...WORD(a)[k])), any: 'You decide' }),
   flavor: () => ({ id: 'flavor', tab: 'Flavor', ask: 'Which flavors?', guest: 'Which flavor sounds best?', field: 'groups', opts: F.GROUPS.map(g => opt(...g)), any: 'Any flavor' }),
   fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].map(f => opt(f[0], f[1]))), any: 'Any of them' }),
   pair: (a, lib) => ({ id: 'pair', tab: 'With', ask: 'What goes alongside it?', guest: 'And what goes with it?', field: 'pair', opts: partners(a, lib).map(k => opt(k, NOTE[k][1])), any: 'Whatever works' }),
-  spirit: () => ({ id: 'spirit', tab: 'Spirit', ask: 'Which spirit carries it?', guest: 'Which spirit?', field: 'spirits', opts: K.SPIRITS.map(s => ({ ...opt(s[0], s[1], s[3].replace(/^./, m => m.toUpperCase())), side: s[2] })), any: 'You pick the bottle' }),
+  spirit: () => ({ id: 'spirit', tab: 'Spirit', ask: 'Which spirit?', guest: 'Which spirit?', field: 'spirits', opts: K.SPIRITS.map(s => ({ ...opt(s[0], s[1], s[3].replace(/^./, m => m.toUpperCase())), side: s[2] })), any: 'You pick the bottle' }),
   side: () => ({ id: 'side', tab: 'Spirit', guest: 'Which side of the bar?', field: 'spirits', opts: SIDES.map(s => ({ ...opt(...s), put: inSide(s[0]) })), any: 'You pick the bottle' }),
   strength: () => ({ id: 'strength', tab: 'Strength', ask: 'How strong?', guest: 'How strong?', field: 'strength', opts: STRONG.map(s => opt(...s)), any: 'Doesn’t matter' }),
   avoid: () => ({ id: 'avoid', tab: 'Leave out', ask: 'Anything to leave out?', guest: 'Anything to leave out?', field: 'avoid', opts: F.AVOID.map(([k, n]) => opt(k, n)), any: 'Nothing' }),
@@ -132,6 +132,13 @@ function describe(c) {
 const find = (list, k) => list.find(q => q[0] === k)[1];
 const sideOf = sp => SIDES.find(s => { const x = inSide(s[0]); return x.length > 1 && x.length === sp.length && x.every(k => sp.includes(k)); });
 const summary = a => [...a.styles.map(s => find(STYLES, s)), a.palate && WORD(a)[a.palate][0], ...a.groups.filter(g => !a.fines.some(f => F.FINES[f].group === g)).map(g => find(F.GROUPS, g)), ...a.fines.map(f => F.FINES[f].name), ...a.pair.map(n => 'With ' + F.SAY[n]), ...(sideOf(a.spirits) ? [sideOf(a.spirits)[1]] : a.spirits.map(s => K.SP[s].name)), a.strength && find(STRONG, a.strength), ...a.avoid.map(k => 'No ' + find(F.AVOID, k).toLowerCase().replace('anything bitter', 'bitter'))].filter(Boolean);
-const api = { STYLES, PALATE, STRONG, SIDES, TASTE, WORD, EMPTY, catalogue, misses, fits, near, AXES, axisFor, bandOf, order, Q, FLOW, flow, put, single, count, partners, carriers, pairings, cousins, job, describe, food, summary, listed, inGroup, palateOf, strengthOf, invent, finish };
+// Three to offer first: one everybody knows, one from the bar's own lists, one new. Short recipes and famous names go up, missing bottles go down.
+const KNOWN = /^(margarita|daiquiri|negroni|old fashioned|manhattan|mojito|moscow mule|paloma|tom collins|sidecar|french 75|whiskey sour|boulevardier|paper plane|penicillin|last word|aperol spritz|espresso martini|gimlet|bee'?s knees|martini|dry martini|cosmopolitan|jungle bird|mai tai|aviation|clover club|southside|americano|vieux carr[eé]|sazerac|white lady|amaretto sour|naked and famous|bramble|pisco sour|gold rush|tommy'?s margarita|el diablo|dark 'n' stormy|john collins|vesper|corpse reviver.*|brandy alexander|alexander|white russian|irish coffee|grasshopper|pi[nñ]a colada|hemingway special|enzoni|oaxaca old fashioned)$/i;
+function shortlist(list, made, deal, lacking) {
+  const cost = c => Math.max(0, c.d.lines.length - 4) * .4 + lacking(c) * 1.5 - (KNOWN.test(c.d.name) ? 2 : 0), rank = xs => xs.map((c, i) => [cost(c), i, c]).sort((p, q) => p[0] - q[0] || p[1] - q[1]).map(p => p[2]), ok = list.filter(c => c.measured && !c.made);
+  const old = rank(ok.filter(c => !c.year)), own = rank(ok.filter(c => c.year)), at = (xs, i) => xs.length ? xs[i % xs.length] : null, out = [], add = (t, c) => c && !out.some(o => o[1].k === c.k) && out.length < 3 && out.push([t, c]);
+  if (own.length && old.length) { add('classic', at(old, deal)); add('own', at(own, deal)); } else { const xs = old.length ? old : own, t = old.length ? 'classic' : 'own'; add(t, at(xs, deal * 2)); add(t, at(xs, deal * 2 + 1)); } add('made', at(made, deal)); return out;
+}
+const api = { shortlist, STYLES, PALATE, STRONG, SIDES, TASTE, WORD, EMPTY, catalogue, misses, fits, near, AXES, axisFor, bandOf, order, Q, FLOW, flow, put, single, count, partners, carriers, pairings, cousins, job, describe, food, summary, listed, inGroup, palateOf, strengthOf, invent, finish };
 if (typeof module !== 'undefined') module.exports = api; else root.PICK = api;
 })(typeof window !== 'undefined' ? window : globalThis);
