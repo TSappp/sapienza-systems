@@ -30,7 +30,7 @@ const SP = Object.fromEntries(SPIRITS.map(([k, name, side, brings, c]) => [k, { 
 const BOTTLE = [
   ['zero', /empress na|flu[eè]re|\bna\b|non.alcoholic/i], ['mezcal', /mezcal|siete misterios|del maguey/i], ['apple', /apple ?jack|apple brandy|pear brandy|calvados|st\.? george pear|pear brandy/i], ['pisco', /pisco/i],
   ['vodka', /vodka|tito|ketel|absolut|stoli|grey goose|belvedere|chopin|smirnoff|skyy|haku|grainger/i], ['gin', /\bgin\b|tanqueray|sipsmith|hendrick|bombay|beefeater|plymouth|farmer'?s|empress|monkey 47|botanist|roku/i],
-  ['lightrum', /white rum|light rum|silver rum|bacardi|cacha[cç]a|agricole|coconut rum|havana club 3|pineapple rum/i], ['rum', /\brum\b|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|captain morgan/i],
+  ['rum', /aged rhum|rhum vieux/i], ['lightrum', /white rum|light rum|silver rum|bacardi|cacha[cç]a|agricole|coconut rum|havana club 3|pineapple rum/i], ['rum', /\brum\b|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|captain morgan/i],
   ['reposado', /reposado|a[nñ]ejo/i], ['tequila', /tequila|hornitos|patr[oó]n|casamigos|lalo|cazadores|don julio|espol[oò]n|herradura|milagro|blanco/i],
   ['scotch', /scotch|glen(fiddich|livet|morangie|fiddle)|laphroaig|bowmore|lagavulin|ardbeg|talisker|monkey shoulder|dewar|macallan|johnnie walker|chivas/i], ['japanese', /toki|nikka|hibiki|yamazaki|japanese/i], ['irish', /irish|jameson|teeling|four walls|tullamore|redbreast|bushmills/i],
   ['rye', /\brye\b|rittenhouse|overholt|redemption|sazerac|bhakta/i], ['bourbon', /bourbon|maker|woodford|michter|four roses|knob creek|bulleit|buffalo trace|jim beam|jack daniel|whisk/i], ['cognac', /cognac|hennessy|courvoisier|r[eé]my|martell|pierre ferrand|armagnac|brandy/i],
@@ -63,7 +63,7 @@ const FREE = /^(hot )?water$|^(sea |smoked sea )?salt$|^sugar$|^black pepper$|fo
 const need = l => l.unit === 'rim' || FREE.test(l.name) ? '' : clean(kindOf(l));
 const missing = (d, have) => [...new Map(d.lines.map(l => [need(l), l]).filter(([k]) => k && !have.has(k))).values()].map(l => kindOf(l));
 const HOUSE = /soaked|infused|gochujang|nori\b|washed|shrub/i; // made in house: fine in your own bar, a poor thing to ask of anyone else
-const ODD = /prebatch|mix$|green beans|firewater|fresh citrus|wedges|muddled|pepsi|sprite|\bbeer$|mulling|chunks|caramel and|meringue|\bNA\b wine|lavender oil|star anise|juniper b|^almond$|peppercorns$|^clove$|hot apple|vanilla almond|cinnamon sugar|taj[ií]n|coconut foam|milk washed|jameson orange/i;
+const ODD = /-infused|cordial$|shrub$|prebatch|mix$|green beans|firewater|fresh citrus|wedges|muddled|pepsi|sprite|\bbeer$|mulling|chunks|caramel and|meringue|\bNA\b wine|lavender oil|star anise|juniper b|^almond$|peppercorns$|^clove$|hot apple|vanilla almond|cinnamon sugar|taj[ií]n|coconut foam|milk washed|jameson orange/i;
 // Everything the library pours, one entry per kind, with what it tastes of.
 function item(name, shelf = E.shelfOf(name)) {
   const l = { name, shelf, unit: 'oz', amount: 1 };
