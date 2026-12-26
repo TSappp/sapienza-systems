@@ -1,8 +1,8 @@
 // The screens. Behind the bar: pick, pick, a list on a scale. For guests: a few taps, one drink.
 (function () {
-const E = window.BT, F = window.FLAVOR, K = window.MAKE, P = window.PICK, D = window.DRAW, W = window.WORLD, O = window.ORDER, esc = D.esc, $ = s => document.querySelector(s), LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+const E = window.BT, F = window.FLAVOR, K = window.MAKE, P = window.PICK, D = window.DRAW, W = window.WORLD, WIN = window.WINNERS, O = window.ORDER, esc = D.esc, $ = s => document.querySelector(s), LET = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 window.CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const MENUS = Object.keys(window.MENUS).map(id => ({ id, ...window.MENUS[id], drinks: E.parseMenu(window.MENUS[id].text).drinks })).sort((a, b) => !!a.classic - !!b.classic || b.year - a.year).concat({ id: 'world', name: 'Published classics and winners', year: 0, classic: true, drinks: W.drinks(E) });
+const MENUS = Object.keys(window.MENUS).map(id => ({ id, ...window.MENUS[id], drinks: E.parseMenu(window.MENUS[id].text).drinks })).sort((a, b) => !!a.classic - !!b.classic || b.year - a.year).concat({ id: 'world', name: 'Published classics and winners', year: 0, classic: true, drinks: W.drinks(E) }, { id: 'winners', name: 'Competition winners, and new drinks inspired by them', year: 0, classic: true, drinks: WIN.drinks() });
 const OWN = window.OWN; // only in the public version: the bar's drinks, already scored, with no amounts
 const KEY = 'surprise-me', kept = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } })();
 const TRAINER = '/bartender-trainer';
@@ -25,12 +25,13 @@ async function connect() {
     const v = snap.exists ? clean(snap.data()) : null; doc = ref; if (v && (v.at || 0) > pref.at) { take(v); local(); load(); if (S.at === 'home' || S.at === 'stock') show(false); } else if (pref.at) push();
   } catch { /* this device only */ }
 }
-const POOL = [...P.catalogue(MENUS), ...(OWN ? OWN.filter(o => !W.from[o.d.name]) : [])], LIB = K.learn(POOL), SHELF = K.shelves(POOL);
+const WINS = new Set(WIN.drinks().map(d => E.strip(d.name)));
+const POOL = [...P.catalogue(MENUS), ...(OWN ? OWN.filter(o => !W.from[o.d.name] && !WINS.has(o.k)) : [])], LIB = K.learn(POOL), SHELF = K.shelves(POOL);
 let cs, S, have, stock; // every drink in play; the screen's state; the bottles on the bar
 const load = () => {
   have = new Set([...pref.have, ...pref.extra.map(n => K.item(n).id)]); const own = pref.only && have.size;
   stock = [...SHELF, ...pref.extra.map(n => K.item(n)).filter(i => !SHELF.some(x => x.id === i.id))].filter(i => !own || have.has(i.id));
-  cs = [...(pref.list ? P.catalogue(MENUS, pref.list) : POOL), ...pref.saved.map(revive)].filter(c => !own || !K.missing(c.d, have).length);
+  cs = [...(pref.list ? P.catalogue(MENUS, pref.list) : POOL), ...pref.saved.map(revive)].filter(c => !own || !c.d.win && !K.missing(c.d, have).length);
 };
 const revive = s => ({ d: s.d, x: F.score(s.d), spirits: s.spirits, measured: true, k: s.k, list: 'Drinks you kept', lists: ['Drinks you kept'], year: 9999, key: s.key, made: s.made, saved: true });
 const fresh = () => ({ at: 'home', step: 0, a: P.EMPTY(), first: '', axis: '', seen: [], drink: '', made: [], seed: 1 + Math.floor(Math.random() * 1e6), back: [], paper: true, find: '', q: '', kept: false, most: 40, wide: [], card: '', ring: [], many: 1, deal: 0, edit: false, y: 0, src: '', like: '' });
@@ -43,7 +44,7 @@ const menuOn = () => S.src === 'menu' && CARD.length > 0, homeOn = () => pref.pl
 const had = k => { const e = pref.log.find(x => x.k === k); return e && e.items ? O.fromMenu({ name: e.name, items: e.items }, byKey) : null; }; // a drink from a menu that is gone
 const guests = () => menuOn() ? CARD : pref.list ? cs.filter(c => OWN || c.measured).map(c => ({ ...c, menu: true, known: true })) : homeOn() ? POOL.filter(c => c.measured && !c.year && !K.missing(c.d, have).length) : POOL.filter(c => O.canGet(c, pref.place === 'home' ? 'good' : pref.place));
 const ranked = (a, skip) => O.rank(guests(), a, { place: homeOn() ? 'craft' : pref.place === 'home' ? 'good' : pref.place, log: pref.log, get: k => byKey(k) || get(k), skip });
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, can = () => OWN ? cs : cs.filter(c => c.measured), get = k => S.made.find(c => c.k === k) || k && k.startsWith('menu:') && (CARD.find(c => c.k === k) || had(k)) || cs.find(c => c.k === k) || POOL.find(c => c.k === k);
+const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, can = () => OWN ? cs : cs.filter(c => c.measured || c.d.win), get = k => S.made.find(c => c.k === k) || k && k.startsWith('menu:') && (CARD.find(c => c.k === k) || had(k)) || cs.find(c => c.k === k) || POOL.find(c => c.k === k);
 readCard();
 // New drinks for these answers, each different from the ones already shown.
 const invent = (n, a = S.a) => { const r = P.invent(POOL, a, { stock, lib: LIB, seed: S.seed++, n, skip: [...S.made, ...pref.saved].map(c => c.key), names: [...S.made, ...pref.saved].map(c => c.d.name), mine: pref.only && !!have.size }); S.made.push(...r); return r; };
@@ -155,23 +156,24 @@ const short = n => n.replace(/ (Juice|Liqueur)$/, ''), what = d => d.lines.filte
 const times = (l, n) => n === 1 || l.amount === null ? l : { ...l, amount: l.amount * n, max: l.max ? l.max * n : l.max };
 const amount = l => l.unit === 'add' && !l.note ? '' : l.unit === 'top' ? 'Top' : E.pour(l).replace(/^./, m => m.toUpperCase());
 function spec(c, show = true, jobs = true, n = 1) {
-  const d = c.d, how = OWN && !c.measured ? [] : [['Glass', d.glass], ['Ice', d.ice], ['Method', d.method], ['Garnish', d.garnish]].filter(x => x[1]);
-  return `<div class="spec">${show && !c.measured ? `<p class="note">${OWN ? 'A house recipe, so the amounts aren\u2019t shown.' : 'This one comes from a printed menu, which didn\'t give amounts.'}</p>` : ''}<ul class="pours${show && c.measured ? '' : ' bare'}">${d.lines.map(l => `<li>${show && c.measured ? `<b>${esc(amount(times(l, n)))}</b>` : ''}<span>${esc(l.name)}${(show && c.measured) || !['rim', 'rinse'].includes(l.unit) ? '' : ' ' + l.unit}</span>${jobs ? `<em>${P.job(l, d)}</em>` : ''}</li>`).join('')}</ul>${how.length ? `<dl>${how.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}${show ? '' : '<p class="note">Ask your bartender for this one by name.</p>'}</div>`;
+  const d = c.d, how = (OWN || d.win) && !c.measured ? [] : [['Glass', d.glass], ['Ice', d.ice], ['Method', d.method], ['Garnish', d.garnish]].filter(x => x[1]);
+  return `<div class="spec">${show && !c.measured ? `<p class="note">${d.win ? `<strong>${esc(d.win.award)}</strong><br>By ${esc(d.win.by)}. We don’t print the amounts, because they aren’t ours to share. <a href="${d.win.url}" target="_blank" rel="noopener">Read about it at ${esc(d.win.at)}</a>` : OWN ? 'A house recipe, so the amounts aren\u2019t shown.' : 'This one comes from a printed menu, which didn\'t give amounts.'}</p>` : ''}<ul class="pours${show && c.measured ? '' : ' bare'}">${d.lines.map(l => `<li>${show && c.measured ? `<b>${esc(amount(times(l, n)))}</b>` : ''}<span>${esc(l.name)}${(show && c.measured) || !['rim', 'rinse'].includes(l.unit) ? '' : ' ' + l.unit}</span>${jobs ? `<em>${P.job(l, d)}</em>` : ''}</li>`).join('')}</ul>${how.length ? `<dl>${how.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}${show ? '' : '<p class="note">Ask your bartender for this one by name.</p>'}</div>`;
 }
 const METERS = [['sweet', 'Sweet'], ['sour', 'Sour'], ['bitter', 'Bitter'], ['strong', 'Strong'], ['rich', 'Rich']];
 const meters = c => `<div class="meters">${METERS.map(([k, n]) => `<div role="img" aria-label="${n}: ${Math.round(c.x[k])} out of 10"><span>${n}</span><i><b class="m-${k}" style="width:${c.x[k] * 10}%"></b></i></div>`).join('')}</div>`;
 const notesOf = c => c.x.notes.map(n => F.SAY[n]);
 // With a bar set up, each drink says what is missing.
-function lacks(c) { if (!have.size || pref.only) return ''; const m = K.missing(c.d, have); return m.length > 3 ? '' : m.length ? `<small class="lack">You need ${esc(P.listed(m))}</small>` : '<small class="lack">You can pour this</small>'; }
+function lacks(c) { if (!have.size || pref.only || c.d.win) return ''; const m = K.missing(c.d, have); return m.length > 3 ? '' : m.length ? `<small class="lack">You need ${esc(P.listed(m))}</small>` : '<small class="lack">You can pour this</small>'; }
 const isKept = c => pref.fav.includes(c.k) || pref.saved.some(s => s.k === c.k);
 const keepBox = (c, show = true) => `<div class="acts2"><button class="go alt" data-act="save" data-v="${esc(c.k)}" aria-pressed="${isKept(c)}">${isKept(c) ? 'Kept. Remove it' : 'Keep it'}</button>${show ? `<button class="go alt" data-act="copy" data-v="${esc(c.k)}">${c.measured ? 'Copy recipe' : 'Copy ingredients'}</button>` : ''}</div>`;
 const goes = c => `<p class="with"><strong>Good with</strong> ${esc(P.food(c))}.</p>`;
 function row(c, axis, off, tag = '') {
   const t = c.x;
-  return `<li class="row" ${tag ? '' : `id="r-${D.slug(c.k)}"`}><button class="head" data-act="open" data-v="${esc(c.k)}"><span class="thumb" data-k="${esc(c.k)}"></span><span class="nm">${tag ? `<em class="tag">${tag}</em>` : ''}<strong>${esc(c.d.name)}</strong><small>${esc(what(c.d))}</small>${tag ? `<small class="how">${esc(P.describe(c))}</small>` : ''}${c.made && !c.saved && !tag ? '<small class="off">New, not tasted yet</small>' : ''}${off ? `<small class="off">${esc(off)}</small>` : ''}${lacks(c)}</span>
+  return `<li class="row" ${tag ? '' : `id="r-${D.slug(c.k)}"`}><button class="head" data-act="open" data-v="${esc(c.k)}"><span class="thumb" data-k="${esc(c.k)}"></span><span class="nm">${tag ? `<em class="tag">${tag}</em>` : ''}<strong>${esc(c.d.name)}</strong><small>${esc(what(c.d))}</small>${tag ? `<small class="how">${esc(P.describe(c))}</small>` : ''}${c.made && !c.saved && !tag ? '<small class="off">New, not tasted yet</small>' : ''}${c.d.win ? `<small class="off">${esc(c.d.win.award)}</small>` : ''}${off ? `<small class="off">${esc(off)}</small>` : ''}${lacks(c)}</span>
     ${tag ? '' : `<span class="bal" role="img" aria-label="Sour ${Math.round(t.sour)}, sweet ${Math.round(t.sweet)} out of 10">${axis === 'balance' ? `<i class="so" style="width:${t.sour * 5}%"></i><i class="sw" style="width:${t.sweet * 5}%"></i>` : `<i class="one m-${axis}" style="width:${Math.max(2, P.AXES[axis].v(c) * 10)}%"></i>`}</span>`}</button></li>`;
 }
 function source(c) {
+  if (c.d.win) return `${esc(c.d.win.by)}. ${esc(c.d.win.award)}. From <a href="${c.d.win.url}" target="_blank" rel="noopener">${esc(c.d.win.at)}</a>.`;
   const w = c.list === 'Published classics and winners' && W.from[c.d.name]; if (w) return `${w.by ? esc(w.by) + '. ' : ''}Recipe: <a href="${w.url}" target="_blank" rel="noopener">${esc(w.name)}</a>${/Savoy/.test(w.name) ? '. The book measures in parts and glasses, turned into ounces here' : /Straub|Ensslin/.test(w.name) ? '. The book measures in jiggers and ponies, shown here as 2 ounces and 1 ounce' : /IBA|Difford|Bar Magazine|Australian|Barsol|Drinks Ireland|Mr Black|open recipes/.test(w.name) ? ', rounded to the quarter ounce' : ''}.`;
   return OWN ? c.measured ? 'A classic.' : 'A house drink.' : `From ${esc(c.list)}${c.lists.length > 1 ? `. Also on ${esc(P.listed(c.lists.filter(l => l !== c.list).slice(0, 3)) || c.list)}` : ''}.`;
 }
@@ -220,7 +222,7 @@ function draw() {
 }
 function reveal() { S.from = S.at === 'tick' ? 'tick' : S.at === 'ask' ? 'ask' : S.from; S.at = 'drink'; if (!draw()) S.drink = ''; buzz(); drink(true); }
 const buzz = () => { try { NATIVE ? NATIVE.haptic() : navigator.vibrate && navigator.vibrate(12); } catch { /* no motor */ } };
-const line = c => `${esc(P.describe(c))}.${notesOf(c).length ? ` Tastes of ${esc(P.listed(notesOf(c)))}.` : ''}`;
+const line = c => c.d.win ? `${esc(c.d.win.say)}. ${esc(P.describe(c))}.` : `${esc(P.describe(c))}.${notesOf(c).length ? ` Tastes of ${esc(P.listed(notesOf(c)))}.` : ''}`;
 function drink(anim) {
   const c = get(S.drink); if (!c) { $('#view').innerHTML = `${bar()}<div class="q"><h1>${menuOn() ? 'That’s the whole menu' : 'Nothing here fits that'}</h1><p class="hint">Change an answer, or ask your bartender for their favorite.</p>${foot('<button class="go" data-act="again">Start over</button>')}</div>`; return; }
   const b = D.asBuilt(c.d), told = P.summary(S.a), gone = c.made ? [] : O.lost(c, S.a), before = pref.log.find(e => e.k === c.k.replace(/^menu:/, '') || e.k === c.k), spare = (S.spare || []).map(get).filter(Boolean), full = c.measured; liquid(100, [c]);
@@ -268,7 +270,7 @@ function pour(c, b, anim) { const g = new D.Glass($('.cup')); crop(g.svg, c.d); 
 function card(anim) {
   const c = get(S.card); if (!c) return ACT.home(); liquid(100, [c]); const i = S.ring.indexOf(c.k), next = i >= 0 && S.ring.length > 1, scale = c.measured && c.d.lines.some(l => l.unit === 'oz');
   $('#view').innerHTML = `${bar()}<article class="one card"><div class="cup" aria-hidden="true"></div><div class="tell"><h1>${esc(c.d.name)}</h1><p class="line">${line(c)}</p>${lacks(c)}<div class="spec main">${scale ? `<div class="many"><span>Makes</span>${seg('many', [[1, 1], [2, 2], [3, 3], [4, 4]], S.many)}</div>` : ''}${spec(c, true, !PHONE.matches, S.many)}</div>
-    <div class="spec more">${meters(c)}${goes(c)}${c.made ? madeBox(c) : ''}${keepBox(c)}<p class="cous">Close to it: ${P.cousins(cs.length > 3 ? cs : POOL, c).map(o => `<button class="txt" data-act="cousin" data-v="${esc(o.k)}">${esc(o.d.name)}</button>`).join(' ')}</p>${c.made ? '' : `<p class="src">${source(c)}</p>`}</div></div></article>${foot(`<button class="go alt" data-act="save" data-v="${esc(c.k)}" aria-pressed="${isKept(c)}">${isKept(c) ? 'Kept' : 'Keep it'}</button>${next ? '<button class="go" data-act="onward">Next drink</button>' : ''}`, 'duo')}`;
+    <div class="spec more">${meters(c)}${goes(c)}${c.made ? madeBox(c) : ''}${c.d.win && c.d.win.like ? `<h2 class="sm">Ours, in the same spirit</h2><p class="cous">${c.d.win.like.map(n => `<button class="txt" data-act="cousin" data-v="${esc(E.strip(n))}">${esc(n)}</button>`).join(' ')}</p>` : ''}${keepBox(c)}<p class="cous">Close to it: ${P.cousins(cs.length > 3 ? cs : POOL, c).map(o => `<button class="txt" data-act="cousin" data-v="${esc(o.k)}">${esc(o.d.name)}</button>`).join(' ')}</p>${c.made || c.d.win ? '' : `<p class="src">${source(c)}</p>`}</div></div></article>${foot(`<button class="go alt" data-act="save" data-v="${esc(c.k)}" aria-pressed="${isKept(c)}">${isKept(c) ? 'Kept' : 'Keep it'}</button>${next ? '<button class="go" data-act="onward">Next drink</button>' : ''}`, 'duo')}`;
   pour(c, D.asBuilt(c.d), anim);
 }
 
@@ -276,7 +278,7 @@ function card(anim) {
 const AISLE = [['spirits', 'Spirits'], ['liqueurs', 'Liqueurs and amari'], ['wine', 'Vermouth and wine'], ['bitters', 'Bitters'], ['syrups', 'Syrups and purées'], ['juices', 'Juices'], ['bubbles', 'Bubbles'], ['extras', 'Fresh, cream and coffee']];
 const ODDS = /prebatch|no alcohol|mix$|\bNA\b|\boil$|rose water|worcestershire|hot sauce|soaked|gochujang|nori|^house /i;
 function stockScreen() {
-  const items = [...SHELF, ...pref.extra.map(n => ({ ...K.item(n), own: true })).filter(i => !SHELF.some(x => x.id === i.id))], q = E.strip(S.find), full = have.size ? POOL.filter(c => !K.missing(c.d, have).length).length : 0, next = have.size ? K.nextBottle(POOL, have) : [];
+  const items = [...SHELF, ...pref.extra.map(n => ({ ...K.item(n), own: true })).filter(i => !SHELF.some(x => x.id === i.id))], q = E.strip(S.find), full = have.size ? POOL.filter(c => !c.d.win && !K.missing(c.d, have).length).length : 0, next = have.size ? K.nextBottle(POOL.filter(c => !c.d.win), have) : [];
   liquid(0, []);
   $('#view').innerHTML = `${bar()}<div class="q stock"><h1>My bar</h1><p class="hint">Tap what you have. The app then shows what you can pour, and invents drinks from it.</p>
     <div class="row1"><button class="go alt" data-act="fill" data-v="std">Start with a standard bar</button><button class="go alt" data-act="fill" data-v="all">I have everything</button><button class="go alt" data-act="fill" data-v="none">Clear</button></div>
