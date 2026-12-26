@@ -54,7 +54,7 @@ function off(c, a) {
   if (a.strength) { const v = c.x.strong; n += a.strength === 'light' ? Math.max(0, v - SCUT[0]) : a.strength === 'strong' ? Math.max(0, SCUT[1] - v) : Math.max(0, SCUT[0] - v, v - SCUT[1]); } return n;
 }
 const rules = a => ({ ok: c => !misses(c, a).length, off: c => off(c, a) });
-const invent = (cs, a, o = {}) => { const q = { ...a, notes: [...new Set(a.fines.map(f => F.FINES[f].note || 'pomegranate'))] }; let r = []; for (let t = 0; t < 4 && !r.length; t++) r = K.invent(cs, q, { ...o, seed: (o.seed || 1) + t * 101, rules: rules(a) }); return r; };
+const invent = (cs, a, o = {}) => { const q = { ...a, notes: [...new Set(a.fines.map(f => F.FINES[f].note || 'pomegranate'))] }; let r = []; for (let t = 0; t < 4 && !r.length; t++) r = K.invent(cs, q, { ...o, mine: o.mine || t > 1, seed: (o.seed || 1) + t * 101, rules: rules(a) }); return r; };
 
 const AXES = {
   balance: { name: 'Sour to sweet', from: 'Sourest', to: 'Sweetest', v: c => c.x.sweet - c.x.sour, bands: [[-5, 'Sharp and sour'], [-2, 'Sour, a little sweet'], [2, 'Sweet and sour together'], [5.5, 'Lightly sweet'], [99, 'Sweet']] },
@@ -113,14 +113,25 @@ function job(l, d) {
   return 'Balance';
 }
 const listed = xs => xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+const SAYS = { shaken: { dry: 'tart', mid: 'sweet and sour in balance', sweet: 'juicy, more sweet than sour' }, tall: { dry: 'crisp and dry', mid: 'refreshing and balanced', sweet: 'fruity and a little sweet' }, stirred: { dry: 'dry', mid: 'balanced', sweet: 'rich, with a sweet finish' }, creamy: { dry: 'barely sweet', mid: 'creamy and balanced', sweet: 'creamy and sweet' } };
+// What to eat with it. Rules sommeliers share: acid cuts fat, bubbles clean up salt and frying, bitter likes cured things, sugar cools heat, sweet goes with sweeter.
+const FOOD = [
+  [c => c.x.notes.some(n => n === 'coffee' || n === 'chocolate'), 'dark chocolate, tiramisu or roasted nuts'], [c => c.x.shape === 'creamy', 'shortbread, berries or a plain cheesecake'],
+  [c => c.x.notes.includes('hot'), 'tacos, fried chicken or fresh mango'], [c => c.x.notes.includes('smoke'), 'grilled meat, charred corn or aged cheese'], [c => c.x.bitter >= 3.2 && c.x.shape === 'tall', 'olives, salty chips or fried artichokes'], [c => c.x.bitter >= 3.2, 'cured meats, olives or an aged cheese'],
+  [c => c.x.shape === 'tall' && c.x.notes.includes('ginger'), 'sushi, dumplings or anything fried'], [c => c.x.shape === 'tall', 'french fries, fried fish or salty snacks'], [c => c.x.notes.includes('tropical'), 'grilled shrimp, jerk chicken or ceviche'],
+  [c => c.x.shape === 'stirred' && c.spirits.some(s => ['gin', 'vodka', 'tequila', 'pisco', 'lightrum', 'other'].includes(s)), 'oysters, smoked fish or salted almonds'], [c => c.x.shape === 'stirred' && palateOf(c) === 'sweet', 'blue cheese, pecans or an apple tart'], [c => c.x.shape === 'stirred', 'steak, mushrooms or a hard cheese'],
+  [c => c.x.notes.some(n => n === 'berry' || n === 'pomegranate'), 'duck, goat cheese or charcuterie'], [c => c.x.notes.some(n => n === 'orchard' || n === 'stone'), 'roast pork, cheddar or a grain salad'], [c => c.x.notes.some(n => ['mint', 'herb', 'cucumber', 'floral', 'tea'].includes(n)), 'goat cheese, fresh herbs or white fish'], [() => true, 'oysters, ceviche or anything rich and salty'],
+];
+const food = c => FOOD.find(f => f[0](c))[1];
 function describe(c) {
-  const x = c.x, t = x.isSweet && x.isSour ? 'sweet and sour' : x.isSour ? (x.sweet >= 3 ? 'sour with a little sweetness' : x.sour >= 6 ? 'sharp and sour' : 'lightly sour') : x.isSweet ? (x.sweet >= 6.5 ? 'sweet' : 'lightly sweet') : 'dry';
+  // The same words the questions use, so a drink picked as balanced is never called dry.
+  const x = c.x, t = SAYS[x.isSour && x.shape === 'stirred' ? 'shaken' : x.shape][palateOf(c)];
   const s = c.spirits.includes('zero') ? 'no alcohol' : x.strong < 3.5 ? 'light' : x.strong < 6 ? 'medium strength' : x.strong < 8 ? 'strong' : 'very strong', b = x.bitter >= 5 ? ', bitter' : x.bitter >= 2.5 ? ', a bitter edge' : '';
   return (t + b + ', ' + s).replace(/^./, m => m.toUpperCase());
 }
 const find = (list, k) => list.find(q => q[0] === k)[1];
 const sideOf = sp => SIDES.find(s => { const x = inSide(s[0]); return x.length > 1 && x.length === sp.length && x.every(k => sp.includes(k)); });
 const summary = a => [...a.styles.map(s => find(STYLES, s)), a.palate && WORD(a)[a.palate][0], ...a.groups.filter(g => !a.fines.some(f => F.FINES[f].group === g)).map(g => find(F.GROUPS, g)), ...a.fines.map(f => F.FINES[f].name), ...a.pair.map(n => 'With ' + F.SAY[n]), ...(sideOf(a.spirits) ? [sideOf(a.spirits)[1]] : a.spirits.map(s => K.SP[s].name)), a.strength && find(STRONG, a.strength), ...a.avoid.map(k => 'No ' + find(F.AVOID, k).toLowerCase().replace('anything bitter', 'bitter'))].filter(Boolean);
-const api = { STYLES, PALATE, STRONG, SIDES, TASTE, WORD, EMPTY, catalogue, misses, fits, near, AXES, axisFor, bandOf, order, Q, FLOW, flow, put, single, count, partners, carriers, pairings, cousins, job, describe, summary, listed, inGroup, palateOf, strengthOf, invent, finish };
+const api = { STYLES, PALATE, STRONG, SIDES, TASTE, WORD, EMPTY, catalogue, misses, fits, near, AXES, axisFor, bandOf, order, Q, FLOW, flow, put, single, count, partners, carriers, pairings, cousins, job, describe, food, summary, listed, inGroup, palateOf, strengthOf, invent, finish };
 if (typeof module !== 'undefined') module.exports = api; else root.PICK = api;
 })(typeof window !== 'undefined' ? window : globalThis);
