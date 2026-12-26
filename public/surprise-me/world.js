@@ -3,6 +3,7 @@
 // name | glass | ice | method | garnish | source | pours
 (function (root) {
 const SRC = {
+  std: ['std', ''], // everyday highballs nobody owns: the usual 2 oz bar build, in our own measures
   iba: ['IBA official list', 'https://iba-world.com/cocktails/all-cocktails/'], gus: ["Old Gus' Roadmug Recipes", 'https://callmepartario.github.io/og-rr/'],
   punch: ['Punch', 'https://punchdrink.com/recipes/'], diff: ["Difford's Guide", 'https://www.diffordsguide.com/cocktails/'], manual: ['The Manual', 'https://www.themanual.com/food-and-drink/revolver-cocktail-recipe/'], whisky: ['Whisky Advocate', 'https://whiskyadvocate.com/Punt-e-Mes-and-Whisky-Cocktail-Recipes'], void: ['Voidstar cocktails', 'https://voidstar.com/cocktails'],
   kin: ['Kindred Cocktails', 'https://kindredcocktails.com/cocktail/conference'], coffee: ['The Manual', 'https://themanual.com/food-and-drink/best-coffee-cocktails'],
@@ -12,37 +13,37 @@ const SRC = {
 const PAGE = { sb: ["Straub's Manual of Mixed Drinks, 1913", 'https://archive.org/details/corrected-ocr-1913-'], en: ['Recipes for Mixed Drinks by Hugo Ensslin, 1917', 'https://archive.org/details/corrected-ocr-1917-'], ar: ['The Savoy Cocktail Book, 1930', 'https://archive.org/details/'], az: ['Haus Alpenz', 'https://alpenz.com/'], lc: ["Laird's", 'https://www.lairdandcompany.com/'], sg: ['St-Germain', 'https://www.stgermainliqueur.com/'], ir: ['Drinks Ireland', 'https://www.ibec.ie/'], ac: ['enRoute', 'https://enroute.aircanada.com/'], mr: ['Mr Black', 'https://www.mrblack.co/'], ba: ["Bar Assistant open recipes", 'https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/'], wa: ["Whisky Advocate", 'https://whiskyadvocate.com/'], ch: ["Chowhound", 'https://www.chowhound.com/'], sv: ["Saveur", 'https://www.saveur.com/'], ly: ["Lyre's", 'https://lyres.com/products/'], su: ["Sunset", 'https://sunset.com/'], gm: ["Good Morning America", 'https://www.goodmorningamerica.com/'], dm: ["Dan Murphy's", 'https://www.danmurphys.com.au/'], fr: ["Food Republic", 'https://www.foodrepublic.com/'], tw: ["Twist Travel", 'https://twisttravelmag.com/'], sl: ["Sur La Table", 'https://www.surlatable.com/'], er: ["Edible Rhody", 'https://ediblerhody.ediblecommunities.com/'], bv: ["BevMo", 'https://bevmo.com/'], mm: ["Make Me a Cocktail", 'https://makemeacocktail.com/'], mx: ["The Mixer", 'https://www.themixer.com/'], yh: ["Yahoo Food", 'https://www.yahoo.com/'], dg: ["Difford's Guide", 'https://www.diffordsguide.com/'], to: ['Time Out', 'https://www.timeout.com/'], kp: ['Kanpai Navi', 'https://kanpai-navi.com/'], mj: ["Men's Journal", 'https://www.mensjournal.com/'], oc: ['Occasional Cocktails', 'https://occasionalcocktails.com/'], qb: ['Queen Bee Mixology', 'https://www.queenbeemixology.com/'], bs: ['Barsol Pisco', 'https://www.barsolpisco.com/'], pt: ['Patrón', 'https://www.patrontequila.com/'], cp: ['Copal', 'https://drinkcopal.com/'], mb: ['My Bartender', 'https://mybartender.com/'], bm: ['Bar Magazine', 'https://barmagazine.co.uk/'], ab: ['Australian Bartender', 'https://australianbartender.com.au/'], liquor: ['Liquor.com', 'https://www.liquor.com/recipes/'], liq2: ['Liquor.com', 'https://www.liquor.com/'], spruce: ['The Spruce Eats', 'https://www.thespruceeats.com/'], iba: ['IBA official list', 'https://iba-world.com/iba-cocktail/'], aod: ['Art of Drink', 'https://www.artofdrink.com/recipe/'], patron: ['Patrón', 'https://www.patrontequila.com/cocktails/patron-silver/'], recipes: ['Allrecipes', 'https://www.allrecipes.com/recipe/'], mess: ['A Beautiful Mess', 'https://abeautifulmess.com/'] };
 const HOW = { s: 'Shake and strain', d: 'Shake and double strain', t: 'Stir and strain', m: 'Muddle, shake and double strain', b: 'Build in the glass', z: 'Blend with ice' }, ICE = { n: 'None', c: 'Cubes', r: 'Big rock', x: 'Crushed' };
 const LIST = `
-Gin and Tonic|Collins|c|b|Lime wheel|liquor:gin-and-tonic|2 oz Gin; 4 oz Tonic Water
-Vodka Soda|Collins|c|b|Lemon wedge|liquor:vodka-soda|2 oz Vodka; top Soda Water
-Vodka Cranberry|Collins|c|b||liquor:cape-codder|1.5 oz Vodka; top Cranberry Juice
-Greyhound|Rocks|c|b||liquor:greyhound|1.5 oz Vodka; top Grapefruit Juice
-Salty Dog|Rocks|c|b|Grapefruit slice|liquor:salty-dog|1.5 oz Gin; 3 oz Grapefruit Juice; rim Salt
-Screwdriver|Collins|c|b||liquor:screwdriver|1.5 oz Vodka; top Orange Juice
-Whiskey Ginger|Collins|c|b||liquor:ginger-ale-highball|1.5 oz Rye; top Ginger Ale
-Whiskey and Coke|Rocks|c|b||aod:jack-and-coke|1.5 oz Bourbon; 4 oz Cola
-Whiskey Highball|Collins|c|b||liq2:whiskey-highball-cocktail-recipe-5085252|2 oz Bourbon; 4 oz Soda Water
-Kentucky Mule|Mug|c|b|Mint sprig|liquor:kentucky-mule|2 oz Bourbon; 0.5 oz Lime Juice; top Ginger Beer
-Mexican Mule|Mug|c|b|Lime wedge|patron:jalisco-mule.html|2 oz Tequila; 0.5 oz Lime Juice; 3 oz Ginger Beer
-Tequila Soda|Collins|c|b|Lime wheel|spruce:tequila-soda-recipe-5075193|2 oz Tequila; 0.5 oz Lime Juice; top Soda Water
-Ranch Water|Collins|c|b|Lime wedge|liq2:ranch-water-cocktail-recipe-5496343|1.5 oz Blanco Tequila; 0.5 oz Lime Juice; top Soda Water
-White Russian|Rocks|c|b||liquor:white-russian|2 oz Vodka; 1 oz Coffee Liqueur; 1 oz Heavy Cream
-Mudslide|Rocks|n|s||liquor:mudslide|1 oz Vodka; 1 oz Coffee Liqueur; 1 oz Irish Cream; 1.5 oz Heavy Cream
-Dirty Martini|Martini|n|t|Olive|liquor:dirty-martini|2.5 oz Gin; 0.5 oz Dry Vermouth; 0.5 oz Olive Brine
-Vodka Martini|Martini|n|t|Lemon twist|liq2:vodka-martini-cocktail-recipe-5076791|2.5 oz Vodka; 0.5 oz Dry Vermouth; 1 dash Orange Bitters
+Gin and Tonic|Collins|c|b|Lime wheel|std|2 oz Gin; top Tonic Water
+Vodka Soda|Collins|c|b|Lemon wedge|std|2 oz Vodka; top Soda Water
+Vodka Cranberry|Collins|c|b||std|2 oz Vodka; top Cranberry Juice
+Greyhound|Rocks|c|b||std|2 oz Vodka; top Grapefruit Juice
+Salty Dog|Rocks|c|b|Grapefruit slice|std|2 oz Gin; top Grapefruit Juice; rim Salt
+Screwdriver|Collins|c|b||std|2 oz Vodka; top Orange Juice
+Whiskey Ginger|Collins|c|b||std|2 oz Bourbon; top Ginger Ale
+Whiskey and Coke|Rocks|c|b||std|2 oz Bourbon; top Cola
+Whiskey Highball|Collins|r|b||sb:straub-manual-of-mixed-drinks|2 oz Bourbon; top Soda Water|Printed as the Bourbon High Ball
+Kentucky Mule|Mug|c|b|Mint sprig|std|2 oz Bourbon; 0.5 oz Lime Juice; top Ginger Beer
+Mexican Mule|Mug|c|b|Lime wedge|std|2 oz Blanco Tequila; 0.5 oz Lime Juice; top Ginger Beer
+Tequila Soda|Collins|c|b|Lime wheel|std|2 oz Blanco Tequila; top Soda Water
+Ranch Water|Collins|c|b|Lime wedge|std|2 oz Blanco Tequila; 0.75 oz Lime Juice; top Soda Water
+White Russian|Rocks|c|b||std|2 oz Vodka; 1 oz Coffee Liqueur; 1 oz Heavy Cream
+Mudslide|Rocks|n|s||std|1 oz Vodka; 1 oz Coffee Liqueur; 1 oz Irish Cream; 1 oz Heavy Cream
+Dirty Martini|Martini|n|t|Olive|ba:dirty-martini|2 oz Gin; 0.75 oz Dry Vermouth; 0.5 oz Olive Brine
+Vodka Martini|Martini|n|t|Lemon twist|std|2.5 oz Vodka; 0.5 oz Dry Vermouth
 Caipirinha|Rocks|x|b||iba:caipirinha|2 oz Cachaça; add Lime Wedges; 4 barspoons Sugar
 Long Island Iced Tea|Collins|c|b|Lemon slice|iba:long-island-iced-tea|0.5 oz Vodka; 0.5 oz Tequila; 0.5 oz White Rum; 0.5 oz Gin; 0.5 oz Cointreau; 0.75 oz Lemon Juice; 1 oz Simple Syrup; top Cola
 Sex on the Beach|Collins|c|b|Orange slice|iba:sex-on-the-beach|1.25 oz Vodka; 0.75 oz Peach Schnapps; 1.25 oz Orange Juice; 1.25 oz Cranberry Juice
-Bay Breeze|Collins|c|b|Lime wheel|liq2:bay-breeze-cocktail-recipe-5181821|1.5 oz Vodka; 3 oz Cranberry Juice; 1.5 oz Pineapple Juice
-Madras|Collins|c|b||spruce:madras-cocktail-recipe-759318|1.5 oz Vodka; 3 oz Cranberry Juice; 1 oz Orange Juice
-Harvey Wallbanger|Collins|c|b|Orange slice|liquor:harvey-wallbanger|1.25 oz Vodka; 0.5 oz Galliano; 3 oz Orange Juice
-Hugo Spritz|Wine|c|b|Mint sprig|liq2:hugo-spritz-cocktail-recipe-5194222|1.5 oz Elderflower Liqueur; 2 oz Sparkling Wine; 2 oz Soda Water
-Kir Royale|Flute|n|b|Lemon twist|liquor:how-to-make-a-kir-royale|0.5 oz Crème de Cassis; top Champagne
-Apple Martini|Martini|n|s||spruce:apple-martini-recipe-759579|1.5 oz Vodka; 0.5 oz Apple Schnapps; 0.25 oz Lemon Juice
-Shirley Temple (zero proof)|Collins|c|b|Cherry|liquor:shirley-temple|0.5 oz Grenadine; 0.25 oz Lime Juice; 5 oz Ginger Ale
-Arnold Palmer (zero proof)|Collins|c|b||recipes:221303/the-arnold-palmer/|5 oz Lemonade; 5 oz Iced Tea
-Virgin Mojito (zero proof)|Collins|c|b||mess:virgin-mojito/|1 oz Lime Juice; 1 oz Simple Syrup; 10 leaves Mint; top Soda Water
-Roy Rogers (zero proof)|Collins|c|b|Cherry|spruce:easy-roy-rogers-recipe-759797|0.5 oz Grenadine; 6 oz Cola
-Virgin Mary (zero proof)|Collins|c|b||spruce:virgin-mary-mocktail-recipe-760925|3 oz Tomato Juice; 0.5 oz Lemon Juice; 1 dash Worcestershire; 2 dashes Hot Sauce
+Bay Breeze|Collins|c|b|Lime wheel|std|2 oz Vodka; 3 oz Cranberry Juice; 1 oz Pineapple Juice
+Madras|Collins|c|b||std|2 oz Vodka; 3 oz Cranberry Juice; 1 oz Orange Juice
+Harvey Wallbanger|Collins|c|b|Orange twist|ba:harvey-wallbanger|1.5 oz Vodka; 0.5 oz Galliano; 3 oz Orange Juice
+Hugo Spritz|Wine|c|b|Mint sprig, Lime wedge|ba:hugo-spritz|2 oz Elderflower Liqueur; 3 oz Prosecco; 1 oz Soda Water
+Kir Royale|Flute|n|b||iba:kir|0.25 oz Crème de Cassis; 3 oz Champagne
+Apple Martini|Martini|n|s||std|2 oz Vodka; 1 oz Apple Schnapps; 0.5 oz Lemon Juice
+Shirley Temple (zero proof)|Collins|c|b|Cherry|ba:shirley-temple|1 barspoon Grenadine; 0.25 oz Lime Juice; 5 oz Ginger Beer
+Arnold Palmer (zero proof)|Collins|c|b||std|3 oz Lemonade; 3 oz Iced Tea
+Virgin Mojito (zero proof)|Collins|c|b||std|1 oz Lime Juice; 1 oz Simple Syrup; 8 leaves Mint; top Soda Water
+Roy Rogers (zero proof)|Collins|c|b|Cherry|std|0.5 oz Grenadine; top Cola
+Virgin Mary (zero proof)|Collins|c|b||std|4 oz Tomato Juice; 0.5 oz Lemon Juice; 2 dashes Worcestershire; 2 dashes Hot Sauce
 Alexander|Coupe|n|s||iba|1 oz Cognac; 1 oz Crème de Cacao; 1 oz Heavy Cream
 Americano|Rocks|c|b|Orange slice|iba|1 oz Campari; 1 oz Sweet Vermouth; top Soda Water
 Angel Face|Coupe|n|s||iba|1 oz Gin; 1 oz Apricot Liqueur; 1 oz Apple Brandy
@@ -180,7 +181,7 @@ Turbo Prop|Coupe|n|s|Lemon twist|coffee|1 oz Coffee Liqueur; 1 oz Bourbon; 1 oz 
 Casino|Rocks|c|s|Lemon twist and a cherry|iba:casino/|1.25 oz Gin; 0.25 oz Maraschino Liqueur; 0.25 oz Lemon Juice; 2 dashes Orange Bitters
 Tuxedo|Coupe|n|t|Lemon twist and a cherry|iba:tuxedo/|1 oz Gin; 1 oz Dry Vermouth; 0.5 barspoon Maraschino Liqueur; 0.25 barspoon Absinthe; 3 dashes Orange Bitters
 `;
-const NOTE = { 'Vodka Cranberry': 'Also called a Cape Codder', 'Mexican Mule': 'Published as the Jalisco Mule', 'Whiskey Ginger': 'Published as the Ginger Ale Highball', 'The Slope': 'Julie Reiner, Clover Club, Brooklyn', Newark: 'John Deragon and Jim Meehan, PDT, New York', 'Caribbean Queen': 'Natasha Bermudez, Llama San, New York', 'Away Colors': 'Zack Gelnaw-Rubin, Lion Lion', "Day-O' Fashioned": 'Robin Berwick, Bird of Paradise, Houston', Bushwick: 'Phil Ward, Death & Co, New York', Bensonhurst: 'Chad Solomon, Pegu Club, New York', 'Perfect BQE': 'Ivy Mix, Clover Club, Brooklyn', "Widow's Kiss": 'George Kappeler, New York, 1895', Conference: 'Brian Miller, Death & Co, New York', 'Elder Fashion': 'Phil Ward, Death & Co, New York', 'Elderflower Manhattan': 'Simon Difford', 'Venceremos': 'Won the 2016 Bacardí Legacy global final. Gn Chan, Angel\'s Share, New York', 'Clarita': 'Won the 2017 Bacardí Legacy global final. Ran Van Ongevalle, The Pharmacy, Belgium', 'Mariel': 'Runner-up, 2017 Bacardí Legacy global final. Kentaro Satoh, Yokohama', 'Anything Else': 'Runner-up, 2016 Bacardí Legacy global final. Lizaveta Molyavka, Minsk', 'Penicillin': 'Sam Ross, Milk & Honey, New York', 'Old Cuban': 'Audrey Saunders, New York', 'Naked and Famous': 'Joaquín Simó, Death & Co, New York', 'Oaxaca Old Fashioned': 'Phil Ward, Death & Co, New York', 'White Negroni': 'Wayne Collins', 'Amen Corner': 'Nick Brown, New York', 'Apóstol': 'Runner-up, 2017 Bacardí Legacy global final. Grace Tsai, Tainan', 'Greenpoint': 'Michael McIlroy, Milk & Honey, New York', 'Red Hook': 'Enzo Errico, Milk & Honey, New York', 'Carroll Gardens': 'Joaquín Simó', 'Guillotine': 'Yanni Kehagiaras, San Francisco', 'Revolver': 'Jon Santer, San Francisco', 'Division Bell': 'Phil Ward, Mayahuel, New York', 'Namesake': 'Tommy Klus, Portland, Oregon', 'Fall Manhattan': 'Chris Goggins, Chicago', 'Porn Star Martini': 'Douglas Ankrah, London' };
+const NOTE = { 'Vodka Cranberry': 'Also called a Cape Codder', 'Kir Royale': 'Listed under the Kir', 'The Slope': 'Julie Reiner, Clover Club, Brooklyn', Newark: 'John Deragon and Jim Meehan, PDT, New York', 'Caribbean Queen': 'Natasha Bermudez, Llama San, New York', 'Away Colors': 'Zack Gelnaw-Rubin, Lion Lion', "Day-O' Fashioned": 'Robin Berwick, Bird of Paradise, Houston', Bushwick: 'Phil Ward, Death & Co, New York', Bensonhurst: 'Chad Solomon, Pegu Club, New York', 'Perfect BQE': 'Ivy Mix, Clover Club, Brooklyn', "Widow's Kiss": 'George Kappeler, New York, 1895', Conference: 'Brian Miller, Death & Co, New York', 'Elder Fashion': 'Phil Ward, Death & Co, New York', 'Elderflower Manhattan': 'Simon Difford', 'Venceremos': 'Won the 2016 Bacardí Legacy global final. Gn Chan, Angel\'s Share, New York', 'Clarita': 'Won the 2017 Bacardí Legacy global final. Ran Van Ongevalle, The Pharmacy, Belgium', 'Mariel': 'Runner-up, 2017 Bacardí Legacy global final. Kentaro Satoh, Yokohama', 'Anything Else': 'Runner-up, 2016 Bacardí Legacy global final. Lizaveta Molyavka, Minsk', 'Penicillin': 'Sam Ross, Milk & Honey, New York', 'Old Cuban': 'Audrey Saunders, New York', 'Naked and Famous': 'Joaquín Simó, Death & Co, New York', 'Oaxaca Old Fashioned': 'Phil Ward, Death & Co, New York', 'White Negroni': 'Wayne Collins', 'Amen Corner': 'Nick Brown, New York', 'Apóstol': 'Runner-up, 2017 Bacardí Legacy global final. Grace Tsai, Tainan', 'Greenpoint': 'Michael McIlroy, Milk & Honey, New York', 'Red Hook': 'Enzo Errico, Milk & Honey, New York', 'Carroll Gardens': 'Joaquín Simó', 'Guillotine': 'Yanni Kehagiaras, San Francisco', 'Revolver': 'Jon Santer, San Francisco', 'Division Bell': 'Phil Ward, Mayahuel, New York', 'Namesake': 'Tommy Klus, Portland, Oregon', 'Fall Manhattan': 'Chris Goggins, Chicago', 'Porn Star Martini': 'Douglas Ankrah, London' };
 // The researched drinks live in bars.js, made by src/build.js; an eighth part says who made the drink and what it won.
 const BARS = typeof module !== 'undefined' ? (process.env.NOBARS ? null : require('./bars.js')) : root.BARS;
 const drinks = (LIST.trim() + (BARS ? '\n' + BARS.text.trim() : '')).split('\n').map(r => r.split('|')).filter(r => r[6] !== 'x'), from = {};
