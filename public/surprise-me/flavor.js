@@ -80,7 +80,7 @@ function score(d) {
   const made = L.filter(l => !(/^(saline|salt|sea salt)( solution)?$/i.test(l.name) && l.unit !== 'rim' && oz(l) < .2)).map(l => l.name).join(' | '), g = /rosemary|mint|basil|sage|thyme|cinnamon|nutmeg|smoke|espresso|coffee|jalape/i.test(d.garnish) ? ' | ' + d.garnish : '';
   const tag = NOTES.filter(n => n[3].test(made + g)).map(n => n[0]);
   const x = { sweet: ease((S - .4 * A - .35 * B) / W, 4.1), sour: ease((A - .2 * S) / W, 7), bitter: ease(B / W, 4.2), strong: round(clip((abv - .03) * 36)), rich: round(clip((creamy ? 6 : 0) + S / W * 8 + (L.some(l => /whisk|rye|cognac|dark rum|aged|zacapa|sherry|port|amaro|bourbon|sweet vermouth|antica/i.test(l.name)) ? 1.5 : 0) - (bubbly ? 2.5 : 0) + (abv > .26 ? 1.5 : 0))), notes: tag.length || A < .3 ? tag : ['lemonlime'], abv: Math.round(abv * 100), drinks: round(drinks), bubbly, creamy, hot };
-  const f = FIX[E.strip(d.name)]; if (f) { Object.assign(x, f); if (f.also) x.notes = [...new Set([...x.notes, ...f.also])]; }
+  const f = FIX[E.strip(d.name)] || d.fix; if (f) { Object.assign(x, f); if (f.also) x.notes = [...new Set([...x.notes, ...f.also])]; }
   const justCoffee = x.creamy && !L.some(l => l.unit !== 'rim' && /cream(?!y)|milk|half|baileys|egg|caramel|meringue|coconut/i.test(l.name)); if (justCoffee && (d.zero || bubbly || /stir|build/i.test(d.method))) x.creamy = false;
   x.isSweet = x.sweet >= CUT.sweet; x.isSour = x.sour >= CUT.sour;
   x.shape = d.zero && !x.bubbly && !x.creamy ? (/stir/i.test(d.method) && !x.isSour ? 'stirred' : 'shaken') : x.creamy && !(x.isSour && !L.some(l => /cream(?!y)|milk|half|espresso|baileys/i.test(l.name))) ? 'creamy' : x.bubbly ? 'tall' : x.isSour || /shake/i.test(d.method) && x.strong < 7.2 ? 'shaken' : 'stirred';

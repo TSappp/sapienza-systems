@@ -26,7 +26,7 @@ const isBitter = c => c.x.bitter >= 3.2;
 function catalogue(menus, only = '') {
   const by = new Map();
   for (const m of menus) if (!only || m.id === only) for (const d of m.drinks) {
-    const k = E.strip(d.name), o = by.get(k), me = { d, k, year: m.classic ? 0 : m.year, list: m.name, measured: E.measured(d) };
+    const k = E.strip(d.name), o = by.get(k), me = { d, k, year: m.classic ? 0 : m.year, list: m.name, measured: E.measured(d), ...(d.made ? { made: d.made } : {}) };
     const wins = !o || (me.measured !== o.measured ? me.measured : me.year > o.year), lists = [...(o ? o.lists : []), m.name];
     by.set(k, { ...(wins ? me : o), lists });
   }
