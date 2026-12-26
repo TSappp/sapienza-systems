@@ -10,9 +10,9 @@ const facets = f => { const d = f.raw || f; return { family: E.familyOf(d), spir
 
 // menus: [{id, name, year, classic, drinks}]. The current menu decides what is new and what is old.
 function catalogue(menus, currentId, mine = {}) {
-  const cur = menus.find(m => m.id === currentId) || menus.filter(m => !m.classic).sort((a, b) => b.year - a.year)[0] || menus[0], out = new Map(); if (!cur) return [];
+  const cur = menus.find(m => m.id === currentId) || menus.filter(m => !m.classic && !m.book).sort((a, b) => b.year - a.year)[0] || menus[0], out = new Map(); if (!cur) return [];
   // A printed menu has no amounts, so it never counts as an earlier recipe, and a measured recipe of the same drink always comes first.
-  const others = menus.filter(m => m !== cur && !m.classic && !m.printed).sort((a, b) => b.year - a.year), printed = menus.filter(m => m !== cur && !m.classic && m.printed).sort((a, b) => b.year - a.year), before = others.filter(m => m.year < cur.year);
+  const others = menus.filter(m => m !== cur && !m.classic && !m.book && !m.printed).sort((a, b) => b.year - a.year), printed = menus.filter(m => m !== cur && !m.classic && m.printed).sort((a, b) => b.year - a.year), before = others.filter(m => m.year < cur.year);
   const add = (d, m, status) => { const x = { key: d.id, d, menu: m.id, menus: [m.id], menuName: m.name, status, ...facets(d) }; out.set(d.id, x); return x; };
   for (const d of cur.drinks) {
     const past = before.map(m => ({ m, d: m.drinks.find(x => x.id === d.id) })).find(x => x.d), x = add(d, cur, cur.classic ? 'classic' : past ? 'same' : 'new');
@@ -21,11 +21,13 @@ function catalogue(menus, currentId, mine = {}) {
   for (const m of others) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'old'); }
   for (const m of menus) if (m.classic && m !== cur) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'classic'); }
   for (const m of printed) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'old'); }
+  // Published recipes come last, so they never stand in for a list you work with.
+  for (const m of menus) if (m.book && m !== cur) for (const d of m.drinks) { const x = out.get(d.id); if (x) { if (!x.menus.includes(m.id)) x.menus.push(m.id); } else add(d, m, 'book'); }
   for (const x of out.values()) if (mine[x.key]) x.status = mine[x.key];
   return [...out.values()];
 }
 
-const DECKS = [['new', 'New this menu'], ['changed', 'Changed spec'], ['same', 'Carried over'], ['old', 'Older menus'], ['classic', 'Classics']];
+const DECKS = [['new', 'New this menu'], ['changed', 'Changed spec'], ['same', 'Carried over'], ['old', 'Older menus'], ['classic', 'Classics'], ['book', 'Published recipes']];
 const SPIRITS = E.SPIRITS.map(s => s[0]), STYLES = [['stirred', 'Stirred'], ['shaken', 'Shaken'], ['tall', 'Tall and fizzy']];
 const SETS = { stirred: ['old', 'manhattan', 'negroni'], shaken: ['sour', 'daisy', 'other'], tall: ['tall', 'spritz'] }; // how the public version splits the classics
 // picks says where the drinks come from. by narrows that to some spirits, or to stirred, shaken or tall.

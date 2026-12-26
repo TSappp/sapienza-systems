@@ -69,7 +69,7 @@ const TALL = { Collins: 'Highball' }, sizeOf = g => +S.set.glass[g] || +S.set.gl
 const fitted = (id, ds) => { if (!S.set.fit || !Object.values(S.set.glass).some(Number)) return ds; const k = sizing(), f = fits[id]; if (f && f.k === k && f.ds === ds) return f.out; const out = ds.map(d => { const x = E.fit(d, sizeOf(d.glass), S.set.melt); return x.no ? d : x; }); fits[id] = { k, ds, out }; return out; };
 // Locked lists on the public version. The recipes are not in this page: the server sends them once a password is right, and they stay on this device.
 const LOCKED = window.LOCKED || [], API = '/api/trainer', keys = () => LOCKED.filter(l => S.open[l.id]);
-const shipped = () => Object.assign({}, window.MENUS, ...keys().map(l => S.open[l.id].lists));
+const shipped = () => Object.assign({}, window.MENUS, window.BOOKS, ...keys().map(l => S.open[l.id].lists));
 const dress = () => { if (LOCKED.length && window.ART) ART.hid = Object.assign({}, ...keys().map(l => S.open[l.id].art)); }; dress();
 const ask = body => fetch(API, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' });
 const take = open => { for (const o of open) S.open[o.id] = { token: o.token, lists: o.lists, art: o.art }; cat = null; dress(); local(); };
@@ -82,8 +82,8 @@ async function unlock(password) {
 async function recheck() {
   if (!keys().length) return; try { const r = await ask({ tokens: Object.fromEntries(keys().map(l => [l.id, S.open[l.id].token])) }); if (!r.ok) return; const v = await r.json(), shut = v.shut || []; for (const id of shut) delete S.open[id]; take(v.open || []); if (shut.length) tell(true); } catch {}
 }
-const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, printed: !!all[id].printed, own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: fitted(id, parsed(id, all[id])) })).sort((a, b) => (a.classic - b.classic) || b.year - a.year); };
-const current = () => { const m = menus(); return m.find(x => x.id === S.current) || m.find(x => !x.classic) || m[0]; };
+const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, printed: !!all[id].printed, book: !!all[id].book, note: all[id].note || '', own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: fitted(id, parsed(id, all[id])) })).sort((a, b) => (a.book - b.book) || (a.classic - b.classic) || b.year - a.year); };
+const current = () => { const m = menus(); return m.find(x => x.id === S.current) || m.find(x => !x.classic && !x.book) || m[0]; };
 let cat = null, sig = '';
 const catalogue = () => { const s = JSON.stringify([sizing(), keys().map(l => S.open[l.id].token), S.current, S.mine, Object.keys(S.menus).map(k => [k, S.menus[k].at])]); if (!cat || s !== sig) { sig = s; cat = C.catalogue(menus(), current().id, S.mine); } return cat; };
 window.STORE = { get S() { return S; }, save, touch, acct, connect, onAccount: f => listeners.push(f), get canSave() { return canSave; }, count, day, menus, shipped, LOCKED, unlock, recheck, isOpen: id => !!S.open[id], current, catalogue, local, sizeOf,
