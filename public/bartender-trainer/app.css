@@ -150,3 +150,5 @@ dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius
 .num .unit-in{display:inline-flex;align-items:center;gap:.5rem;color:var(--ink);white-space:nowrap}.glassgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 2rem;margin:.6rem 0}.recipe span small{display:block;font-size:.84rem;color:var(--soft)}.glex{display:grid;gap:.45rem;margin:.6rem 0}.glex b{display:block}.fitnote{font-size:.9rem;color:var(--soft);margin-top:.6rem}
 .take{margin:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.take summary{min-height:46px;display:flex;align-items:center;font-weight:600;cursor:pointer;gap:.5rem}.take summary::before{content:"+";font-weight:700;width:1em}.take[open] summary::before{content:"–"}.take[open]{padding-bottom:1rem}.take p{margin:.6rem 0}
 .pourbox .seg,.seg.light{display:flex}.pourbox .seg button,.seg.light button{flex:1 1 0;min-width:0;padding-inline:.5rem;white-space:normal;line-height:1.2}
+#dlg h2,.dk b{overflow-wrap:anywhere;hyphens:auto}
+.hint a{color:inherit;text-underline-offset:3px}
