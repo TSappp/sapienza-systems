@@ -166,18 +166,6 @@ top Grapefruit Soda
 Garnish: Lime Wheel
 From: Haus Alpenz, Ian Burrell | https://alpenz.com/recipe-pMNgt0H88X.html
 
-# Andalusian Buck
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-1 oz Gin
-1 oz Fino Sherry
-0.5 oz Lime Juice
-1 barspoon Simple Syrup
-2 oz Ginger Beer
-Garnish: Lime Wheel
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/andalusian-buck
-
 # Añejo Highball
 Glass: Collins
 Ice: Cubes
@@ -294,17 +282,6 @@ add Egg White
 Garnish: Mint Leaf, Dried Flower, Passion Fruit
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/autoretrato
 
-# Autumn Leaves
-Glass: Rocks
-Ice: Cubes
-Method: Stir and strain
-0.75 oz Rye
-0.75 oz Apple Brandy
-0.75 oz Sweet Vermouth
-0.25 oz Strega
-Garnish: Orange Twist
-From: Bar Assistant, Jeffrey Morgenthaler | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/autumn-leaves
-
 # Auvergne Summer
 Glass: Collins
 Ice: Cubes
@@ -337,18 +314,6 @@ Method: Shake and strain
 1 barspoon Simple Syrup
 Garnish: Lime Wheel
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bacardi-cocktail
-
-# Banana Bastard
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-1.5 oz Pisco
-0.75 oz Banana Liqueur
-0.5 oz Lime Juice
-2 dashes Angostura Bitters
-top Ginger Ale
-Garnish: Mint Sprig, Banana Wheel
-From: BarSol Pisco, Martin Tummino | https://www.barsolpisco.com/cocktails/
 
 # Barracuda
 Glass: Coupe
@@ -450,18 +415,6 @@ Method: Shake and strain
 0.75 oz Lime Juice
 From: Haus Alpenz, after Scott Holliday, Boston | https://alpenz.com/recipe-Lwb4VBHocL.html
 
-# Bourbon Renewal
-Glass: Rocks
-Ice: Cubes
-Method: Shake and strain
-2 oz Bourbon
-1 oz Lemon Juice
-0.5 oz Crème de Cassis
-0.5 oz Simple Syrup
-1 dash Angostura Bitters
-Garnish: Lemon Wedge
-From: Bar Assistant, Jeffrey Morgenthaler | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bourbon-renewal
-
 # Bourbon Stone Sour
 Glass: Collins
 Ice: Cubes
@@ -472,17 +425,6 @@ Method: Shake and strain
 0.5 oz Lemon Juice
 Garnish: Orange Slice, Mint Sprig, Cherry
 From: Bar Assistant, Vincent Sardi | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bourbon-stone-sour
-
-# Breakfast in Lima
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-2 oz Pisco
-0.5 oz Triple Sec
-0.75 oz Lime Juice
-0.5 oz Orange Jam
-Garnish: Orange Twist
-From: BarSol Pisco, Federico Cuco | https://www.barsolpisco.com/cocktails/
 
 # Bright Orchard Gin and Tonic
 Glass: Collins
@@ -548,19 +490,6 @@ Method: Build in the glass
 Garnish: Grapefruit Twist
 From: Haus Alpenz | https://alpenz.com/recipe-T6cBRKNyN3.html
 
-# Cantarito
-Glass: Mug
-Ice: Cubes
-Method: Build in the glass
-2 oz Reposado Tequila
-0.75 oz Grapefruit Juice
-0.5 oz Orange Juice
-0.5 oz Lime Juice
-2 oz Grapefruit Soda
-add Salt
-Garnish: Grapefruit Twist
-From: Copal | https://drinkcopal.com/blogs/copal-stories/reposado-tequila-cocktails-5-drinks-that-use-the-barrel-not-hide-it
-
 # Caribbean Ember
 Glass: Collins
 Ice: Cubes
@@ -608,17 +537,6 @@ Method: Shake and strain
 Garnish: Lemon Twist
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/champs-elysees
 
-# Chilcano
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-2 oz Pisco
-0.25 oz Lime Juice
-2 dashes Angostura Bitters
-top Ginger Ale
-Garnish: Lime Wheel
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
 # Cincuenta Cincuenta
 Glass: Nick & Nora
 Ice: None
@@ -647,30 +565,6 @@ Method: Stir and strain
 1 oz Coffee Liqueur
 Garnish: Orange Twist
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/coffee-negroni
-
-# Condor Pisku
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-2 oz Pisco
-1 oz Grapefruit Juice
-0.5 oz Lime Juice
-0.5 oz Simple Syrup
-1.5 oz Grapefruit Soda
-Garnish: Grapefruit Twist
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Daisy de Ica
-Glass: Rocks
-Ice: Cubes
-Method: Shake and strain
-2 oz Pisco
-0.5 oz Yellow Chartreuse
-0.75 oz Lime Juice
-0.75 oz Simple Syrup
-splash Soda Water
-Garnish: Mint Sprig, Green Grapes
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
 
 # Dead Man's Handle
 Glass: Rocks
@@ -854,17 +748,6 @@ Method: Shake and strain
 Garnish: Nutmeg
 From: Haus Alpenz, Ryan Maybee, Kansas City | https://alpenz.com/recipe-kYTKRpmmB2.html
 
-# Ginger Reposado Highball
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-1.5 oz Reposado Tequila
-0.5 oz Lime Juice
-3 oz Ginger Beer
-2 dashes Angostura Bitters
-Garnish: Lime Wheel
-From: Copal | https://drinkcopal.com/blogs/copal-stories/reposado-tequila-cocktails-5-drinks-that-use-the-barrel-not-hide-it
-
 # Golden Dream
 Glass: Coupe
 Ice: None
@@ -918,18 +801,6 @@ Method: Shake and strain
 2 dashes Angostura Bitters
 Garnish: Lime Wedge
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/grog
-
-# Hanky Pisco
-Glass: Coupe
-Ice: None
-Method: Stir and strain
-2 oz Pisco
-1 oz Sweet Vermouth
-0.25 oz Fernet-Branca
-0.25 oz Orange Juice
-2 dashes Chocolate Bitters
-Garnish: Orange Twist
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
 
 # High Altitude Highball
 Glass: Collins
@@ -995,29 +866,6 @@ Method: Shake and strain
 0.25 oz Lime Juice
 Garnish: Lime Wheel
 From: Haus Alpenz | https://alpenz.com/recipe-44hyvSS4dh.html
-
-# Ica 1919
-Glass: Flute
-Ice: None
-Method: Shake and strain
-1.5 oz Pisco
-0.25 oz Crème de Violette
-0.5 oz Lime Juice
-0.5 oz Simple Syrup
-top Sparkling Wine
-Garnish: Lime Twist
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Il Peruviano Negroni
-Glass: Rocks
-Ice: Big rock
-Method: Stir and strain
-1.5 oz Pisco
-1 oz Sweet Vermouth
-1 oz Campari
-1 dash Orange Bitters
-Garnish: Orange Slice
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
 
 # Improved Vodka Tonic
 Glass: Collins
@@ -1371,18 +1219,6 @@ Method: Stir and strain
 2 dashes Orange Bitters
 From: Haus Alpenz | https://alpenz.com/recipe-F2nhhkkYyF.html
 
-# Passion Fruit Pisco Sour
-Glass: Coupe
-Ice: None
-Method: Shake and double strain
-3 oz Pisco
-1 oz Passion Fruit Purée
-0.5 oz Lime Juice
-0.75 oz Simple Syrup
-add Egg White
-Garnish: Bitters on the Foam
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
 # Peach Whiskey Sour
 Glass: Rocks
 Ice: Cubes
@@ -1501,60 +1337,6 @@ Method: Shake and strain
 Garnish: Pineapple Wedge
 From: Haus Alpenz, Ryan Fitzgerald, San Francisco | https://alpenz.com/recipe-rul5fzmTkS.html
 
-# Pisco and Tonic
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-2 oz Pisco
-5 oz Tonic Water
-Garnish: Lemon Twist
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Pisco Martini
-Glass: Coupe
-Ice: None
-Method: Stir and strain
-2.5 oz Pisco
-0.5 oz Dry Vermouth
-2 dashes Orange Bitters
-Garnish: Lemon Twist
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Pisco Mule
-Glass: Mug
-Ice: Cubes
-Method: Build in the glass
-2 oz Pisco
-0.5 oz Lime Juice
-top Ginger Beer
-Garnish: Lime Wedge, Mint Sprig
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Pisco Swizzle
-Glass: Collins
-Ice: Crushed
-Method: Build in the glass
-2 oz Pisco
-0.75 oz Lime Juice
-0.75 oz Simple Syrup
-12 leaves Mint
-6 dashes Angostura Bitters
-Garnish: Mint Sprig
-Remember: Swizzle it with the crushed ice in the glass.
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Pisku Bird
-Glass: Rocks
-Ice: Crushed
-Method: Shake and strain
-1.5 oz Pisco
-0.5 oz Campari
-0.5 oz Lime Juice
-2 oz Pineapple Juice
-0.5 oz Passion Fruit Syrup
-Garnish: Mint Sprig, Pineapple Leaf
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
 # Planter’s Punch
 Glass: Rocks
 Ice: Cubes
@@ -1587,52 +1369,6 @@ Method: Stir and strain
 1 dash Peychaud's Bitters
 Garnish: Orange Twist, Cherry
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/prime-inspector
-
-# Quebra-Coco
-Glass: Rocks
-Ice: Cubes
-Method: Build in the glass
-2 oz Pisco
-0.5 oz Lime Juice
-0.75 oz Pineapple Syrup
-3 oz Coconut Water
-2 dashes Chocolate Bitters
-Garnish: Mint Sprig
-From: BarSol Pisco, Martin Tummino | https://www.barsolpisco.com/cocktails/
-
-# Quebranta Espresso
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-2 oz Pisco
-0.5 oz Coffee Liqueur
-0.5 oz Simple Syrup
-2 oz Espresso
-3 dashes Chocolate Bitters
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Reposado Paloma
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-2 oz Reposado Tequila
-1 oz Grapefruit Juice
-0.5 oz Lime Juice
-2 oz Grapefruit Soda
-add Salt
-From: Copal | https://drinkcopal.com/blogs/copal-stories/reposado-tequila-cocktails-5-drinks-that-use-the-barrel-not-hide-it
-
-# Reposado Sour
-Glass: Rocks
-Ice: Big rock
-Method: Shake and double strain
-2 oz Reposado Tequila
-0.75 oz Lemon Juice
-0.5 oz Simple Syrup
-add Egg White
-2 dashes Angostura Bitters
-Garnish: Bitters on the Foam
-From: Copal | https://drinkcopal.com/blogs/copal-stories/reposado-tequila-cocktails-5-drinks-that-use-the-barrel-not-hide-it
 
 # Room Key
 Glass: Collins
@@ -1707,17 +1443,6 @@ Method: Stir and strain
 1 oz Campari
 Garnish: Orange Twist
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/smokeroni
-
-# Sol y Sombra
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-2 oz Pisco
-0.5 oz Crème de Cassis
-0.25 oz Lime Juice
-top Ginger Ale
-Garnish: Lime Wedge, Cherry
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
 
 # Stork Club
 Glass: Coupe
@@ -1963,59 +1688,6 @@ Method: Shake and strain
 0.5 oz Triple Sec
 0.5 oz Lime Juice
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/yellow-bird
-
-# Yes Dear!
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-1 oz Pisco
-1 oz Green Chartreuse
-1 oz Maraschino Liqueur
-1 oz Lime Juice
-Garnish: Cherry
-From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Zero-Proof Boulevardier (zero proof)
-Glass: Rocks
-Ice: Cubes
-Method: Stir and strain
-1 oz NA Bourbon
-1 oz NA Sweet Vermouth
-1 oz NA Aperitivo
-Garnish: Orange Slice
-From: Lyre’s | https://lyres.com/products/boulevardier-mocktail-recipe
-
-# Zero-Proof Manhattan (zero proof)
-Glass: Martini
-Ice: None
-Method: Stir and strain
-2 oz NA Bourbon
-0.5 oz NA Sweet Vermouth
-2 dashes Angostura Bitters
-Garnish: Cherry
-Remember: The bitters add a trace of alcohol.
-From: Lyre’s | https://lyres.com/products/manhattan-mocktail-recipe
-
-# Zero-Proof Negroni (zero proof)
-Glass: Rocks
-Ice: Cubes
-Method: Stir and strain
-1 oz NA Gin
-1 oz NA Sweet Vermouth
-1 oz NA Aperitivo
-Garnish: Orange Slice
-From: Lyre’s | https://lyres.com/products/negroni-mocktail-recipe
-
-# Zero-Proof Old Fashioned (zero proof)
-Glass: Rocks
-Ice: Cubes
-Method: Stir and strain
-2 oz NA Bourbon
-1 barspoon Simple Syrup
-2 dashes Angostura Bitters
-Garnish: Orange Twist
-Remember: The bitters add a trace of alcohol.
-From: Lyre’s | https://lyres.com/products/old-fashioned-mocktail-recipe
 `
  },
  "savoy": {
@@ -2033,6 +1705,14 @@ Method: Shake and strain
 0.75 oz Orange Juice
 1 dash Angostura Bitters
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Absinthe Frappé
+Glass: Rocks
+Ice: Crushed
+Method: Shake and strain
+1 oz Absinthe
+1 oz Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Affinity
 Glass: Coupe
@@ -2198,6 +1878,18 @@ Method: Shake and strain
 1 oz Heavy Cream
 1 drop Angostura Bitters
 From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
+# Balm Cocktail
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2.25 oz Fino Sherry
+0.5 oz Orange Juice
+0.5 oz Cointreau
+1 dash Orange Bitters
+1 dash Allspice Dram
+Garnish: Olive
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Barbara
 Glass: Coupe
@@ -2713,6 +2405,16 @@ Method: Shake and strain
 1 oz Heavy Cream
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Floradora Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Lime Juice
+0.5 oz Raspberry Syrup
+0.5 oz Gin
+top Ginger Ale
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Floradora Imperial
 Glass: Collins
 Ice: Cubes
@@ -3014,6 +2716,16 @@ Method: Stir and strain
 0.75 oz Cocchi Americano
 1.5 oz Gin
 0.75 oz Sweet Vermouth
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Kingston
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1.5 oz Jamaican Rum
+0.75 oz Kümmel
+0.75 oz Orange Juice
+1 dash Allspice Dram
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Lawhill
@@ -3371,6 +3083,15 @@ Method: Shake and strain
 1.5 barspoons Sugar
 2 oz White Rum
 top Soda Water
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Pink Lady
+Glass: Coupe
+Ice: None
+Method: Shake and double strain
+add Egg White
+0.5 oz Grenadine
+2 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Pompier
