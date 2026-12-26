@@ -70,7 +70,7 @@ const order = (cs, axis) => cs.slice().sort((p, q) => AXES[axis].v(p) - AXES[axi
 // Every option is always there. Where the lists run out, the inventor takes over, so no branch is a dead end.
 const opt = (id, name, sub = '') => ({ id, name, sub }), WORD = a => TASTE[a.styles.length === 1 ? a.styles[0] : ''];
 const Q = {
-  style: () => ({ id: 'style', tab: 'Style', ask: 'What style?', guest: 'What are you in the mood for?', field: 'styles', opts: STYLES.map(s => opt(...s)), any: 'Anything' }),
+  style: () => ({ id: 'style', tab: 'Style', ask: 'What style?', guest: 'What sounds good?', field: 'styles', opts: STYLES.map(s => opt(...s)), any: 'Anything' }),
   palate: a => ({ id: 'palate', tab: 'Dryness', ask: WORD(a).ask, guest: WORD(a).ask, field: 'palate', opts: PALATE.map(([k]) => opt(k, ...WORD(a)[k])), any: 'You decide' }),
   flavor: () => ({ id: 'flavor', tab: 'Flavor', ask: 'Which flavors?', guest: 'Which flavor sounds best?', field: 'groups', opts: F.GROUPS.map(g => opt(...g)), any: 'Any flavor' }),
   fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].map(f => opt(f[0], f[1]))), any: 'Any of them' }),
@@ -139,6 +139,6 @@ function shortlist(list, made, deal, lacking) {
   const old = rank(ok.filter(c => !c.year)), own = rank(ok.filter(c => c.year)), at = (xs, i) => xs.length ? xs[i % xs.length] : null, out = [], add = (t, c) => c && !out.some(o => o[1].k === c.k) && out.length < 3 && out.push([t, c]);
   if (own.length && old.length) { add('classic', at(old, deal)); add('own', at(own, deal)); } else { const xs = old.length ? old : own, t = old.length ? 'classic' : 'own'; add(t, at(xs, deal * 2)); add(t, at(xs, deal * 2 + 1)); } add('made', at(made, deal)); return out;
 }
-const api = { shortlist, STYLES, PALATE, STRONG, SIDES, TASTE, WORD, EMPTY, catalogue, misses, fits, near, AXES, axisFor, bandOf, order, Q, FLOW, flow, put, single, count, partners, carriers, pairings, cousins, job, describe, food, summary, listed, inGroup, palateOf, strengthOf, invent, finish };
+const api = { shortlist, STYLES, PALATE, STRONG, SIDES, TASTE, WORD, EMPTY, catalogue, misses, fits, near, AXES, axisFor, bandOf, order, Q, FLOW, flow, put, single, count, partners, carriers, pairings, cousins, job, describe, food, summary, listed, inGroup, palateOf, strengthOf, invent, finish, off };
 if (typeof module !== 'undefined') module.exports = api; else root.PICK = api;
 })(typeof window !== 'undefined' ? window : globalThis);

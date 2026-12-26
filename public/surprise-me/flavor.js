@@ -84,6 +84,7 @@ function score(d) {
   const justCoffee = x.creamy && !L.some(l => l.unit !== 'rim' && /cream(?!y)|milk|half|baileys|egg|caramel|meringue|coconut/i.test(l.name)); if (justCoffee && (d.zero || bubbly || /stir|build/i.test(d.method))) x.creamy = false;
   x.isSweet = x.sweet >= CUT.sweet; x.isSour = x.sour >= CUT.sour;
   x.shape = d.zero && !x.bubbly && !x.creamy ? (/stir/i.test(d.method) && !x.isSour ? 'stirred' : 'shaken') : x.creamy && !(x.isSour && !L.some(l => /cream(?!y)|milk|half|espresso|baileys/i.test(l.name))) ? 'creamy' : x.bubbly ? 'tall' : x.isSour || /shake/i.test(d.method) && x.strong < 7.2 ? 'shaken' : 'stirred';
+  if (f && f.shape) x.shape = f.shape;
   return x;
 }
 const CUT = { sweet: 4.5, sour: 3.5 };

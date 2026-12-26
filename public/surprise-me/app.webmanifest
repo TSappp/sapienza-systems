@@ -1,7 +1,7 @@
 {
  "name": "Surprise me",
  "short_name": "Surprise me",
- "description": "A cocktail finder that thinks like a bartender. Say what you are in the mood for and get a drink, or a new one built for you.",
+ "description": "Don’t know what to drink? Four quick taps and you get a drink you’ll like, with the words to order it.",
  "id": "/surprise-me/",
  "start_url": "/surprise-me/index.html",
  "scope": "/surprise-me/",
