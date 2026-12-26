@@ -43,28 +43,6 @@ Method: Stir and strain
 1 dash Angostura Bitters
 From: Bar Assistant, Maksym Pazuniak | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/100-year-old-cigar
 
-# 1934 Cosmo
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-2 oz Gin
-0.5 oz Lemon Juice
-0.5 oz Raspberry Syrup
-Garnish: Orange Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/1934-cosmo
-
-# 2 to 2
-Glass: Martini
-Ice: None
-Method: Shake and strain
-1.5 oz Aperol
-1 oz Absinthe
-1 oz Lemon Juice
-0.25 oz Simple Syrup
-1 dash Orange Bitters
-Garnish: Orange Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/2-to-2
-
 # 20th Century
 Glass: Nick & Nora
 Ice: None
@@ -85,53 +63,6 @@ Method: Build in the glass
 4.5 oz Tonic Water
 Garnish: Lemon Wedge
 From: Haus Alpenz | https://alpenz.com/recipe-BFzq2Hwbp4.html
-
-# Absent Stars
-Glass: Rocks
-Ice: None
-Method: Shake and strain
-1 oz Rhum Agricole
-1 oz Campari
-0.75 oz Lemon Juice
-0.5 oz Passion Fruit Syrup
-0.5 oz Apricot Liqueur
-5 drops Saline
-10 drops Grapefruit Bitters
-Garnish: Orange Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/absent-stars
-
-# Absinthe Colada
-Glass: Collins
-Ice: Crushed
-Method: Shake and strain
-1 oz Absinthe
-0.5 oz Rhum Agricole
-0.75 oz Coconut Syrup
-1 barspoon Crème de Menthe
-1 oz Pineapple Juice
-Garnish: Mint Sprig
-Remember: The original is served in a hurricane glass.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/absinthe-colada
-
-# Absinthe Frappé
-Glass: Collins
-Ice: Crushed
-Method: Shake and strain
-1.5 oz Absinthe
-0.5 oz Simple Syrup
-2 oz Soda Water
-Garnish: Mint Sprig
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/absinthe-frappe
-
-# Absinthe Old Fashioned
-Glass: Rocks
-Ice: Cubes
-Method: Stir and strain
-1.5 oz Absinthe
-0.5 oz Elderflower Liqueur
-4 dashes Peychaud's Bitters
-1 oz Simple Syrup
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/absinthe-old-fashioned
 
 # Adelita
 Glass: Coupe
@@ -298,18 +229,6 @@ top Soda Water
 Garnish: Apple Slice
 From: Drinks Ireland | https://www.ibec.ie/drinksireland/-/media/documents/drinks-ireland-new-website/irish-whiskey/irish-whiskey-cocktail-booklet.pdf
 
-# Apples All the Way Down
-Glass: Collins
-Ice: Cubes
-Method: Build in the glass
-1 oz Apple Brandy
-0.75 oz Grenadine
-0.5 oz Lemon Juice
-1 dash Angostura Bitters
-4 oz Apple Cider
-Garnish: Rosemary Sprig
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/apples-all-the-way-down
-
 # Après Ski
 Glass: Collins
 Ice: Cubes
@@ -340,20 +259,6 @@ Method: Shake and strain
 add Whole Egg
 Garnish: Nutmeg
 From: Haus Alpenz, John Deragon, PDT, New York | https://alpenz.com/recipe-qZP0WfiUb8.html
-
-# Art of Choke
-Glass: Rocks
-Ice: Cubes
-Method: Stir and strain
-1 oz White Rum
-1 oz Cynar
-1 barspoon Green Chartreuse
-0.25 oz Demerara Syrup
-1 barspoon Lime Juice
-add Mint
-Garnish: Mint Sprig
-Remember: Muddle the mint with the syrup first.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/art-of-choke
 
 # Auditing Princeton
 Glass: Coupe
@@ -410,17 +315,6 @@ Method: Build in the glass
 Garnish: Lemon Wedge, Grapefruit Twist
 From: Haus Alpenz | https://alpenz.com/recipe-Pbu2eMUian.html
 
-# Avenue Scotch
-Glass: Nick & Nora
-Ice: None
-Method: Shake and strain
-1.5 oz Scotch
-1 oz Lime Juice
-0.5 oz Passion Fruit Syrup
-0.5 oz Ginger Syrup
-Garnish: Thyme Sprig
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/avenue-scotch
-
 # B-Side
 Glass: Rocks
 Ice: Crushed
@@ -468,17 +362,6 @@ Method: Shake and strain
 Garnish: Pineapple Wedge, Cherry
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/barracuda
 
-# Basil Julep
-Glass: Mug
-Ice: Crushed
-Method: Build in the glass
-2 oz Irish Whiskey
-0.25 oz Simple Syrup
-add Basil
-Garnish: Basil Leaf
-Remember: Muddle the basil with the syrup in the cup first.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/basil-julep
-
 # Betty Carter
 Glass: Coupe
 Ice: None
@@ -499,6 +382,18 @@ Method: Build in the glass
 1 oz Soda Water
 Garnish: Orange Slice
 From: Haus Alpenz | https://alpenz.com/recipe-qMNXxgSQxS.html
+
+# Bitter Spritz
+Glass: Rocks
+Ice: Cubes
+Method: Build in the glass
+1 oz Cocchi Americano
+1 oz Bianco Vermouth
+0.5 oz Amaro
+1 oz Soda Water
+2 oz Sparkling Wine
+Garnish: Grapefruit Wedge
+From: Haus Alpenz, Dean McHong, Cincinnati | https://alpenz.com/recipe-MBirwpnmQS.html
 
 # Black Walnut Old Fashioned
 Glass: Rocks
@@ -578,16 +473,6 @@ Method: Shake and strain
 Garnish: Orange Slice, Mint Sprig, Cherry
 From: Bar Assistant, Vincent Sardi | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/bourbon-stone-sour
 
-# Brasserie Special
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-1.5 oz Bourbon
-0.5 oz Lemon Juice
-0.75 oz Cointreau
-0.5 oz Passion Fruit Syrup
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/brasserie-special
-
 # Breakfast in Lima
 Glass: Coupe
 Ice: None
@@ -629,17 +514,6 @@ Method: Build in the glass
 8 oz Wheat Beer
 Garnish: Lemon Twist
 From: Haus Alpenz | https://alpenz.com/recipe-bQkVnoqLlE.html
-
-# Cafe Racer
-Glass: Rocks
-Ice: None
-Method: Stir and strain
-2 oz Bourbon
-1 oz Cold Brew Coffee
-0.5 oz Demerara Syrup
-0.25 oz Crème de Cacao
-Garnish: Orange Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/cafe-racer
 
 # Campari Spritz
 Glass: Wine
@@ -701,6 +575,16 @@ top Ginger Beer
 Garnish: Mint Sprig, Lime Wheel, Pineapple Wedge, Edible Flower
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/caribbean-ember-2
 
+# Catalan Cocktail
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2.5 oz Byrrh
+0.75 oz Gin
+3 oz Tonic Water
+Garnish: Lemon Twist
+From: Haus Alpenz | https://alpenz.com/recipe-DjFtmg6uX0.html
+
 # Cedar Fever
 Glass: Martini
 Ice: None
@@ -754,27 +638,15 @@ Method: Build in the glass
 Garnish: Grapefruit Twist
 From: Haus Alpenz | https://alpenz.com/recipe-pDpEfDF0ji.html
 
-# Coffee Julep
-Glass: Mug
-Ice: Crushed
-Method: Build in the glass
-2.5 oz Bourbon
-0.25 oz Coffee Liqueur
-0.25 oz Demerara Syrup
-add Mint
-Garnish: Mint Sprig
-Remember: Muddle the mint with the syrup in the cup first.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/coffee-julep
-
 # Coffee Negroni
 Glass: Rocks
-Ice: Big rock
+Ice: Cubes
 Method: Stir and strain
-0.75 oz Coffee Liqueur
-0.75 oz Gin
-0.75 oz Campari
+1 oz Gin
+1 oz Campari
+1 oz Coffee Liqueur
 Garnish: Orange Twist
-From: Mr Black | https://www.mrblack.co/en-us/cocktails/coffee-negroni
+From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/coffee-negroni
 
 # Condor Pisku
 Glass: Collins
@@ -787,18 +659,6 @@ Method: Shake and strain
 1.5 oz Grapefruit Soda
 Garnish: Grapefruit Twist
 From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Coronado Cocktail
-Glass: Collins
-Ice: Crushed
-Method: Shake and strain
-1.5 oz Blanco Tequila
-1 oz Aperol
-0.25 oz Lemon Juice
-0.75 oz Passion Fruit Syrup
-2 oz Coconut Water
-Garnish: Lemon Wheel
-From: Bar Assistant, Chris Santos | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/coronado-cocktail
 
 # Daisy de Ica
 Glass: Rocks
@@ -821,16 +681,6 @@ Method: Shake and strain
 0.5 oz Orgeat
 Garnish: Tajín
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/dead-mans-handle
-
-# Deep South
-Glass: Rocks
-Ice: None
-Method: Shake and strain
-1 oz Mezcal
-1 oz Rye
-0.75 oz Lemon Juice
-0.5 oz Peach Syrup
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/deep-south
 
 # Digging in the Dirt
 Glass: Collins
@@ -903,18 +753,6 @@ Method: Shake and strain
 Garnish: Lemon Twist, Strawberry
 From: Haus Alpenz | https://alpenz.com/recipe-AFUjg8rQce.html
 
-# Floradora
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-1.5 oz Gin
-0.5 oz Lime Juice
-0.5 oz Raspberry Syrup
-0.25 oz Ginger Syrup
-3 oz Soda Water
-Garnish: Lime Wedge
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/floradora
-
 # Flowering Pear
 Glass: Coupe
 Ice: None
@@ -924,17 +762,6 @@ Method: Stir and strain
 1 dash Absinthe
 Garnish: Lemon Twist
 From: Haus Alpenz | https://alpenz.com/recipe-BHylbfcsUN.html
-
-# Four Points
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-1.25 oz Dark Rum
-0.5 oz Passion Fruit Syrup
-1 oz Green Chartreuse
-1 oz Lime Juice
-Garnish: Cherry
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/four-points
 
 # Fourth Regiment
 Glass: Coupe
@@ -1169,30 +996,6 @@ Method: Shake and strain
 Garnish: Lime Wheel
 From: Haus Alpenz | https://alpenz.com/recipe-44hyvSS4dh.html
 
-# How Bout Them Salty Apples
-Glass: Rocks
-Ice: Big rock
-Method: Stir and strain
-1.5 oz Apple Brandy
-0.5 oz Sweet Vermouth
-0.5 oz Cynar
-1 barspoon Demerara Syrup
-1 barspoon Allspice Dram
-Garnish: Apple Slice
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/how-bout-them-salty-apples
-
-# Humuhumunukunukuapua'a
-Glass: Rocks
-Ice: Crushed
-Method: Shake and strain
-2 oz Gin
-0.75 oz Lemon Juice
-0.5 oz Orgeat
-2 dashes Peychaud's Bitters
-0.75 oz Pineapple Juice
-Garnish: Edible Flower
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/humuhumunukunukuapuaa
-
 # Ica 1919
 Glass: Flute
 Ice: None
@@ -1314,16 +1117,6 @@ add Egg White
 Garnish: Bitters on the Foam
 From: Drinks Ireland | https://www.ibec.ie/drinksireland/-/media/documents/drinks-ireland-new-website/irish-whiskey/irish-whiskey-cocktail-booklet.pdf
 
-# Italicus Spritz
-Glass: Wine
-Ice: Cubes
-Method: Stir and strain
-2 oz Italicus
-2 oz White Wine
-0.5 oz Passion Fruit Syrup
-2 oz Soda Water
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/italicus-spritz
-
 # Jewel Cocktail
 Glass: Coupe
 Ice: None
@@ -1370,17 +1163,6 @@ Method: Shake and strain
 2 dashes Angostura Bitters
 From: Haus Alpenz | https://alpenz.com/recipe-Ap7acGFOsi.html
 
-# Jungle Spritz
-Glass: Wine
-Ice: Cubes
-Method: Build in the glass
-3 oz Prosecco
-1.5 oz Campari
-top Soda Water
-1 oz Pineapple Juice
-Garnish: Lime Wedge, Pineapple Leaf
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/jungle-spritz
-
 # Katinka
 Glass: Coupe
 Ice: None
@@ -1400,20 +1182,6 @@ Method: Stir and strain
 3 dashes Angostura Bitters
 Garnish: Lime Twist
 From: Bar Assistant, Erin Williams | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/kill-devil
-
-# Kiwi Swizzle
-Glass: Collins
-Ice: Crushed
-Method: Build in the glass
-2 oz White Rum
-0.5 oz Green Chartreuse
-0.5 oz Lime Juice
-0.5 oz Demerara Syrup
-add Kiwi
-1 oz Pineapple Juice
-Garnish: Pineapple Leaf, Kiwi Slice
-Remember: Muddle the kiwi with the syrup in the glass first.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/kiwi-swizzle
 
 # Knight Night
 Glass: Coupe
@@ -1495,17 +1263,6 @@ Method: Shake and strain
 Garnish: Cherry, Lemon Twist
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/man-o-war
 
-# Maracuyá Mojito
-Glass: Collins
-Method: Shake and strain
-2 oz White Rum
-0.75 oz Lime Juice
-1 oz Passion Fruit Syrup
-4 leaves Mint
-top Soda Water
-Garnish: Mint Sprig
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/maracuya-mojito
-
 # Montenegro Spritz
 Glass: Wine
 Ice: Cubes
@@ -1537,31 +1294,6 @@ Method: Build in the glass
 Garnish: Lemon Twist
 From: Haus Alpenz | https://alpenz.com/recipe-34PlxoKQNV.html
 
-# Mule in Paradise
-Glass: Rocks
-Ice: Cubes
-Method: Shake and strain
-2 oz Bourbon
-0.75 oz Lime Juice
-0.5 oz Ginger Syrup
-0.5 oz Passion Fruit Syrup
-3 oz Soda Water
-Garnish: Lime Wedge
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/mule-in-paradise
-
-# Non-Alc Hurricane (zero proof)
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-1 oz Lemon Juice
-0.75 oz Passion Fruit Syrup
-0.25 oz Grenadine
-top Soda Water
-3 dashes Angostura Bitters
-Garnish: Cherry
-Remember: The original is served in a hurricane glass.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/non-alc-hurricane
-
 # Not Far From A Tree
 Glass: Rocks
 Ice: Crushed
@@ -1574,16 +1306,6 @@ Method: Build in the glass
 1 oz Lime Juice
 Garnish: Mint Sprig, Pear Fan
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/not-far-from-a-tree
-
-# Old Fashioned Romance
-Glass: Rocks
-Ice: Big rock
-Method: Build in the glass
-2 oz Brandy
-0.5 oz Grenadine
-1 dash Chocolate Bitters
-Garnish: Chocolate Shavings
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/old-fashioned-romance
 
 # Old Flame
 Glass: Martini
@@ -1648,18 +1370,6 @@ Method: Stir and strain
 1.5 oz Dry Vermouth
 2 dashes Orange Bitters
 From: Haus Alpenz | https://alpenz.com/recipe-F2nhhkkYyF.html
-
-# Pasión
-Glass: Collins
-Ice: Big rock
-Method: Shake and strain
-1 oz Mezcal
-0.75 oz Lime Juice
-0.5 oz Aperol
-0.75 oz Passion Fruit Syrup
-3 oz Soda Water
-Garnish: Passion Fruit
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/pasion
 
 # Passion Fruit Pisco Sour
 Glass: Coupe
@@ -1790,18 +1500,6 @@ Method: Shake and strain
 4 dashes Orange Bitters
 Garnish: Pineapple Wedge
 From: Haus Alpenz, Ryan Fitzgerald, San Francisco | https://alpenz.com/recipe-rul5fzmTkS.html
-
-# Pink Lady
-Glass: Coupe
-Ice: None
-Method: Shake and double strain
-1.5 oz Gin
-0.5 oz Apple Brandy
-0.5 oz Grenadine
-0.75 oz Lemon Juice
-add Egg White
-Garnish: Cherry
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/pink-lady
 
 # Pisco and Tonic
 Glass: Collins
@@ -1959,28 +1657,6 @@ Method: Stir and strain
 Garnish: Lemon Twist
 From: Haus Alpenz, Kellie Thorn, Atlanta | https://alpenz.com/recipe-FHbveOzEo1.html
 
-# Saturn
-Glass: Rocks
-Ice: Crushed
-Method: Shake and strain
-2 oz Gin
-0.75 oz Lemon Juice
-0.5 oz Passion Fruit Syrup
-0.25 oz Orgeat
-1 barspoon Falernum
-From: Bar Assistant, Popo | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/saturn
-
-# Savoy Special #1
-Glass: Martini
-Ice: None
-Method: Stir and strain
-2 oz Gin
-1 oz Dry Vermouth
-0.25 oz Grenadine
-1 barspoon Absinthe
-Garnish: Orange Twist
-From: Bar Assistant, Harry Craddock | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/savoy-special-1
-
 # Shaft
 Glass: Rocks
 Ice: Cubes
@@ -2042,17 +1718,6 @@ Method: Build in the glass
 top Ginger Ale
 Garnish: Lime Wedge, Cherry
 From: BarSol Pisco | https://www.barsolpisco.com/cocktails/
-
-# Split Decision
-Glass: Rocks
-Ice: Cubes
-Method: Shake and strain
-1 oz Scotch
-1 oz Apple Brandy
-0.25 oz Aperol
-0.5 oz Vanilla Syrup
-Garnish: Orange Twist
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/split-decision
 
 # Stork Club
 Glass: Coupe
@@ -2177,16 +1842,6 @@ Method: Stir and strain
 Garnish: Lemon Twist
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/the-wardays
 
-# Ti’ Punch
-Glass: Rocks
-Ice: Cubes
-Method: Build in the glass
-1.5 oz Rhum Agricole
-0.25 oz Simple Syrup
-add Lime Wedges
-Remember: Muddle the lime with the syrup in the glass first.
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/ti-punch
-
 # Tidbit
 Glass: Coupe
 Ice: None
@@ -2197,27 +1852,6 @@ Method: Shake and strain
 0.5 oz Lime Juice
 1 dash Absinthe
 From: Haus Alpenz, Kenny Belanger, Cambridge | https://alpenz.com/recipe-v2VI2vqzyC.html
-
-# Tonico di Corte
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-2 oz Gin
-1.5 oz Tonic Water
-0.5 oz Italicus
-top Soda Water
-Garnish: Dried Lime
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/tonico-di-corte
-
-# Tropical Storm
-Glass: Coupe
-Ice: None
-Method: Shake and strain
-2 oz Dark Rum
-0.5 oz Lime Juice
-0.5 oz Passion Fruit Syrup
-Garnish: Lime Wheel
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/tropical-storm
 
 # Undiscovered Country
 Glass: Martini
@@ -2290,18 +1924,6 @@ Method: Stir and strain
 3 dashes Orange Bitters
 Garnish: Orange Twist
 From: Haus Alpenz | https://alpenz.com/recipe-iHH4wUYuZv.html
-
-# Washington's Mule
-Glass: Collins
-Ice: Cubes
-Method: Shake and strain
-2 oz Apple Brandy
-0.75 oz Lime Juice
-0.5 oz Ginger Syrup
-3 dashes Angostura Bitters
-top Soda Water
-Garnish: Lime Wedge
-From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/washingtons-mule
 
 # Wild Strawberry Negroni
 Glass: Rocks
@@ -2397,10 +2019,10 @@ From: Lyre’s | https://lyres.com/products/old-fashioned-mocktail-recipe
 `
  },
  "savoy": {
-  "name": "The Savoy Cocktail Book, 1930",
+  "name": "Old cocktail books, 1913 to 1930",
   "book": true,
   "year": 1,
-  "note": "Harry Craddock’s book measures in parts of a glass. Here a glass is 3 oz, half a lemon is ¾ oz of juice and half a lime is ½ oz. The book names no garnish for most of these.",
+  "note": "From Jacques Straub, Hugo Ensslin and Harry Craddock’s Savoy book, with their measures turned into ounces. Where a book measures in parts of a glass, a glass is 3 oz here. Most name no garnish.",
   "text": `
 # Abbey
 Glass: Coupe
@@ -2450,6 +2072,15 @@ Method: Stir and strain
 1.5 oz Grand Marnier
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Alice Cocktail
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1.5 oz Sweet Vermouth
+1.5 oz Kümmel
+1 dash Scotch
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # American Beauty
 Glass: Coupe
 Ice: None
@@ -2481,6 +2112,16 @@ Method: Stir and strain
 4 dashes Lemon Juice
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Applejack Milk Punch
+Glass: Collins
+Ice: None
+Method: Shake and strain
+3 barspoons Sugar
+2 oz Applejack
+top Milk
+Garnish: Nutmeg
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Applejack Special
 Glass: Coupe
 Ice: None
@@ -2499,6 +2140,26 @@ Method: Shake and strain
 1.5 oz Apricot Liqueur
 1 dash Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Apricot Cooler
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.75 oz Lemon Juice
+2 dashes Grenadine
+1 oz Apricot Liqueur
+top Soda Water
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Ardsley Cooler
+Glass: Collins
+Ice: Big rock
+Method: Build in the glass
+2 oz Old Tom Gin
+add Mint
+top Ginger Ale
+Garnish: Mint Sprig
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Artist's Special
 Glass: Coupe
@@ -2529,6 +2190,15 @@ Method: Stir and strain
 3 dashes Crème de Violette
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Baby's Own
+Glass: Nick & Nora
+Ice: None
+Method: Shake and strain
+2 oz Dry Curaçao
+1 oz Heavy Cream
+1 drop Angostura Bitters
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Barbara
 Glass: Coupe
 Ice: None
@@ -2538,6 +2208,16 @@ Method: Shake and strain
 1.5 oz Vodka
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Bermuda Highball
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.75 oz Brandy
+0.75 oz Gin
+0.75 oz Dry Vermouth
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Biffy
 Glass: Coupe
 Ice: None
@@ -2546,6 +2226,26 @@ Method: Shake and strain
 0.75 oz Swedish Punsch
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Black Jack
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+0.75 oz Cold Brew Coffee
+0.75 oz Brandy
+0.75 oz Kirsch
+Garnish: Sugar Rim
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Blackberry Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+add Whole Egg
+1 barspoon Sugar
+2 oz Crème de Mûre
+Garnish: Nutmeg
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
 
 # Blackthorn (Irish)
 Glass: Coupe
@@ -2568,6 +2268,39 @@ Method: Stir and strain
 1 oz Swedish Punsch
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Brandy Fix
+Glass: Wine
+Ice: Crushed
+Method: Shake and strain
+1 oz Lime Juice
+0.5 barspoon Sugar
+1 oz Pineapple Juice
+2 dashes Yellow Chartreuse
+1.25 oz Brandy
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Brandy Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Brandy
+1 barspoon Sugar
+add Whole Egg
+Garnish: Nutmeg
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Brandy Pineapple Lemonade
+Glass: Collins
+Ice: Cubes
+Method: Muddle, shake and double strain
+add Pineapple Chunks
+1 dash Raspberry Syrup
+2 oz Brandy
+1 barspoon Sugar
+top Soda Water
+Garnish: Pineapple Slice
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Brazil
 Glass: Coupe
 Ice: None
@@ -2587,6 +2320,26 @@ Method: Shake and strain
 add Egg White
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Breakfast Egg Nogg
+Glass: Collins
+Ice: None
+Method: Shake and strain
+add Whole Egg
+0.5 oz Dry Curaçao
+1.5 oz Brandy
+5 oz Milk
+Garnish: Nutmeg
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Bud's Special
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1 dash Angostura Bitters
+1 oz Heavy Cream
+2 oz Cointreau
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
 # Byrrh
 Glass: Coupe
 Ice: None
@@ -2594,6 +2347,26 @@ Method: Stir and strain
 1 oz Dry Vermouth
 1 oz Rye
 1 oz Byrrh
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Café au Kirsch
+Glass: Coupe
+Ice: None
+Method: Shake and double strain
+1 oz Kirsch
+1 oz Cognac
+add Egg White
+1 oz Cold Brew Coffee
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Café Kirsch
+Glass: Coupe
+Ice: None
+Method: Shake and double strain
+add Egg White
+1 oz Kirsch
+1.5 barspoons Sugar
+2 oz Cold Brew Coffee
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Cameron's Kick
@@ -2632,6 +2405,37 @@ Method: Stir and strain
 1 oz Crème de Menthe
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Cascade Highball
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 oz Sweet Vermouth
+1 oz Crème de Cassis
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Cherry Brandy Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+add Whole Egg
+1 barspoon Sugar
+2 oz Cherry Liqueur
+Garnish: Nutmeg
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
+# Chicago Fizz
+Glass: Collins
+Ice: None
+Method: Shake and double strain
+0.75 oz Lemon Juice
+1 barspoon Sugar
+1 oz Jamaican Rum
+1 oz Ruby Port
+add Egg White
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Chrysanthemum
 Glass: Coupe
 Ice: None
@@ -2659,6 +2463,25 @@ Method: Stir and strain
 0.75 oz Sweet Vermouth
 1.5 oz Brandy
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Country Club Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 oz Grenadine
+1 oz Dry Vermouth
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Cream Puff
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.5 barspoon Sugar
+2 oz Heavy Cream
+2 oz Aged Rum
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Creole
 Glass: Coupe
@@ -2754,6 +2577,17 @@ Method: Stir and strain
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Dubonnet Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+1 oz Orange Juice
+0.5 oz Lemon Juice
+1 barspoon Cherry Liqueur
+2 oz Dubonnet
+top Soda Water
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
 # Duke of Marlborough
 Glass: Coupe
 Ice: None
@@ -2782,6 +2616,18 @@ add Egg White
 0.75 oz Lemon Juice
 1 barspoon Sugar
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Elsie Ferguson Fizz
+Glass: Collins
+Ice: None
+Method: Muddle, shake and double strain
+0.75 oz Lemon Juice
+add Strawberries
+2 oz Gin
+2 barspoons Grenadine
+4 barspoons Heavy Cream
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Empire
 Glass: Coupe
@@ -2867,6 +2713,15 @@ Method: Shake and strain
 1 oz Heavy Cream
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Floradora Imperial
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Lime Juice
+2 oz Brandy
+top Ginger Ale
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Four Flush
 Glass: Coupe
 Ice: None
@@ -2894,6 +2749,20 @@ Method: Stir and strain
 0.75 oz Dry Vermouth
 1.5 oz White Rum
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Galvez Fizz
+Glass: Collins
+Ice: None
+Method: Shake and double strain
+1.5 oz Lemon Juice
+1 barspoon Sugar
+4 dashes Raspberry Syrup
+2 oz Gin
+add Egg White
+1 dash Orange Flower Water
+2 oz Heavy Cream
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Gibson
 Glass: Coupe
@@ -2942,6 +2811,20 @@ Method: Stir and strain
 1.5 oz White Rum
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Grand Royal Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.5 oz Lime Juice
+0.75 oz Lemon Juice
+3 barspoons Sugar
+2 oz Gin
+1 dash Maraschino Liqueur
+3 dashes Orange Juice
+0.5 oz Heavy Cream
+top Soda Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Great Secret
 Glass: Coupe
 Ice: None
@@ -2949,6 +2832,16 @@ Method: Stir and strain
 1 dash Angostura Bitters
 1 oz Cocchi Americano
 2 oz Gin
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Harvard Cooler
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.75 oz Lemon Juice
+1.5 barspoons Sugar
+2 oz Applejack
+top Soda Water
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Havana
@@ -2959,6 +2852,17 @@ Method: Stir and strain
 0.75 oz Gin
 0.75 oz Swedish Punsch
 1.5 oz Apricot Liqueur
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Highland Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 barspoon Sugar
+0.75 oz Lemon Juice
+2 dashes Angostura Bitters
+2 oz Scotch
+top Ginger Ale
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Hoffman House
@@ -2979,6 +2883,16 @@ Method: Stir and strain
 1 oz Benedictine
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Hook and Eye
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1 oz Brandy
+1 oz Apricot Liqueur
+1 barspoon Crème de Menthe
+1 dash Absinthe
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Houla-Houla
 Glass: Coupe
 Ice: None
@@ -2987,6 +2901,17 @@ Method: Shake and strain
 1 oz Orange Juice
 2 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Hugo Rickey
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Lime Juice
+2 oz Gin
+2 dashes Grenadine
+add Pineapple Chunks
+top Soda Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
 
 # Imperial
 Glass: Coupe
@@ -3009,6 +2934,15 @@ Method: Stir and strain
 0.75 oz Dry Vermouth
 0.75 oz Sweet Vermouth
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Irish Rose Highball
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Irish Whiskey
+0.75 oz Grenadine
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Jimmy Blanc
 Glass: Coupe
@@ -3040,6 +2974,29 @@ Method: Stir and strain
 1 oz Dry Vermouth
 1 dash Lime Juice
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# June Rose
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.5 oz Lime Juice
+0.75 oz Lemon Juice
+2 oz Orange Juice
+1 oz Gin
+1 oz Raspberry Syrup
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Khatura Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Dry Vermouth
+0.5 oz Sweet Vermouth
+1 oz Gin
+2 dashes Angostura Bitters
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Kicker
 Glass: Coupe
@@ -3127,12 +3084,41 @@ Method: Stir and strain
 1 barspoon Grenadine
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Mamie Taylor
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Scotch
+0.5 oz Lime Juice
+top Ginger Ale
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Mamie Taylor's Sister
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Gin
+1 oz Lime Juice
+top Ginger Ale
+Garnish: Lime Wheel
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Marny
 Glass: Coupe
 Ice: None
 Method: Stir and strain
 1 oz Grand Marnier
 2 oz Gin
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# May Blossom Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+1 barspoon Grenadine
+0.75 oz Lemon Juice
+1 oz Swedish Punsch
+top Soda Water
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Mayfair
@@ -3156,6 +3142,18 @@ Method: Stir and strain
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Merry Widow Fizz
+Glass: Collins
+Ice: None
+Method: Shake and double strain
+0.75 oz Lemon Juice
+1 oz Orange Juice
+1 barspoon Sugar
+2 oz Sloe Gin
+add Egg White
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Minnehaha
 Glass: Coupe
 Ice: None
@@ -3167,6 +3165,15 @@ Method: Shake and strain
 1 dash Absinthe
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Mint Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Scotch
+3 dashes Crème de Menthe
+top Soda Water
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
 # Monte Carlo Imperial
 Glass: Coupe
 Ice: None
@@ -3175,6 +3182,28 @@ Method: Shake and strain
 0.75 oz Lemon Juice
 0.75 oz Crème de Menthe
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Moraine Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+4 oz White Wine
+0.75 oz Lemon Juice
+0.75 oz Dry Curaçao
+top Soda Water
+Garnish: Lemon Twist
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Morning Star
+Glass: Collins
+Ice: None
+Method: Shake and strain
+2 oz Heavy Cream
+1 oz Ruby Port
+0.5 oz Scotch
+add Whole Egg
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Mountain
 Glass: Coupe
@@ -3185,6 +3214,30 @@ Method: Shake and strain
 0.5 oz Sweet Vermouth
 1.5 oz Rye
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Narragansett Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Orange Juice
+2 oz Bourbon
+top Ginger Ale
+Garnish: Orange Twist
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# New Orleans Gin Fizz
+Glass: Collins
+Ice: None
+Method: Shake and double strain
+0.75 oz Lemon Juice
+2 dashes Orange Flower Water
+1 barspoon Sugar
+2 oz Heavy Cream
+2 oz Gin
+add Egg White
+1 dash Lime Juice
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Newton's Special
 Glass: Coupe
@@ -3232,6 +3285,15 @@ Method: Stir and strain
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Orgeat Fizz (zero proof)
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.75 oz Lemon Juice
+1 oz Orgeat
+top Soda Water
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
 # Panama
 Glass: Coupe
 Ice: None
@@ -3249,6 +3311,28 @@ Method: Shake and strain
 1 oz Dry Curaçao
 1 oz Jamaican Rum
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Parisian Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Byrrh
+1 oz Lime Juice
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Peach Blow Fizz
+Glass: Collins
+Ice: None
+Method: Muddle, shake and double strain
+0.5 oz Lime Juice
+0.75 oz Lemon Juice
+add Strawberries
+1 barspoon Sugar
+2 oz Gin
+1 oz Heavy Cream
+top Soda Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
 
 # Pegu Club
 Glass: Coupe
@@ -3270,6 +3354,34 @@ Method: Stir and strain
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Phoebe Snow
+Glass: Coupe
+Ice: None
+Method: Stir and strain
+1.5 oz Dubonnet
+1.5 oz Brandy
+1 dash Absinthe
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
+# Pineapple Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+1 oz Pineapple Juice
+1.5 barspoons Sugar
+2 oz White Rum
+top Soda Water
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Pompier
+Glass: Wine
+Ice: Cubes
+Method: Build in the glass
+1 oz Crème de Cassis
+2 oz Dry Vermouth
+top Soda Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Pooh-Bah
 Glass: Coupe
 Ice: None
@@ -3287,6 +3399,28 @@ Method: Stir and strain
 1 oz Crème de Cacao
 2 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Port and Rye Fizz
+Glass: Collins
+Ice: None
+Method: Shake and double strain
+0.75 oz Lemon Juice
+1 barspoon Sugar
+add Egg White
+1 oz Ruby Port
+1 oz Rye
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Port Wine Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Ruby Port
+add Whole Egg
+1 barspoon Sugar
+Garnish: Nutmeg
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Presto
 Glass: Coupe
@@ -3342,6 +3476,19 @@ Method: Stir and strain
 2 oz Fino Sherry
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Remus Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.75 oz Lemon Juice
+1 dash Grenadine
+1 dash Lime Juice
+1 barspoon Sugar
+2 oz Gin
+1 oz Heavy Cream
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Resolute
 Glass: Coupe
 Ice: None
@@ -3350,6 +3497,16 @@ Method: Shake and strain
 0.75 oz Apricot Liqueur
 1.5 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Reviver Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Sloe Gin
+0.5 oz Dry Curaçao
+add Whole Egg
+Garnish: Nutmeg
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Robson
 Glass: Coupe
@@ -3389,6 +3546,39 @@ Method: Stir and strain
 1 dash Maraschino Liqueur
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Ruby Fizz
+Glass: Collins
+Ice: None
+Method: Shake and double strain
+0.75 oz Lemon Juice
+1 barspoon Sugar
+add Egg White
+2 dashes Raspberry Syrup
+2 oz Sloe Gin
+top Soda Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
+# Rum Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Jamaican Rum
+add Whole Egg
+1 barspoon Sugar
+Garnish: Nutmeg
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Sabath Cocktail
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1 oz Brandy
+1 oz Ruby Port
+add Whole Egg
+0.5 oz Cold Brew Coffee
+0.5 barspoon Sugar
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Salome
 Glass: Coupe
 Ice: None
@@ -3426,6 +3616,38 @@ Method: Stir and strain
 1.5 oz Brandy
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Scotch and Absinthe Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 dash Absinthe
+0.5 oz Lime Juice
+2 oz Scotch
+top Ginger Ale
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Scotch Milk Punch
+Glass: Collins
+Ice: None
+Method: Shake and strain
+3 barspoons Sugar
+2 oz Scotch
+top Milk
+Garnish: Nutmeg
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
+# Sea Breeze Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.75 oz Lemon Juice
+2 dashes Grenadine
+1 oz Apricot Liqueur
+1 oz Gin
+top Soda Water
+Garnish: Mint Sprig
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
 # Self-Starter
 Glass: Coupe
 Ice: None
@@ -3434,6 +3656,16 @@ Method: Stir and strain
 1.25 oz Cocchi Americano
 1.5 oz Gin
 2 dashes Absinthe
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Shady Grove Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1.5 barspoons Sugar
+0.75 oz Lemon Juice
+2 oz Gin
+top Ginger Beer
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Shamrock
@@ -3445,6 +3677,28 @@ Method: Stir and strain
 1.5 oz Dry Vermouth
 1.5 oz Irish Whiskey
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Sherry Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+2 oz Fino Sherry
+add Whole Egg
+1 barspoon Sugar
+Garnish: Nutmeg
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Silver Bowl Fizz
+Glass: Wine
+Ice: None
+Method: Shake and double strain
+2 oz Grapefruit Juice
+1 oz Gin
+1 oz White Wine
+2 dashes Orange Flower Water
+add Egg White
+1 barspoon Sugar
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Silver Bronx
 Glass: Coupe
@@ -3472,6 +3726,17 @@ Method: Stir and strain
 0.75 oz Dry Vermouth
 0.75 oz Sweet Vermouth
 1.5 oz Sloe Gin
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Snowball Cocktail
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+0.5 oz Crème de Violette
+0.5 oz Crème de Menthe
+0.5 oz Anisette
+0.5 oz Heavy Cream
+1 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Snyder
@@ -3503,6 +3768,39 @@ Method: Stir and strain
 1.5 oz White Rum
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Soother
+Glass: Wine
+Ice: Crushed
+Method: Shake and strain
+0.75 oz Lemon Juice
+1 barspoon Sugar
+0.5 oz Brandy
+0.5 oz Applejack
+0.5 oz Dry Curaçao
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Soul Kiss
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.5 barspoon Sugar
+2 oz Orange Juice
+1 oz Byrrh
+0.5 oz Rye
+0.5 oz Dry Vermouth
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Sour Kisses
+Glass: Coupe
+Ice: None
+Method: Shake and double strain
+1 oz Dry Vermouth
+2 oz Gin
+add Egg White
+1 dash Orange Flower Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Stanley
 Glass: Coupe
 Ice: None
@@ -3512,6 +3810,23 @@ Method: Shake and strain
 1 oz Gin
 1 oz Aged Rum
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Stone Fence
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+2 oz Rye
+top Hard Cider
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Susie Taylor
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Lime Juice
+2 oz Jamaican Rum
+top Ginger Ale
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Sweet Patootie
 Glass: Coupe
@@ -3617,6 +3932,17 @@ Method: Stir and strain
 2 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Violet Fizz
+Glass: Collins
+Ice: None
+Method: Shake and strain
+0.75 oz Lemon Juice
+1 barspoon Sugar
+1.5 oz Gin
+0.5 oz Crème de Violette
+top Soda Water
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Webster
 Glass: Coupe
 Ice: None
@@ -3658,6 +3984,16 @@ Method: Stir and strain
 1.5 oz Brandy
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Whiskey Flip
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+add Whole Egg
+1 barspoon Sugar
+2 oz Rye
+Garnish: Nutmeg
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Whist
 Glass: Coupe
 Ice: None
@@ -3666,6 +4002,16 @@ Method: Stir and strain
 0.75 oz Sweet Vermouth
 1.5 oz Calvados
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# White Horse Cooler
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+1 oz Orange Juice
+2 dashes Angostura Bitters
+2 oz Scotch
+top Ginger Ale
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Whizz-Doodle
 Glass: Coupe
@@ -3677,6 +4023,25 @@ Method: Shake and strain
 0.75 oz Gin
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Widow's Dream
+Glass: Coupe
+Ice: None
+Method: Shake and strain
+1.25 oz Benedictine
+add Whole Egg
+2 oz Heavy Cream
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
+# Wild-Eyed Rose
+Glass: Collins
+Ice: Cubes
+Method: Build in the glass
+0.5 oz Lime Juice
+0.5 oz Grenadine
+2 oz Irish Whiskey
+top Soda Water
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
 # Willie Smith
 Glass: Coupe
 Ice: None
@@ -3686,6 +4051,24 @@ Method: Stir and strain
 2 oz Brandy
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
+# Witching Eye
+Glass: Nick & Nora
+Ice: None
+Method: Build in the glass
+2 oz Crème de Cacao
+1 oz Heavy Cream
+1 dash Angostura Bitters
+From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
+
+# Wonder Cocktail
+Glass: Coupe
+Ice: None
+Method: Muddle, shake and double strain
+0.75 oz Sweet Vermouth
+1.25 oz Gin
+add Pineapple Chunks
+From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
+
 # Xanthia
 Glass: Coupe
 Ice: None
@@ -3693,6 +4076,15 @@ Method: Stir and strain
 1 oz Cherry Liqueur
 1 oz Yellow Chartreuse
 1 oz Gin
+From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
+
+# Yodel
+Glass: Wine
+Ice: None
+Method: Build in the glass
+1.5 oz Orange Juice
+1.5 oz Fernet-Branca
+top Soda Water
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Yokohama
