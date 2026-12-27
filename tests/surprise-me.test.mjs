@@ -45,7 +45,7 @@ test('the Angostura exception is dashes of Angostura and nothing else', () => {
   const make = s => P.catalogue([{ id: 'x', name: 'x', year: 0, drinks: S.E.parseMenu(`# Test (zero proof)\nCollins, Cubes, Build\n${s}\ntop Soda Water`).drinks }])[0], ok = s => P.allowed(make(s), ask({ spirits: ['zero'] }));
   A.ok(ok('3 dash Angostura Bitters')); for (const s of ['1.5 oz Angostura Bitters', '7 dash Angostura Bitters', '2 dash Orange Bitters', '3 dash Angostura Bitters\n0.25 oz Gin', '3 dash Angostura Bitters\n1 oz Moonbeam Elixir', 'add Angostura Bitters']) A.ok(!ok(s), s);
 });
-test('Light is at most one standard drink', () => { let n = 0; for (const c of iphone) if (P.passes(c, 'light')) { n++; A.ok(c.x.none || c.x.drinks <= 1 + 1e-9, show(c)); } A.ok(n >= 40); for (const name of ['Tequila Sunrise', 'Hot Buttered Rum', 'Red Sangria']) A.ok(!P.allowed(get(name), ask({ strength: 'light' })), name); });
+test('Light is at most one standard drink', () => { let n = 0; for (const c of iphone) if (P.passes(c, 'light')) { n++; A.ok(c.x.none || c.x.drinks <= 1 + 1e-9, show(c)); } A.ok(n >= 40); for (const c of site) if (P.passes(c, 'light') && !c.x.none) A.ok(!c.d.lines.some(l => l.unit === 'top' && /lager|stout|beer|cider|wine|prosecco|champagne|cava/i.test(l.name) && !/ginger beer|root beer/i.test(l.name)), show(c)); for (const name of ['Michelada', 'Tequila Sunrise', 'Hot Buttered Rum', 'Red Sangria']) A.ok(!P.allowed(get(name), ask({ strength: 'light' })), name); });
 
 const SAYS = { // has it, does not have it
   egg: [['Clover Club', 'Pisco Sour'], ['Daiquiri', 'Margarita']], dairy: [['Hot Buttered Rum', 'White Russian', 'Toasted Almond'], ['Pina Colada', 'Daiquiri']], nuts: [['Amaretto Sour', 'Mai Tai', 'Trinidad Sour'], ['Margarita', 'Negroni']],
