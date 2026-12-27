@@ -135,6 +135,7 @@ export default function Council() {
           if (!line) continue;
           const evt = JSON.parse(line);
           if (evt.error) throw new Error(evt.error);
+          if (evt.readings) round = { ...round, readings: evt.readings };
           if (evt.view) round = { ...round, views: [...round.views, evt.view] };
           if (evt.edge) round = { ...round, edges: [...round.edges, evt.edge] };
           if (evt.proposal) round = { ...round, proposal: evt.proposal, base: evt.base };
@@ -516,6 +517,8 @@ function Outcome({ r }: { r: Round }) {
   const a = r.result!,
     j = r.review!,
     p = r.proposal!;
+  const mark = j.kept ? j.before : j.after;
+  const withhold = mark.fit === 0 || mark.support === 0;
   return (
     <>
       <div className="finding">
@@ -526,8 +529,35 @@ function Outcome({ r }: { r: Round }) {
           </small>
         )}
         <b className="mini">{r.ids.length === 1 ? "The reply" : "The Council’s answer"}</b>
-        <h2>{a.answer}</h2>
-        {Math.min(...Object.values(j.kept ? j.before : j.after)) < 2 && (
+        {withhold ? (
+          <>
+            <h2>No recommendation cleared review.</h2>
+            <p>{j.reason}</p>
+            <p>
+              <strong>Question to resolve · </strong>
+              {p.uncertain}
+            </p>
+          </>
+        ) : (
+          <h2>{a.answer}</h2>
+        )}
+        {r.readings?.map((x) => (
+          <div key={x.index} className="reading">
+            <strong>Evidence from excerpt [{x.index}]</strong>
+            <p>{x.finding}</p>
+            <p>
+              <i>Limit · </i>
+              {x.limit}
+            </p>
+          </div>
+        ))}
+        {withhold && (
+          <p>
+            <strong>Unverified proposal · </strong>
+            {a.answer}
+          </p>
+        )}
+        {!withhold && Math.min(...Object.values(mark)) < 2 && (
           <p className="provisional">
             <strong>Provisional.</strong> The reviewer still found a weak point. Read the objections
             before acting.
@@ -535,7 +565,7 @@ function Outcome({ r }: { r: Round }) {
         )}
         <p>{a.why}</p>
         <div className="trial">
-          <b>Put it to the test</b>
+          <b>{withhold ? "Proposed test for discussion" : "Put it to the test"}</b>
           <p>{a.test}</p>
           {a.supports && (
             <p>

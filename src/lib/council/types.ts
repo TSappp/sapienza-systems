@@ -37,6 +37,7 @@ export type Case = {
 export type Round = {
   prompt: string;
   ids: string[];
+  readings?: { index: number; finding: string; limit: string }[];
   views: Opening[];
   edges: Exchange[];
   proposal?: Revision;

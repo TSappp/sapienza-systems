@@ -65,6 +65,16 @@ export function brief({ subject: s, rounds }: Entry) {
     ...rounds.flatMap((r, i) => [
       "Round " + (i + 1),
       r.prompt,
+      r.review &&
+      Math.min(
+        (r.review.kept ? r.review.before : r.review.after).fit,
+        (r.review.kept ? r.review.before : r.review.after).support
+      ) === 0
+        ? "No recommendation cleared review. Unverified proposal follows."
+        : "Review the result against its assumptions.",
+      ...(r.readings || []).map(
+        (x) => "Excerpt [" + x.index + "] " + x.finding + " Limit · " + x.limit
+      ),
       r.result?.answer,
       r.result?.why,
       r.result?.test,

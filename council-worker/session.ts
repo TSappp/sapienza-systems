@@ -45,7 +45,36 @@ export async function deliberate(
   emit: (evt: object) => void
 ) {
   const started = Date.now();
-  const { ids, guest, ...notes } = args;
+  const { ids, guest, ...material } = args;
+  const notes = {
+    ...material,
+    required: material.note
+      ? "Treat nonnegotiable commitments in the note as fixed. Never outsource, reschedule, replace or relax them. Change the other option or explain why it cannot work under this condition. " +
+        material.note
+      : undefined,
+  };
+  const documents = Promise.all(
+    args.papers.map(async (p, i) => {
+      try {
+        const finding = await think(
+          signal,
+          "reading",
+          "Read this supplied abstract excerpt carefully. In finding, report the specific study design and what its authors actually observed, in under 40 words. Distinguish pupil perceptions from measured learning, association from causation and a proposal from an actual result. In limit, name one conclusion the text cannot support about the user question, under 28 words. If no result is in the excerpt, say so. Use no outside facts.",
+          { question: args.question, followUp: args.prompt, excerpt: p.abstract },
+          z.object({ finding: line, limit: line }),
+          chair,
+          520
+        );
+        return { index: i + 1, ...finding };
+      } catch {
+        return {
+          index: i + 1,
+          finding: "The abstract could not be assessed.",
+          limit: "Verify the excerpt under Methods & sources before relying on this work.",
+        };
+      }
+    })
+  );
   const roster = ids.map((id) => {
     const p = member(id, guest);
     if (!p) throw new Problem(400, "input");
@@ -60,7 +89,7 @@ export async function deliberate(
         common +
           " " +
           shape +
-          `\nBegin with the assigned method in action, not generic advice. A dialogue might begin with a pointed question, a thought experiment, a drawing described in words, or a practical challenge. Speak directly to the asker in the distinctive cadence of this method, in the first person as an imagined interpretation. Perform the specified move visibly on the actual example. Avoid stock phrases, catchphrases and references to your own fame. Use the named work as intellectual orientation, never claim that it addresses a modern example. Give a premise, one short contestable assumption that your position depends on. If the user challenged you, answer them, don't repeat your opening.`,
+          `\nBegin with the assigned method in action, not generic advice. A dialogue might begin with a pointed question, a thought experiment, a drawing described in words, or a practical challenge. Speak directly to the asker in the distinctive cadence of this method, in the first person as an imagined interpretation. Perform the specified move visibly on the actual example. Avoid stock phrases, catchphrases and references to your own fame. Treat any explicit non-negotiable as binding even if delegating it sounds convenient. Never recommend delegating a fixed personal duty. Use the named work as intellectual orientation, never claim that it addresses a modern example. Give a premise, one short contestable assumption that your position depends on. If the user challenged you, answer them, don't repeat your opening.`,
         { ...notes, person },
         position.extend({ premise: text }),
         chair
@@ -107,7 +136,8 @@ export async function deliberate(
     const err = attempts.find((r) => r.status === "rejected");
     throw err?.reason;
   }
-  emit({ phase: "revision" });
+  const readings = await documents;
+  emit({ phase: "revision", readings });
   const incumbent = args.previous && !args.prompt ? args.previous : openings[0];
   let base = {
     answer: incumbent.answer,
@@ -126,7 +156,7 @@ export async function deliberate(
           " " +
           shape +
           `\n${solo ? "Revise as the same speaker, in first person, under pressure from the objection. Never write an external account of what this speaker would do." : "Act as the chair. Keep the best grounded claim and graft onto it a compatible insight from another viewpoint. Seek a surprising third route superior to splitting the difference."} Try to beat the baseline. If a reviewer found flaws, address each one explicitly using the strongest opposing insight. Lead with actionable advice. Correct false premises. Name the binding constraint and the cost. Solve the strongest objection inside the answer. Never assume missing facts. Provide a genuine counterexample or a real decision threshold, never a tautology. Give a candidate with concrete reasoning that survives the hardest attack. In imported, name which person's idea changed which part of the candidate and how. In dissent, preserve the strongest remaining disagreement by name. In uncertain, ask one specific question whose answer would change the decision. Each of those last three fields under 35 words. Do not invent a consensus.`,
-        { ...notes, panel, openings, exchanges, base, priorCritique: passes[0]?.review.reason },
+        { ...notes, panel, openings, exchanges, base, readings, priorCritique: passes[0]?.review.reason },
         revision,
         chair,
         1250
@@ -138,7 +168,7 @@ export async function deliberate(
       const review = await think(
         signal,
         "review",
-        `Independently compare anonymous answers first and second. Give no advantage to length, eloquence or order. Grade each 0 (absent or wrong), 1 (weak), 2 (good with a gap), 3 (specific and sound) on fit to the latest request and constraints, support by sound reasoning and any supplied excerpts, challenge (survives the strongest competing case), action (discriminating next test or counterexample). Give action zero if the observation under supports undermines the answer, or if reconsider favors it. Penalize made-up facts, invented citations, broken math, harm, empty consensus, and failure to address a new constraint. In reason, explain the decisive difference or tie in 45 words, referring to the proposals by content, never number or order. Do not show private deliberation.`,
+        `Independently compare anonymous answers first and second. Give no advantage to length, eloquence or order. Grade each 0 (absent or wrong), 1 (weak), 2 (good with a gap), 3 (specific and sound) on fit to the latest request and constraints, support by sound reasoning and any supplied excerpts, challenge (survives the strongest competing case), action (discriminating next test or counterexample). First test stated conditions. Assign fit zero to recommendations that change a fixed commitment, even by shifting it to someone else. Give action zero if the observation under supports undermines the answer, or if reconsider favors it. Penalize made-up facts, invented citations, broken math, harm, empty consensus, and failure to address a new constraint. In reason, explain the decisive difference or tie in 45 words, referring to the proposals by content, never number or order. Do not show private deliberation.`,
         {
           question,
           note,
