@@ -100,6 +100,22 @@ export async function think<S extends z.ZodType>(
       },
     }),
   });
+  if (res.status === 403 || res.status === 402) {
+    // Never echo the upstream response, team identifiers or model input to a caller.
+    const detail = (await res.text()).toLowerCase();
+    const reason = [
+      ["verification|verify|verified", "verification"],
+      ["payment|credit|billing|paid plan|balance|funds", "credits"],
+      ["enable|activat|first request|onboard", "activation"],
+      ["terms of service|accept the", "terms"],
+      ["free tier|free-tier|not available|model is", "unavailable_model"],
+      ["unauthorized|credential|invalid token|unauthenticated", "auth"],
+      ["region|country|location", "region"],
+      ["suspend|disabled|blocked", "disabled"],
+      ["permission|access|allowed", "permissions"],
+    ].find(([match]) => new RegExp(match).test(detail))?.[1];
+    throw new Problem(503, reason || "access");
+  }
   if (!res.ok)
     throw new Problem(
       res.status === 429 ? 429 : 503,
