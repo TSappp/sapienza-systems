@@ -207,3 +207,7 @@ dialog .likes{margin:14px 0 4px}dialog .likes .chip{background:#2c091718;color:v
 .big .door .btns .usualone .go{flex:1 1 100%;width:100%}
 .big .spare .head,.big .rows .head{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.big .spare .head .art,.big .spare .head .cupi{display:none}
 .big .paper .nm-h{font-size:min(1.4rem,calc((100vw - 50px)/(var(--n)*.62)))}
+.swap{min-width:44px;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:.55rem 0;margin:-.55rem 0;min-height:44px;text-decoration:underline dotted;text-decoration-thickness:1px;text-underline-offset:.28em;cursor:pointer}.spec .tip{margin:.7rem 0 0;font-size:.95rem}.card .spec .tip{margin-top:.6rem}
+dialog .trades{list-style:none;margin:12px 0;padding:0}dialog .trades li{margin:0;border-bottom:1px solid #2c091726}.trades button,.trades div{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:12px 0;min-height:44px}.trades button{cursor:pointer}.trades strong{display:block;font-size:1.12rem}.trades span{display:block;line-height:1.35}.trades small{display:block;margin-top:2px;font-size:.95rem;color:#7a4553}
+.means{margin:.9rem 0 .5rem}
+.kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.4rem}.kinds .chip{min-height:44px;padding:.35rem .95rem;font-size:1rem}.kinds .chip[aria-pressed=true]{background:var(--foam);color:var(--ink)}
