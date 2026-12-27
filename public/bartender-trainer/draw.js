@@ -111,7 +111,7 @@ class Glass { // b = { glass, ice, garnish: [], pours: [], mixed: how many pours
 
 // A drink as the recipe says it should look. Without a glass on the menu the picture uses the usual one for its kind.
 const guessGlass = d => /martini|cosmo/i.test(d.name) ? 'Martini' : /mimos|royal|75/i.test(d.name) ? 'Flute' : /spritz|sangria/i.test(d.name) ? 'Wine' : d.lines.some(l => l.shelf === 'bubbles') ? 'Collins' : 'Rocks';
-const asBuilt = d => { const last = l => l.unit === 'top' || (l.shelf === 'bubbles' && !/build/i.test(d.method || '')), pours = [...d.lines.filter(l => !last(l)), ...d.lines.filter(last)]; return { glass: d.glass || guessGlass(d), ice: d.ice || 'None', garnish: E.list(d.garnish), pours, mixed: pours.filter(l => E.volOf(l) > 0 && !last(l)).length }; };
+const asBuilt = d => { const last = l => l.unit === 'top' || l.last || (l.shelf === 'bubbles' && !/build/i.test(d.method || '')), pours = [...d.lines.filter(l => !last(l)), ...d.lines.filter(last)]; return { glass: d.glass || guessGlass(d), ice: d.ice || 'None', garnish: E.list(d.garnish), pours, mixed: pours.filter(l => E.volOf(l) > 0 && !last(l)).length }; };
 const picture = d => { const s = document.createElement('span'); s.className = 'pic'; new Glass(s).set(asBuilt(d)); return s; };
 
 const SHORT = /\s*(syrup|juice|liqueur|bitters|water|purée|puree|beer|na)$/i;
