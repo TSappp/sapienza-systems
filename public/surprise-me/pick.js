@@ -3,7 +3,7 @@
 const E = root.BT || require('./engine.js'), F = root.FLAVOR || require('./flavor.js'), K = root.MAKE || require('./make.js');
 const STYLES = [['shaken', 'Bright and fresh', 'Shaken citrus, like a Daiquiri'], ['tall', 'Long and bubbly', 'Light and fizzy, like a Collins'], ['stirred', 'Slow and strong', 'Stirred, like an Old Fashioned'], ['bitter', 'Bitter and grown-up', 'Like a Negroni or a Paper Plane'], ['creamy', 'Rich, like dessert', 'Cream, egg or coffee']];
 // Dry means something different in a sour and in an Old Fashioned, so each style has its own words and its own cuts.
-const PALATE = [['dry', 'Dry'], ['mid', 'Balanced'], ['sweet', 'Sweet']], CUTS = { shaken: [-3.6, -.3], tall: [-3, 1.8], stirred: [.4, 3.2], creamy: [3.4, 5.6] }, SUGAR = 4.2; // above SUGAR nothing is called dry, however sour it is
+const PALATE = [['dry', 'Dry'], ['mid', 'Balanced'], ['sweet', 'Sweet']], CUTS = { sour: [.85, 1.5], plain: [.06, .15], creamy: [.12, .16], custard: [.9, 1.7] }; // Balanced is where the best recipes sit: about seven in ten of the famous classics and award winners fall inside each range (test/learn.js). Below it citrus or spirit leads, above it sugar does
 const TASTE = {
   shaken: { ask: 'How tart?', dry: ['Tart', 'Citrus leads, makes your mouth water'], mid: ['Balanced', 'Sweet and sour in step'], sweet: ['Juicy', 'Fruit first, a softer edge'] },
   tall: { ask: 'How dry?', dry: ['Crisp', 'Dry, snappy, very cold'], mid: ['Balanced', 'Just enough sugar'], sweet: ['Fruity', 'Easy and a little sweet'] },
@@ -17,9 +17,10 @@ const SIDES = [['light', 'Light spirits', 'Vodka, gin, light rum, tequila, pisco
 const inSide = side => K.SPIRITS.filter(s => side === s[0] || side === s[2] && side !== 'low').map(s => s[0]);
 const EMPTY = () => ({ styles: [], palate: '', groups: [], fines: [], pair: [], spirits: [], base: '', strength: '', avoid: [] });
 const RED = /\bred wine\b|\b(ruby|tawny) port\b|sangria/i;
-const finish = c => c.x.shape === 'creamy' ? c.x.sweet - 2 : c.x.isSour ? c.x.sweet - c.x.sour : c.x.sweet - 2;
-const cutsOf = c => c.x.isSour || c.x.shape === 'creamy' ? CUTS[c.x.shape] : CUTS.stirred;
-const palateOf = c => { if (c.pal) return c.pal; const [a, b] = cutsOf(c), v = finish(c); return v > b ? 'sweet' : v < a && c.x.sweet <= SUGAR ? 'dry' : 'mid'; };
+// Each step of 3 is a doubling, so half as sweet and twice as sweet are equally far away.
+const step = v => 3 * Math.log2(v), finish = c => step(c.x.bal || (([a, b]) => c.pal === 'dry' ? a * .8 : c.pal === 'sweet' ? b * 1.2 : (a + b) / 2)(CUTS[kindOf(c)]));
+const kindOf = c => c.x.shape === 'creamy' ? c.x.isSour ? 'custard' : 'creamy' : c.x.isSour ? 'sour' : 'plain', cutsOf = c => CUTS[kindOf(c)].map(step);
+const palateOf = c => { if (c.pal) return c.pal; const [a, b] = cutsOf(c), v = finish(c); return v > b ? 'sweet' : v < a ? 'dry' : 'mid'; };
 // One yardstick for the words, the questions and the limit. Light is what the Light answer promises, F.LIMIT, both halves of it.
 // A long drink that holds more than two standard drinks is strong, however diluted it tastes.
 const strengthOf = c => c.x.strong >= SCUT[1] || c.x.strong >= SCUT[0] && c.x.drinks >= 2.2 ? 'strong' : c.x.none || c.x.low ? 'light' : 'medium', heat = c => ({ light: c.x.strong, medium: Math.max(c.x.strong, SCUT[0]), strong: Math.max(c.x.strong, SCUT[1]) })[strengthOf(c)];
@@ -99,7 +100,7 @@ const Q = {
   style: () => ({ id: 'style', tab: 'Style', ask: 'What style?', guest: 'What sounds good?', field: 'styles', opts: STYLES.map(s => opt(...s)), any: 'Anything' }),
   palate: a => ({ id: 'palate', tab: 'Dryness', ask: WORD(a).ask, guest: WORD(a).ask, field: 'palate', opts: PALATE.map(([k]) => opt(k, ...WORD(a)[k])), any: 'You decide' }),
   flavor: () => ({ id: 'flavor', tab: 'Flavor', ask: 'Which flavors?', guest: 'Which flavor sounds best?', field: 'groups', opts: F.GROUPS.map(g => opt(...g)), any: 'Any flavor' }),
-  fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].map(f => opt(f[0], f[1]))), any: 'Any of them' }),
+  fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].filter(f => !f[4]).map(f => opt(f[0], f[1]))), any: 'Any of them' }),
   pair: (a, lib) => ({ id: 'pair', tab: 'With', ask: 'What goes alongside it?', guest: 'And what goes with it?', field: 'pair', opts: partners(a, lib).map(k => opt(k, NOTE[k][1])), any: 'Whatever works' }),
   spirit: () => ({ id: 'spirit', tab: 'Spirit', ask: 'Which spirit?', guest: 'Which spirit?', field: 'spirits', opts: K.SPIRITS.filter(s => s[0] !== 'other').map(s => ({ ...opt(s[0], s[1], s[3].replace(/^./, m => m.toUpperCase())), side: s[2] })), any: 'You pick the bottle' }),
   side: () => ({ id: 'side', tab: 'Spirit', guest: 'Which side of the bar?', field: 'spirits', opts: SIDES.map(s => ({ ...opt(...s), put: inSide(s[0]) })), any: 'You pick the bottle' }),
@@ -118,7 +119,7 @@ const wantNotes = a => a.fines.length ? a.fines.map(f => F.FINES[f].note).filter
 const company = (a, lib, k) => { const q = { ...EMPTY(), groups: a.groups, fines: a.fines, pair: [k], spirits: a.spirits.includes('zero') ? ['zero'] : [] }; return (lib.cs || []).some(c => !misses(c, q).length) ? 1 : 0; };
 function partners(a, lib) {
   const own = wantNotes(a), from = own.length ? own : ['citrus', 'berry', 'honey'];
-  return F.NOTES.map(n => n[0]).filter(k => k !== 'lemonlime' && !own.includes(k) && !(a.groups.length && a.groups.includes(NOTE[k][2]))).map(k => [k, Math.max(...from.map(f => lib.pair(f, k))) + (a.spirits.length ? Math.max(...a.spirits.map(s => lib.suits(s, k))) * .25 : 0)]).map(([k, v]) => [k, v, company(a, lib, k)]).sort((p, q) => q[2] - p[2] || q[1] - p[1]).filter((p, i) => p[2] || i < 4).slice(0, 6).map(p => p[0]);
+  return F.NOTES.map(n => n[0]).filter(k => k !== 'lemonlime' && !own.includes(k) && !(a.groups.length && a.groups.includes(NOTE[k][2]))).map(k => [k, Math.max(...from.map(f => lib.pair(f, k))) + (a.spirits.length ? Math.max(...a.spirits.map(s => lib.suits(s, k))) * .25 : 0)]).map(([k, v]) => [k, v, company(a, lib, k)]).sort((p, q) => q[2] - p[2] || q[1] - p[1]).filter((p, i) => p[2] || i < 4 && !(p[0] === 'mint' && a.fines.some(f => f === 'rosemary' || f === 'basil'))).slice(0, 6).map(p => p[0]);
 }
 // Spirits that carry the chosen flavors best, best first.
 function carriers(a, lib) { const w = wantNotes(a); if (!w.length) return []; return K.SPIRITS.map(s => s[0]).filter(s => s !== 'other' && s !== 'zero').map(s => [s, Math.max(...w.map(n => lib.suits(s, n)))]).sort((p, q) => q[1] - p[1]).filter(p => p[1] >= 1.6).slice(0, 4).map(p => p[0]); }

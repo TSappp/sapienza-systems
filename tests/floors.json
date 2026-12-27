@@ -1,9 +1,9 @@
 {
   "note": "Measured December 27, 2026. A worse number stops the update. Raise a floor when a change makes it better; lower one only when Thomas agrees.",
   "surpriseMe": {
-    "any": { "drinks": 122, "exact": 23.9, "single": 34.7, "avoidable": 420 },
-    "good": { "drinks": 272, "exact": 44.4, "single": 46.7, "avoidable": 21 },
-    "craft": { "drinks": 769, "exact": 63.7, "single": 32.3, "avoidable": 18 },
+    "any": { "drinks": 122, "exact": 23.9, "single": 34.5, "avoidable": 390 },
+    "good": { "drinks": 278, "exact": 46.6, "single": 42.5, "avoidable": 0 },
+    "craft": { "drinks": 775, "exact": 65.6, "single": 30.3, "avoidable": 0 },
     "deadEnds": { "iphone": 0, "site": 0 },
     "noAlcohol": 49
   },

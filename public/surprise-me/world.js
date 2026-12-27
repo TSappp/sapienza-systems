@@ -385,6 +385,12 @@ Campari Paloma|Collins|c|b|Grapefruit slice|std|1.5 oz Blanco Tequila; 0.75 oz C
 Cranberry Ginger Fizz (zero proof)|Collins|c|b|Lime wedge|std|2 oz Cranberry Juice; top Ginger Ale
 Mezcal White Russian|Rocks|c|b||std|1.5 oz Mezcal; 1 oz Coffee Liqueur; 1 oz Heavy Cream
 Mezcal Pineapple Sour|Rocks|c|s|Lime wheel|std|2 oz Mezcal; 1.5 oz Pineapple Juice; 0.75 oz Lime Juice; 0.5 oz Agave Syrup
+Mezcal Mojito|Collins|c|b|Mint|std|2 oz Mezcal; 0.75 oz Lime Juice; 0.75 oz Simple Syrup; 8 leaves Mint; top Soda Water
+Mezcal Cucumber Gimlet|Coupe|x|m|Cucumber slice|std|2 oz Mezcal; 0.75 oz Lime Juice; 0.75 oz Simple Syrup; 4 slices Cucumber
+Mezcal Julep|Rocks|r|t|Mint|std|2.25 oz Mezcal; 0.25 oz Agave Syrup; 8 leaves Mint
+Mezcal Apple Sour|Rocks|c|s|Apple slice|std|1.5 oz Mezcal; 1.5 oz Apple Juice; 0.75 oz Lemon Juice; 0.5 oz Agave Syrup
+Mezcal Apple Highball|Collins|c|b|Apple slice|std|1.5 oz Mezcal; 3 oz Apple Juice; 0.25 oz Lime Juice; top Ginger Ale
+Smoky Apple Old Fashioned|Rocks|r|t|Orange twist|std|1 oz Mezcal; 1 oz Applejack; 0.25 oz Demerara Syrup; 2 dashes Angostura Bitters
 Mezcal Bramble|Rocks|x|s|Lemon wheel|std|1.5 oz Mezcal; 0.75 oz Lemon Juice; 0.25 oz Simple Syrup; 0.5 oz Crème de Mûre
 Mezcal Elderflower Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Elderflower Liqueur; 0.75 oz Lime Juice; 0.25 oz Agave Syrup
 Honey Fig Sour|Rocks|c|s|Lemon wheel|std|2 oz Bourbon; 0.75 oz Lemon Juice; 0.5 oz Fig Syrup; 0.25 oz Honey Syrup

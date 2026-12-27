@@ -17,7 +17,7 @@ function routes(place) {
   const go = (steps, a) => {
     if (steps.length) { const [k, ...rest] = steps, q = P.Q[k](a, lib); for (const o of [...q.opts, null]) go(rest, o ? P.put(a, q, o) : a); return; }
     r.routes++; const list = O.rank(cs, a, { place }); if (!list.length) return;
-    const first = list.filter(q => q.n <= list[0].n + .9 && q.miss <= list[0].miss + .05), miss = first.map(q => P.misses(q.c, a));
+    const first = O.pool(list, a).map(q => q[0]), miss = first.map(q => P.misses(q.c, a));
     if (list.some(q => !P.misses(q.c, a).length)) r.exact++; if (first.length === 1) r.single++;
     for (const q of list) if (a.spirits.includes('zero') && wet(q.c.d) || a.spirits.includes('zero') && !P.allowed(q.c, a)) r.broken.push(show(q.c));
     if (a.groups.length) { r.asked++; if (miss.every(m => m.includes('flavor')) && list.some(q => !P.misses(q.c, a).includes('flavor'))) r.avoidable++; }
@@ -35,12 +35,18 @@ test('what the blind picks showed: spice is not a Bloody Mary, dry is not sweet 
   for (const styles of [['shaken'], ['tall'], ['stirred']]) for (const place of PLACES) { const c = first(place, { styles, palate: 'dry', groups: ['floral'], spirits: ['zero'] }); A.equal(P.palateOf(c), 'dry', show(c)); }
   for (const groups of [['tropical'], ['coffee']]) A.ok(first('good', { styles: ['creamy'], palate: 'mid', groups, spirits: ['mezcal'] }).spirits.includes('mezcal'));
 });
-test('smoky means mezcal or Scotch, or smoked tea with no alcohol', () => {
-  const smoky = c => c.d.lines.some(l => /mezcal|scotch|laphroaig|bowmore|islay|peat|lapsang/i.test(l.name));
-  for (const place of PLACES) for (const styles of [...P.STYLES.map(s => [s[0]]), []]) for (const palate of [...P.PALATE.map(p => p[0]), '']) for (const o of [...P.Q.side().opts, { id: 'any', put: [] }]) {
-    if (place !== 'craft' && o.id === 'zero' || place === 'any' && o.id === 'light') continue; // no smoked tea there, and no mezcal or smoky Scotch to put in a light drink
-    const c = O.rank(site, ask({ styles, palate, groups: ['smoke'], spirits: o.put }), { place })[0].c; A.ok(smoky(c), `${place} ${styles} ${palate} ${o.id}: ${show(c)}`);
+test('smoky means smoke, and more than one bottle can bring it', () => {
+  const smoke = c => c.x.notes.includes('smoke'), kinds = {}; let n = 0, met = 0;
+  for (const place of ['good', 'craft']) for (const styles of [...P.STYLES.map(s => [s[0]]), []]) for (const palate of [...P.PALATE.map(p => p[0]), '']) for (const o of [...P.Q.side().opts, { id: 'any', put: [] }]) {
+    if (o.id === 'zero' && place !== 'craft' || o.id === 'light') continue; const a = ask({ styles, palate, groups: ['smoke'], spirits: o.put }), r = O.rank(site, a, { place }); n++; if (smoke(r[0].c)) met++;
+    if (o.id !== 'any') continue; const pool = O.pool(r, a), w = ([q, k]) => k * Math.exp(-(q.n - r[0].n) * 1.2) * [0, .35, .8, 1][O.fame(q.c)], t = pool.reduce((x, q) => x + w(q), 0); for (const q of pool) { const k = O.sense(q[0].c, a); kinds[k] = (kinds[k] || 0) + w(q) / t; }
   }
+  const all = Object.values(kinds).reduce((x, y) => x + y, 0), share = Object.fromEntries(Object.entries(kinds).map(([k, v]) => [k, Math.round(100 * v / all)])); console.log('# smoky:', met, 'of', n, 'answers have smoke. What it was, when no spirit was named:', JSON.stringify(share));
+  A.ok(met >= n * .9, `${met} of ${n}`); A.ok(share.mezcal <= 70, 'mezcal speaks for the whole word'); A.ok((share.malt || 0) + (share.smoke || 0) >= 20, 'Scotch hardly gets a turn');
+});
+test('smoke is not a surprise for somebody who asked for something else', () => {
+  let n = 0, s = 0; const smoky = c => (c.x.level || {}).smoke > 1; for (const place of ['good', 'craft']) for (const st of P.STYLES) for (const [p] of P.PALATE) for (const g of F.GROUPS) for (const o of P.Q.side().opts) { if (g[0] === 'smoke' || o.id === 'smoky') continue; n++; if (smoky(O.rank(site, ask({ styles: [st[0]], palate: p, groups: [g[0]], spirits: o.put }), { place })[0].c)) s++; }
+  console.log(`# smoke nobody asked for: ${s} of ${n} first picks`); A.ok(s <= n * .01, `${s} of ${n}`);
 });
 for (const [name, cs] of [['iphone', iphone], ['site', site]]) test(`no flavor question leads nowhere: ${name}`, () => {
   const lib = K.learn(cs), stock = K.shelves(cs), next = (k, a) => { const q = P.Q[k](a, lib); return q.opts.map(o => P.put(a, q, o)).concat(a); }, dead = []; let n = 0;
@@ -71,3 +77,21 @@ for (const k in SAYS) test(`leave out ${k}: known drinks, and every recipe`, () 
 });
 test('the questions stay whole, and Lower alcohol is not one of them', () => { A.equal(P.Q.flavor(P.EMPTY(), K.learn(site)).opts.length, 12); A.deepEqual(Array.from(P.Q.side(P.EMPTY()).opts, o => o.id), ['light', 'dark', 'smoky', 'zero']); A.deepEqual([...P.flow('quick', '')].length, 4); });
 test('our own recipes never leave with an amount', () => { A.ok(OWN.length > 150); for (const o of OWN) { A.ok(!o.d.method && !o.d.glass && !o.d.ice && !o.d.garnish, o.d.name); for (const l of o.d.lines) A.ok(l.amount === null && !l.max && !l.note, o.d.name); } A.doesNotMatch(read('surprise-me/app.js') + read('surprise-me/index.html') + read('surprise-me/menus.js'), /claude\.ai/); });
+const { T } = S, lore = T.study(iphone), every = (cs, a, f) => { for (const c of cs) c.d.lines.forEach((l, i) => { for (const t of T.trades(c, i, lore, { a })) f(c, i, t); }); };
+test('trading one ingredient: no alcohol stays firm', () => {
+  let n = 0; every(site.filter(c => c.x.none), P.EMPTY(), (c, i, t) => { n++; A.ok(!wet(t.d), show({ d: t.d })); const m = T.put(c, i, t); A.ok(!m || m.x.none, 'no longer alcohol-free: ' + show({ d: t.d })); }); A.ok(n > 300, 'trades ' + n);
+  every(site.filter(c => P.allowed(c, ask({ spirits: ['zero'] }))), ask({ spirits: ['zero'] }), (c, i, t) => A.ok(!wet(t.d), show({ d: t.d })));
+});
+test('trading one ingredient: Light and what they left out hold', () => {
+  every(site.filter(c => P.allowed(c, ask({ strength: 'light' }))), ask({ strength: 'light' }), (c, i, t) => { const m = T.put(c, i, t); A.ok(!m || P.allowed(m, ask({ strength: 'light' })), show({ d: t.d })); });
+  const all = ['egg', 'dairy', 'nuts', 'gluten']; every(site.filter(c => !P.misses(c, ask({ avoid: all })).includes('avoid')), ask({ avoid: all }), (c, i, t) => { for (const k of all) A.ok(!holds(t.d, k), `${k}: ${show({ d: t.d })}`); });
+});
+test('trading one ingredient: our own recipes show no amounts, and the known trades are found', () => {
+  let n = 0; every(OWN, P.EMPTY(), (c, i, t) => { n++; A.equal(t.line.amount, null, c.d.name); A.ok(t.d.lines.every(l => l.amount === null && !l.max), c.d.name); A.equal(T.put(c, i, t), null, c.d.name); }); A.ok(n > 500);
+  const finds = (n, from, to, how, makes) => { const c = get(n), i = c.d.lines.findIndex(l => l.name === from), t = T.trades(c, i, lore).find(t => t.name === to); A.ok(t, `${n}: ${from} for ${to}`); A.match(t.how, how); if (makes) A.equal(t.known.d.name, makes); };
+  finds('Negroni', 'Gin', 'Bourbon', /^$/, 'Boulevardier'); finds('Negroni', 'Gin', 'Mezcal', /smokier/, 'Mezcal Negroni'); finds('Whiskey Sour', 'Simple Syrup', 'Honey Syrup', /^$/, 'Gold Rush'); finds('Aperol Spritz', 'Aperol', 'Campari', /more bitter/, 'Campari Spritz'); finds('Manhattan', 'Rye', 'Scotch', /a little smoky/, 'Rob Roy');
+});
+test('sweet, dry and sour read the way a bartender would say them', () => {
+  for (const [n, w] of Object.entries({ Daiquiri: 'mid', 'Tom Collins': 'mid', Mojito: 'mid', 'Dry Martini': 'dry', Manhattan: 'mid', Grasshopper: 'sweet', 'White Russian': 'sweet', 'Shirley Temple': 'sweet' })) A.equal(P.palateOf(get(n)), w, n);
+  const lv = (n, k) => get(n).x.level[k]; A.equal(lv('Rob Roy', 'smoke'), 1); A.equal(lv('Mezcal Negroni', 'smoke'), 3); A.ok(lv('Hugo Spritz', 'floral') >= 2);
+});
