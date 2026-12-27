@@ -193,3 +193,17 @@ dialog .likes{margin:14px 0 4px}dialog .likes .chip{background:#2c091718;color:v
 .big .pick .cup,.big .card .cup{position:static;margin:auto}.big .pick h1,.big .pick .tell>.line,.big .card h1,.big .card .tell>.line,.big .card .tell>.lack{margin-right:0;min-height:0}.big .order .words{font-size:min(1.3rem,8vw)}.big .nudge .chip{flex:1 1 40%}.big .pours li,.big .card .pours li{grid-template-columns:minmax(0,1fr)}.big .meters{grid-template-columns:1fr 1fr}.big .head{grid-template-columns:44px minmax(0,1fr)}.big .head .bal{display:none}.big .seg{flex-wrap:wrap}
 .big{scroll-padding-bottom:140px}.big .door h2,.big .door h1{text-align:left;align-self:flex-start}
 .big .q,.big .flow{height:auto;max-height:none;min-height:0;flex:none}.big .flow .tiles,.big .tiles{flex:none!important;height:auto!important;min-height:0;max-height:none;overflow:visible}
+
+/* the usuals in two rows on the first question, so No alcohol and a vodka soda are there without a swipe */
+@media(max-width:760px) and (min-height:760px){html:not(.big) .q-style~.usual .slide{display:grid;grid-auto-flow:column;grid-template-rows:auto auto;grid-auto-columns:max-content;gap:8px}}
+.big .slide{flex-wrap:wrap;overflow:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.q h1:focus{outline:none}.tile em{display:block}
+.order .words.long{font-size:1.3rem;line-height:1.2}.say2{color:var(--foam)!important;margin-top:4px;display:block}.foot .only{align-self:center;flex:1;text-align:center;font-weight:600}
+.btns>.usualone{flex:1 1 100%;width:100%;display:flex;align-items:center;gap:8px;min-width:0}.usualone>span{flex:1;font-weight:600;font-size:1.05rem;line-height:1.15;overflow-wrap:anywhere}.door .btns .usualone .go{flex:none;padding-inline:18px;width:auto}
+.big .btns>.usualone{flex-wrap:wrap}.big .usualone>span{flex:1 0 100%}
+.big .nudge .chip{padding-inline:8px;font-size:min(.85rem,6vw);min-width:0}.q-spirit .tile em{margin-top:0;line-height:1.1}
+@media(max-width:340px){.flow .q-spirit .tile .art{height:30px}.flow .q-spirit .tile .t{font-size:.9rem}}
+@media(max-width:760px){.pick .nm-h{font-size:min(2.35rem,calc((100vw - 146px)/(var(--n)*.62)))}.card .nm-h{font-size:min(2.1rem,calc((100vw - 130px)/(var(--n)*.62)))}.paper .nm-h{font-size:min(2.4rem,calc((100vw - 50px)/(var(--n)*.62)))}.big .pick .nm-h,.big .card .nm-h{font-size:min(1.5rem,calc((100vw - 34px)/(var(--n)*.64)))}}
+.big .door .btns .usualone .go{flex:1 1 100%;width:100%}
+.big .spare .head,.big .rows .head{grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}.big .spare .head .art,.big .spare .head .cupi{display:none}
+.big .paper .nm-h{font-size:min(1.4rem,calc((100vw - 50px)/(var(--n)*.62)))}

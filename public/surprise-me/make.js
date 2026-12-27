@@ -33,7 +33,7 @@ const BOTTLE = [
   ['rum', /aged rhum|rhum vieux/i], ['lightrum', /white rum|light rum|silver rum|bacardi|cacha[cç]a|agricole|coconut rum|havana club 3|pineapple rum/i], ['rum', /\brum\b|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|captain morgan/i],
   ['reposado', /reposado|a[nñ]ejo/i], ['tequila', /tequila|hornitos|patr[oó]n|casamigos|lalo|cazadores|don julio|espol[oò]n|herradura|milagro|blanco/i],
   ['scotch', /scotch|glen(fiddich|livet|morangie|fiddle)|laphroaig|bowmore|lagavulin|ardbeg|talisker|monkey shoulder|dewar|macallan|johnnie walker|chivas/i], ['japanese', /toki|nikka|hibiki|yamazaki|japanese/i], ['irish', /irish|jameson|teeling|four walls|tullamore|redbreast|bushmills/i],
-  ['rye', /\brye\b|rittenhouse|overholt|redemption|sazerac|bhakta/i], ['bourbon', /bourbon|maker|woodford|michter|four roses|knob creek|bulleit|buffalo trace|jim beam|jack daniel|whisk/i], ['cognac', /cognac|hennessy|courvoisier|r[eé]my|martell|pierre ferrand|armagnac|brandy/i],
+  ['rye', /\brye\b|canadian|rittenhouse|overholt|redemption|sazerac|bhakta/i], ['bourbon', /bourbon|maker|woodford|michter|four roses|knob creek|bulleit|buffalo trace|jim beam|jack daniel|whisk/i], ['cognac', /cognac|hennessy|courvoisier|r[eé]my|martell|pierre ferrand|armagnac|brandy/i],
 ];
 const spiritOf = n => (BOTTLE.find(b => b[1].test(n)) || [])[0] || '';
 // Which spirits a drink is built on, with whiskey split into bourbon, rye, Irish and Japanese, rum into light and aged, tequila into plain and rested.

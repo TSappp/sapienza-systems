@@ -17,10 +17,10 @@ const canGet = (c, place) => c.menu || c.measured && !c.made && !c.year && (plac
 
 // ---- the best match, never a dead end ----
 // Every answer a drink misses costs it something. The alcohol limit and what they left out are never bent: such a drink is out before anything is scored.
-const COST = { styles: 3, palate: 1.8, flavor: 2.4, pair: .7, spirits: 2.6, base: 3, strength: 1.6 };
+const COST = { styles: 3, palate: 1.8, flavor: 2.4, pair: .7, spirits: 2.6, bottle: 9, base: 3, strength: 1.6 };
 const cost = (c, a) => {
   if (!P.allowed(c, a)) return Infinity; const m = P.misses(c, a); if (m.some(k => P.FIRM.includes(k)) || c.spirits.includes('zero') && !a.spirits.includes('zero')) return Infinity;
-  return m.reduce((n, k) => n + (k === 'palate' ? Math.min(3.2, .9 + P.off(c, { palate: a.palate }) * .5) : k === 'strength' ? .8 + P.off(c, { strength: a.strength }) * .4 : k === 'flavor' && a.groups.some(g => g === 'coffee' || g === 'smoke') ? 3.4 : COST[k]), a.styles.join() === 'stirred' && !P.limitOf(a) && P.strengthOf(c) === 'light' ? 1.5 : 0); // coffee and smoke are asked for by name; nobody who wants slow and strong means a light one
+  return m.reduce((n, k) => n + (k === 'palate' ? Math.min(3.2, .9 + P.off(c, { palate: a.palate }) * .5) : k === 'strength' ? .8 + P.off(c, { strength: a.strength }) * .4 : k === 'flavor' && a.groups.some(g => g === 'coffee' || g === 'smoke') ? 3.4 : k === 'spirits' && a.spirits.length === 1 ? COST.bottle : COST[k]), a.styles.join() === 'stirred' && !P.limitOf(a) && P.strengthOf(c) === 'light' ? 1.5 : 0); // one bottle chosen by name is a promise, a family of them is a hint; coffee and smoke are asked for by name; nobody who wants slow and strong means a light one
 };
 const AX = ['sweet', 'sour', 'bitter', 'strong', 'rich'];
 const alike = (p, q) => Math.exp(-(AX.reduce((s, k) => s + (p.x[k] - q.x[k]) ** 2, 0) ** .5) / 5) * (p.x.shape === q.x.shape ? 1 : .6) + .12 * p.x.notes.filter(n => q.x.notes.includes(n)).length + (p.spirits.some(s => q.spirits.includes(s)) ? .15 : 0);
@@ -29,9 +29,11 @@ function taste(c, log, get) {
   let up = 0, down = 0, same = 0; for (const e of log) { if (e.k === c.k) same += e.v < 0 ? 5 : .7; const o = e.v && get(e.k); if (!o || o === c) continue; const s = alike(c, o); if (e.v > 0) up = Math.max(up, s); else down = Math.max(down, s); }
   return Math.min(6, same) + down * 1.3 - up * 1.1;
 }
+// Inside "it fits": the driest of the dry and the most bitter of the bitter come first. Strength never stands in for bitterness.
+const keen = (c, a) => (a.palate === 'dry' ? Math.max(0, c.x.sweet - 1) * .28 + (c.d.lines.some(l => l.shelf === 'syrups' || /^sugar$/i.test(l.name)) ? 1 : 0) : 0) + (a.groups.length === 1 && a.groups[0] === 'bitter' ? Math.max(0, 6 - c.x.bitter) * .4 : 0);
 function rank(cs, a, o = {}) {
   const { place = 'good', log = [], get = () => null, skip = [] } = o; a = P.settled(a);
-  return cs.filter(c => P.allowed(c, a)).filter(c => canGet(c, place) && !skip.includes(c.k)).map(c => [cost(c, a), c]).filter(r => r[0] < Infinity).map(([n, c]) => ({ c, miss: n, n: n + taste(c, log, get) + (c.menu ? 0 : (3 - fame(c)) * .35 + Math.max(0, c.d.lines.length - 5) * .15) })).sort((p, q) => p.n - q.n || p.c.k.localeCompare(q.c.k));
+  return cs.filter(c => P.allowed(c, a)).filter(c => canGet(c, place) && !skip.includes(c.k)).map(c => [cost(c, a), c]).filter(r => r[0] < Infinity).map(([n, c]) => ({ c, miss: n, n: n + keen(c, a) + taste(c, log, get) + (c.menu ? 0 : (3 - fame(c)) * .35 + Math.max(0, c.d.lines.length - 5) * .15) })).sort((p, q) => p.n - q.n || p.c.k.localeCompare(q.c.k));
 }
 // A surprise, but not a lottery: every drink about as good as the best one is in the draw, and the ones people know come up more often.
 const known3 = c => c.menu ? 1 : [0, .35, .8, 1][fame(c)];
@@ -39,20 +41,29 @@ function draw(xs, w, rnd) { let t = rnd() * xs.reduce((n, x) => n + w(x), 0); fo
 const choose = (ranked, rnd = Math.random) => { if (!ranked.length) return null; const top = ranked[0], near = ranked.filter(r => r.n <= top.n + .9 && r.miss <= top.miss + .05); return draw(near, r => Math.exp(-(r.n - top.n) * 1.2) * known3(r.c), rnd).c; };
 // Two to fall back on, from the same ranked list, so the same limits hold. The first is one that any bar has.
 function backups(ranked, c, rnd = Math.random) {
-  const rest = ranked.filter(r => r.c.k !== c.k), far = r => r.n + (r.c.x.shape === c.x.shape ? 0 : 1.5) + (1 - Math.min(1, alike(r.c, c))) + rnd() * .4, best = xs => xs.map(r => [far(r), r.c]).sort((p, q) => p[0] - q[0]).map(p => p[1])[0];
+  const hot = x => /hot|irish coffee|toddy/i.test(x.d.name) || /none/i.test(x.d.ice) && /mug/i.test(x.d.glass), rest = ranked.filter(r => r.c.k !== c.k), far = r => r.n + (r.c.x.shape === c.x.shape ? 0 : 1.5) + (hot(r.c) !== hot(c) ? 4 : 0) + (r.c.x.creamy !== c.x.creamy ? 3 : 0) + (r.c.spirits.some(s => c.spirits.includes(s)) ? 0 : .8) + (1 - Math.min(1, alike(r.c, c))) + rnd() * .4, best = xs => xs.map(r => [far(r), r.c]).sort((p, q) => p[0] - q[0]).map(p => p[1])[0];
   const one = best(rest.filter(r => !r.c.menu && fame(r.c) === 3 && tier(r.c.d) === 1)) || best(rest), two = best(rest.filter(r => r.c !== one)); return [one, two].filter(Boolean);
 }
-const LOST = { styles: 'the kind of drink', palate: 'how sweet or dry it is', flavor: 'the flavor', pair: 'the second flavor', spirits: 'the spirit', base: 'the wine', strength: 'the strength' };
-const lost = (c, a) => P.misses(c, a).map(k => LOST[k]).filter(Boolean);
+// What the closest match gives up, in plain words. When the drink's own description already says dry, the dryness was not given up.
+const PAL = ['dry', 'mid', 'sweet'], POW = ['light', 'medium', 'strong'];
+const lost = (c, a) => P.misses(c, a).map(k => k === 'palate' ? /\b(dry|crisp|tart|bracing)\b/i.test(P.describe(c)) && a.palate === 'dry' ? '' : PAL.indexOf(P.palateOf(c)) > PAL.indexOf(a.palate) ? 'sweeter than you asked for' : PAL.indexOf(P.palateOf(c)) < PAL.indexOf(a.palate) ? 'drier than you asked for' : 'not quite as dry or sweet as you asked for' : k === 'strength' ? POW.indexOf(P.strengthOf(c)) > POW.indexOf(a.strength) ? 'stronger than you asked for' : 'lighter than you asked for' : { styles: 'a different kind of drink', flavor: 'a different flavor', pair: 'without the second flavor', spirits: 'a different spirit', base: 'no wine in it' }[k]).filter(Boolean);
+const gives = (c, a) => { const l = lost(c, a); return !l.length ? '' : l.length === 1 && / than /.test(l[0]) ? `This one is ${l[0]}.` : `The closest I could find: ${l.join(', ')}.`; };
+// One line on why a similar drink is similar, and the one thing that changes.
+const famOf = c => P.listed(c.spirits.slice(0, 1).map(k => (NAMES[k] || ''))).trim();
+const NAMES = { vodka: 'vodka', gin: 'gin', lightrum: 'rum', rum: 'aged rum', tequila: 'tequila', reposado: 'aged tequila', pisco: 'pisco', bourbon: 'bourbon', rye: 'rye', irish: 'Irish whiskey', japanese: 'Japanese whisky', scotch: 'Scotch', cognac: 'brandy', apple: 'apple brandy', mezcal: 'mezcal' };
+function kin(old, c) {
+  const pal = { dry: 'dry', mid: 'balanced', sweet: 'on the sweet side' }, same = [P.palateOf(old) === P.palateOf(c) ? pal[P.palateOf(c)] : '', old.x.shape === c.x.shape ? { tall: old.x.bubbly && c.x.bubbly ? 'fizzy' : 'long', shaken: 'shaken', stirred: 'slow', creamy: 'creamy' }[c.x.shape] : ''].filter(Boolean), p = famOf(old), q = famOf(c), note = c.x.notes.find(n => !old.x.notes.includes(n));
+  return `${same.length ? `Still ${same.join(' and ')}. ` : ''}${p && q && p !== q ? `${q[0].toUpperCase() + q.slice(1)} replaces ${p}.` : note ? `This one adds ${F.SAY[note]}.` : p ? `${p[0].toUpperCase() + p.slice(1)} again, built another way.` : 'Built another way.'}`;
+}
 
 // ---- the words ----
-const PROPER = /campari|aperol|chartreuse|angostura|peychaud|cointreau|cognac|scotch|lillet|nonino|fernet|benedictine|drambuie|cynar|averna|suze|galliano|worcestershire|laphroaig|bowmore|irish|japanese|punt e mes|picon|nardini|montenegro|strega|bacardi|cruzan|marnier|pedro|prosecco|champagne|curaçao/i;
+const PROPER = /campari|aperol|chartreuse|angostura|peychaud|cointreau|cognac|scotch|lillet|nonino|fernet|benedictine|drambuie|cynar|averna|suze|dubonnet|galliano|worcestershire|laphroaig|bowmore|irish|japanese|punt e mes|picon|nardini|montenegro|strega|bacardi|cruzan|marnier|pedro|prosecco|champagne|curaçao/i;
 const plain = n => n.replace(/\bFresh /i, '').split(' ').map(w => PROPER.test(w) ? w : w.toLowerCase()).join(' ').replace(/^grand Marnier/, 'Grand Marnier').replace(/^(canadian|jamaican|pimm|cocchi|clamato)/, x => x[0].toUpperCase() + x.slice(1)).replace('no. 1', 'No. 1').replace('Cocchi americano', 'Cocchi Americano').replace('Pimm\'s No. 1', "Pimm's").replace(/^lime wedges$/, 'lime').replace(/^lemon wedges$/, 'lemon').replace(/^(lemon|lime) juice$/, '$1').replace(/^blanco tequila$/, 'tequila').replace(/^heavy cream$/, 'cream').replace(/^soda water$/, 'soda').replace(/^tonic water$/, 'tonic').replace(/^simple syrup$/, 'sugar').replace(/^angostura bitters$/i, 'bitters').replace(/^olive brine$/, 'olive juice').replace(/^demerara syrup$/, 'sugar').replace(/^(top )?peychaud's bitters$/i, 'Peychaud’s bitters');
 const serve = d => /pint|beer|pilsner/i.test(d.glass) ? 'in a pint glass' : /flute/i.test(d.glass) ? 'in a flute' : /mug/i.test(d.glass) ? (/none/i.test(d.ice) ? 'served hot' : 'over ice') : /none/i.test(d.ice) ? /wine/i.test(d.glass) ? 'in a wine glass' : /collins/i.test(d.glass) ? 'in a tall glass' : 'served up, no ice' : /collins/i.test(d.glass) ? 'in a tall glass with ice' : 'over ice';
 const parts = d => P.listed([...new Set(d.lines.filter(l => l.unit !== 'rinse' && l.unit !== 'rim').map(l => plain(l.name)).concat(d.lines.filter(l => l.unit === 'rim').map(l => `${an(l.name)} ${l.name.toLowerCase().replace(/^(sea )?salt$/, 'salted')} rim`)).filter(Boolean))]);
 const an = n => /^(a|e|i|o|u(?!n))/i.test(n) && !/^(one|uni)/i.test(n) ? 'an' : 'a';
-const LOW = /^(gin and tonic|vodka soda|vodka cranberry|whiskey ginger|whiskey and coke|whiskey highball|tequila soda|cuba libre|soda and lime|salted lime soda|salted cream cold brew|apple lemon soda|cranberry and soda|white wine spritzer|campari and soda|virgin .*)$/i;
-const lower = n => n.toLowerCase().replace(/coke/, 'Coke').replace('campari', 'Campari').replace('moscow', 'Moscow').replace('piña colada', 'Piña Colada').replace('bloody mary', 'Bloody Mary').replace('virgin mary', 'Virgin Mary').replace('white russian', 'White Russian').replace('rickey', 'Rickey').replace('paloma', 'Paloma').replace('cosmopolitan', 'Cosmopolitan').replace('daiquiri', 'Daiquiri').replace('gimlet', 'Gimlet').replace('cuba libre', 'rum and Coke with lime');
+const LOW = /^(gin and tonic|vodka soda|gin and soda|scotch and soda|vodka tonic|vodka cranberry|whiskey ginger|whiskey and coke|whiskey highball|tequila soda|cuba libre|soda and lime|salted lime soda|salted cream cold brew|apple lemon soda|cranberry and soda|white wine spritzer|campari and soda|virgin .*)$/i;
+const lower = n => n.toLowerCase().replace(/coke/, 'Coke').replace('campari', 'Campari').replace('scotch', 'Scotch').replace('moscow', 'Moscow').replace('piña colada', 'Piña Colada').replace('bloody mary', 'Bloody Mary').replace('virgin mary', 'Virgin Mary').replace('white russian', 'White Russian').replace('rickey', 'Rickey').replace('paloma', 'Paloma').replace('cosmopolitan', 'Cosmopolitan').replace('daiquiri', 'Daiquiri').replace('gimlet', 'Gimlet').replace('cuba libre', 'rum and Coke with lime');
 // What a bartender asks back. Said up front, the order needs no second question. Each part is read from the recipe on the screen.
 const baseIn = d => { const l = d.lines.find(x => x.shelf === 'spirits'), k = l && root0(l.name); return k || ''; };
 const root0 = n => /\bgin\b|tanqueray|sipsmith|hendrick|bombay/i.test(n) ? 'gin' : /vodka|tito|ketel|absolut|stoli/i.test(n) ? 'vodka' : /\brye\b|rittenhouse|overholt/i.test(n) ? 'rye' : /bourbon|maker|woodford|michter|four roses|knob/i.test(n) ? 'bourbon' : /scotch|laphroaig|glen|dewar|monkey sh/i.test(n) ? 'Scotch' : '';
@@ -64,7 +75,25 @@ const SAY = [
   [/^(margarita|cadillac margarita|spicy margarita|mezcal margarita)$/i, d => `${d.name}${up(d)}${salt(d)}`], [/^daiquiri$/i, d => `classic Daiquiri${up(d)}, not frozen`], [/^(alexander)$/i, d => `Brandy Alexander`],
 ];
 const orderOf = d => { const m = SAY.find(x => x[0].test(d.name)), t = m && m[1](d); return t && !/with $|with ,|^ /.test(t) ? t : LOW.test(d.name) ? lower(d.name) : d.name; };
-const ask = c => { if (c.menu) return `Could I get the ${c.d.name}, please?`; const t = orderOf(c.d).replace(/\s+,/g, ',').replace(/,,/g, ','); return `Could I get ${an(t)} ${t}, please?`; };
+// A name few bartenders know is not an order. Those are asked for by what is in the glass, read from the recipe on the screen.
+const QUIET = names('Batanga|Cucumber Collins|Virgin Sunrise|Salted Lime Soda|Tinto de Verano|Salted Cream Cold Brew|Milano-Torino|Army and Navy');
+const nameless = c => !c.menu && !c.made && (fame(c) === 1 || QUIET.has(c.k));
+const ozIn = l => l.unit === 'oz' ? l.max || l.amount : l.unit === 'top' ? 3 : 0, listed = xs => xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
+const how = d => /hot/i.test(d.name + d.method) && /mug|irish/i.test(d.glass) ? ', hot' : /none/i.test(d.ice) ? /flute|wine|collins|pint|mug/i.test(d.glass) ? ', ' + serve(d) : ', up' : /collins|highball/i.test(d.glass) ? ', in a tall glass with ice' : /rocks|old fashioned|double/i.test(d.glass) ? ', on the rocks' : ', ' + serve(d);
+function describeOrder(d) {
+  const L = d.lines.filter(l => l.unit !== 'rinse' && l.unit !== 'rim' && !/^(hot )?water$/i.test(l.name)).map(l => ({ n: plain(l.name).replace(/ chunks$/, '').replace(/^old tom/, 'Old Tom').replace(/swedish punsch/, 'Swedish punsch').replace(/amer Picon/, 'Amer Picon').replace(/ syrup$/, l.name.match(/honey|maple|agave|ginger|cinnamon/i) ? '' : ' syrup'), oz: ozIn(l), l })), seen = new Set(), once = L.filter(x => !seen.has(x.n) && seen.add(x.n)), uniq = once.filter(x => !(x.n === 'orange bitters' && seen.has('bitters')));
+  const strong = uniq.filter(x => x.l.shelf === 'spirits' && x.oz >= .5).sort((p, q) => q.oz - p.oz), lead = strong.length ? strong.slice(0, 2) : [...uniq].sort((p, q) => q.oz - p.oz).slice(0, 1);
+  const rest = uniq.filter(x => !lead.includes(x)), fizz = rest.find(x => x.l.shelf === 'bubbles' && (x.l.unit === 'top' || x.oz >= 2)), core = uniq.filter(x => x.oz >= .5);
+  const small = x => x.l.shelf === 'bitters' ? x.n : x.oz && x.oz <= .5 && ['liqueurs', 'wine', 'spirits'].includes(x.l.shelf) || /^(sea )?salt$/.test(x.n) || x.l.unit === 'dash' && x.l.shelf !== 'bitters' ? 'a little ' + x.n : x.n;
+  const rim = d.lines.filter(l => l.unit === 'rim').map(l => /salt/i.test(l.name) ? 'a little salt' : `${an(l.name)} ${l.name.toLowerCase()} rim`), more = rest.filter(x => x !== fizz), weight = x => x.oz || (x.l.shelf === 'bitters' ? .2 : /egg/i.test(x.n) ? 1 : .3), top = more.length > 4 ? [...more].sort((p, q) => weight(q) - weight(p)).slice(0, 4) : more, cut = more.length > top.length;
+  const same = core.length >= 3 && core.length <= 4 && core.length === uniq.length && core.every(x => x.oz === core[0].oz), withs = more.filter(x => top.includes(x)).sort((p, q) => weight(q) - weight(p)).map(small).concat(rim);
+  const head = same ? `equal parts ${listed(core.map(x => x.n))}` : listed([...lead.map(x => x.n), ...(fizz && fizz !== lead[0] ? [fizz.n] : [])]);
+  return { text: head + (same ? rim.length ? ` with ${listed(rim)}` : '' : withs.length ? ` with ${listed(withs)}` : ''), end: fizz && lead.length === 1 && withs.length < 3 ? '' : how(d), cut, plain: !!fizz && withs.length < 3 };
+}
+const ask = c => {
+  if (c.made) return 'Are you up for making something new? I have the recipe here.'; if (c.menu) return `Could I get the ${c.d.name}, please?`;
+  if (nameless(c)) { const o = describeOrder(c.d), dry = c.x.none ? ', no alcohol' : ''; return (o.plain ? `Could I get ${o.text}${o.end}${dry}, please?` : `Could you do ${o.text}${o.end}${dry}?`) + (o.cut ? ' I have the recipe here.' : ''); }
+  const t = orderOf(c.d).replace(/\s+,/g, ',').replace(/,,/g, ','); return `Could I get ${an(t)} ${t}, please?`; };
 const help = c => c.menu && !c.known ? '' : `It’s ${parts(c.d)}${c.d.glass ? ', ' + serve(c.d) : ''}.`;
 // How much alcohol, in the US standard drink (0.6 oz of pure alcohol). An estimate: bars pour by hand.
 const drinks = c => c.x.none ? 'No alcohol' : !c.measured || !c.x.sure || c.x.drinks === undefined ? '' : c.x.drinks < .75 ? 'Less than one standard drink' : F.under(0, c.x.drinks) ? 'About one standard drink' : c.x.drinks < 1.25 ? 'A little over one standard drink' : c.x.drinks < 1.75 ? 'About one and a half standard drinks' : c.x.drinks < 2.25 ? 'About two standard drinks' : 'More than two standard drinks';
@@ -125,6 +154,6 @@ function fromMenu(m, byKey) {
   const sure = m.zero && !m.odd && !!m.items.length && d.lines.length === m.items.length && F.noAlcohol(d); if (!sure && d.zero) d = read(false);
   const c = P.catalogue([{ id: 'menu', name: 'This menu', year: 0, drinks: [d] }])[0]; return { ...c, k, menu: true, measured: false, x: { ...c.x, none: sure, low: false } };
 }
-const api = { PLACES, tier, fame, canGet, cost, rank, choose, backups, orderOf, lost, ask, help, parts, drinks, readMenu, lay, an, fromMenu, alike, hits };
+const api = { PLACES, tier, fame, nameless, canGet, cost, rank, choose, backups, orderOf, lost, gives, kin, ask, help, parts, drinks, readMenu, lay, an, fromMenu, alike, hits };
 if (typeof module !== 'undefined') module.exports = api; else root.ORDER = api;
 })(typeof window !== 'undefined' ? window : globalThis);
