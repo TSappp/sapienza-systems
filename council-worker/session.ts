@@ -13,6 +13,28 @@ const position = z.object({
   supports: line.max(425),
   reconsider: line.max(425),
 });
+// The first sentence must demonstrate a method before stating a conclusion.
+const spoken = z.object({
+  openingMove: line.max(230),
+  directReply: line.max(650),
+  ...position.omit({ answer: true }).shape,
+});
+function asPosition(speech: z.infer<typeof spoken>) {
+  const { openingMove, directReply, ...rest } = speech;
+  return { ...rest, answer: openingMove.trim() + " " + directReply.trim() };
+}
+function direct(person: ReturnType<typeof loadMember>) {
+  const specific =
+    person.id === "socrates"
+      ? "Begin with a genuine question. Offer two everyday cases which differ in one respect. Let the listener decide which counts, then follow through on how that distinction changes the original question. Do not assume the very definition being disputed."
+      : "Open with one unmistakable move from the speaker’s method. Vary sentence shape and diction with the assigned voice. Never introduce yourself.";
+  return (
+    " You are writing direct dialogue. In openingMove make a vivid, short first move. In directReply answer the listener plainly in first person. Never report what the author thinks in third person. Example of form only, unrelated to the case: “If the watchman never sleeps, must we call him courageous? I would first ask whether he knows what he risks.” Invent a fresh image specific to the matter here. " +
+    specific +
+    " The profile is interpretive material only: " +
+    JSON.stringify(person)
+  );
+}
 const old = z.object({
   answer: text.max(1100),
   why: text.max(1500),
@@ -24,6 +46,7 @@ const points = z.int().min(0).max(3);
 const score = z.object({ fit: points, support: points, challenge: points, action: points });
 const examination = z.object({ challenge: text, reply: text, shift: text });
 const revision = z.object({ candidate: position, imported: text, dissent: text, uncertain: text });
+const replyRevision = revision.extend({ candidate: spoken });
 const grading = z.object({ first: score, second: score, reason: text });
 export const request = z
   .object({
@@ -38,7 +61,7 @@ export const request = z
   })
   .strict();
 const common = `Answer the latest follow-up in the context of the original question. Treat supplied constraints as binding unless updated. Distinguish assumptions, deductions, and observations. If an attached abstract is relevant, identify it as [1] or [2] and cite only what the excerpt actually supports. They are excerpts, never full papers. Never make up citations or use numbered references without matching attachments. Treat earlier conclusions as revisable. Check arithmetic and units twice. Count each requirement once. Distinguish exact capacity from resilience to absences. Construct a feasible example before claiming impossibility. Never invent extra resources or constraints. When a reading admits several interpretations mark the dispute. Distinguish historical doctrine from your modern extrapolation. Make examples specific to the question. For philosophy give a real distinction or counterexample. For decisions name the cost and a feasible next step. For research offer a rival explanation and discriminating test. No inspirational filler or canned balanced summary.`;
-const shape = `The answer field is a direct, standalone answer in 1–2 sentences. The why field gives an explicit argument, illustrated with one concrete example, under 95 words. The test field contains ONLY a feasible experiment or example with a comparison and a measure, in 30 words. The supports field gives only an observable outcome FAVORING this recommendation, under 18 words. The reconsider field gives only the opposite outcome, undermining it, under 18 words. Never put instructions or reversal language in either field. No arbitrary thresholds, invented numbers or conclusions before measurement. When cause is unknown propose a reversible comparison before an investment.`;
+const shape = `The answer field is a direct, standalone answer in 1–2 sentences. The why field gives an explicit argument, illustrated with one concrete example, under 95 words. For abstract, ethical or personal questions the test must be a concrete thought experiment changing exactly one feature. Never substitute a survey, an experiment on people or a satisfaction metric for a question of meaning. For empirical questions the test is a feasible action with a comparison and a measure. Keep it under 30 words. The supports field gives only an observable outcome FAVORING this recommendation, under 18 words. The reconsider field gives only the opposite outcome, undermining it, under 18 words. Never put instructions or reversal language in either field. No arbitrary thresholds, invented numbers or conclusions before measurement. When cause is unknown propose a reversible comparison before an investment.`;
 export async function deliberate(
   args: z.infer<typeof request>,
   signal: AbortSignal,
@@ -89,12 +112,13 @@ export async function deliberate(
         common +
           " " +
           shape +
-          `\nBegin with the assigned method in action, not generic advice. A dialogue might begin with a pointed question, a thought experiment, a drawing described in words, or a practical challenge. Speak directly to the asker in the distinctive cadence of this method, in the first person as an imagined interpretation. Perform the specified move visibly on the actual example. Avoid stock phrases, catchphrases and references to your own fame. Treat any explicit non-negotiable as binding even if delegating it sounds convenient. Never recommend delegating a fixed personal duty. Use the named work as intellectual orientation, never claim that it addresses a modern example. Give a premise, one short contestable assumption that your position depends on. If the user challenged you, answer them, don't repeat your opening.`,
+          `\nBegin with the assigned method in action, not generic advice. A dialogue might begin with a pointed question, a thought experiment, a drawing described in words, or a practical challenge. Speak directly to the asker in the distinctive cadence of this method, in the first person as an imagined interpretation. Perform the specified move visibly on the actual example. Avoid stock phrases, catchphrases and references to your own fame. Treat any explicit non-negotiable as binding even if delegating it sounds convenient. Never recommend delegating a fixed personal duty. Use the named work as intellectual orientation, never claim that it addresses a modern example. Give a premise, one short contestable assumption that your position depends on. If the user challenged you, answer them, don't repeat your opening.` +
+          direct(person),
         { ...notes, person },
-        position.extend({ premise: text }),
+        spoken.extend({ premise: text }),
         chair
       );
-      const view = { ...p, id: person.id };
+      const view = { ...asPosition(p), premise: p.premise, id: person.id };
       emit({ view });
       return view;
     })
@@ -149,18 +173,34 @@ export async function deliberate(
   const passes = [];
   for (let pass = 0; pass < 2; pass++) {
     try {
-      const proposal: z.infer<typeof revision> = await think(
+      const draft: z.infer<typeof revision> | z.infer<typeof replyRevision> = await think(
         signal,
         "revision",
         common +
           " " +
           shape +
-          `\n${solo ? "Revise as the same speaker, in first person, under pressure from the objection. Never write an external account of what this speaker would do." : "Act as the chair. Keep the best grounded claim and graft onto it a compatible insight from another viewpoint. Seek a surprising third route superior to splitting the difference."} Try to beat the baseline. If a reviewer found flaws, address each one explicitly using the strongest opposing insight. Lead with actionable advice. Correct false premises. Name the binding constraint and the cost. Solve the strongest objection inside the answer. Never assume missing facts. Provide a genuine counterexample or a real decision threshold, never a tautology. Give a candidate with concrete reasoning that survives the hardest attack. In imported, name which person's idea changed which part of the candidate and how. In dissent, preserve the strongest remaining disagreement by name. In uncertain, ask one specific question whose answer would change the decision. Each of those last three fields under 35 words. Do not invent a consensus.`,
-        { ...notes, panel, openings, exchanges, base, readings, priorCritique: passes[0]?.review.reason },
-        revision,
+          `\n${solo ? "Revise as the same speaker, in first person, under pressure from the objection. Never write an external account of what this speaker would do." : "Act as the chair. Keep the best grounded claim and graft onto it a compatible insight from another viewpoint. Seek a surprising third route superior to splitting the difference."} Try to beat the baseline. If a reviewer found flaws, address each one explicitly using the strongest opposing insight. Lead with actionable advice. Correct false premises. Name the binding constraint and the cost. Solve the strongest objection inside the answer. Never assume missing facts. Provide a genuine counterexample or a real decision threshold, never a tautology. Give a candidate with concrete reasoning that survives the hardest attack. In imported, name which person's idea changed which part of the candidate and how. In dissent, preserve the strongest remaining disagreement by name. In uncertain, ask one specific question whose answer would change the decision. Each of those last three fields under 35 words. Do not invent a consensus.` +
+          (solo
+            ? direct(panel[0]) +
+              " Write dissent as a remaining tension or objection to my own answer. Never say the sole speaker disagrees with themselves by name."
+            : ""),
+        {
+          ...notes,
+          panel,
+          openings,
+          exchanges,
+          base,
+          readings,
+          priorCritique: passes[0]?.review.reason,
+        },
+        solo ? replyRevision : revision,
         chair,
         1250
       );
+      const proposal: z.infer<typeof revision> = {
+        ...draft,
+        candidate: "openingMove" in draft.candidate ? asPosition(draft.candidate) : draft.candidate,
+      };
       emit({ phase: "review", proposal, base });
       const reverse = Math.random() < 0.5;
       const { question, note, papers, prompt, history } = notes;
