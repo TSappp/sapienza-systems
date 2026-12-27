@@ -12,7 +12,6 @@ const moved: Record<string, string[]> = {
   // These apps' files use relative paths, so each page needs its full address.
   "/bartender-trainer/index.html": ["/bartender-trainer"],
   "/surprise-me/index.html": ["/surprise-me"],
-  "/council/index.html": ["/council"],
 };
 
 const nextConfig: NextConfig = {
