@@ -2,13 +2,13 @@ window.DEMO = true;
 window.LOCKED = [
  {
   "id": "fall",
-  "name": "Lenox Fall 2026",
+  "name": "Newest house drinks",
   "about": "22 drinks"
  },
  {
   "id": "library",
-  "name": "The seasonal library",
-  "about": "213 drinks from 30 lists, 2011 to 2026"
+  "name": "More house drinks",
+  "about": "213 drinks"
  }
 ];
 window.MENUS = {

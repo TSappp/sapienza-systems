@@ -89,7 +89,7 @@ const readSpecial = t => t.split(',').map(s => s.trim()).filter(Boolean).map(s =
 
 function parseMenu(text) {
   const drinks = [], problems = []; let d = null, blank = true, no = 0;
-  const KEY = /^(glass(?:ware)?|ice(?: type)?|method|garnish|special|like|remember|base|taste|from|name)\s*:\s*(.*)$/i;
+  const KEY = /^(glass(?:ware)?|ice(?: type)?|method|garnish|special|like|remember|base|taste|season|from|name)\s*:\s*(.*)$/i;
   const start = name => {
     const zero = /\((zero[- ]proof|na|non[- ]alcoholic)\)/i.test(name);
     d = { name: name.replace(/\((zero[- ]proof|na|non[- ]alcoholic)\)/i, '').replace(/[:*]+$/, '').trim(), glass: '', ice: '', method: '', garnish: '', zero, lines: [] };
@@ -115,6 +115,7 @@ function parseMenu(text) {
       else if (k === 'remember') d.remember = v;
       else if (k === 'base') d.base = v;
       else if (k === 'taste') d.taste = v;
+      else if (k === 'season') d.season = v;
       else if (k === 'from') { const [by, url] = v.split(/\s*\|\s*/); d.from = { by, url: /^https:\/\/[^\s"'<>]+$/.test(url || '') ? url : '' }; }
     }
     else if (ing && d) { const same = d.lines.find(l => l.name === ing.name && l.unit === ing.unit); if (same) problems.push({ no, text: t, why: 'is on this drink twice' }); else d.lines.push(ing); }
@@ -135,7 +136,7 @@ function parseMenu(text) {
 
 const nice = n => { if (n == null) return ''; const w = Math.floor(n), f = +(n - w).toFixed(2), g = { 0: '', .25: '¼', .5: '½', .75: '¾', .33: '⅓', .67: '⅔' }[f]; return g === undefined ? String(+n.toFixed(2)) : (w || !g ? w : '') + g; };
 const pour = l => l.fill ? `top with ${nice(l.fill)} oz` : l.max ? `${nice(l.amount)} to ${pour({ ...l, amount: l.max, max: 0 })}` : l.unit === 'oz' ? nice(l.amount) + ' oz' : l.unit === 'slices' || l.unit === 'barspoon' ? nice(l.amount) + ' ' + l.unit.replace(/s$/, '') + (l.amount <= 1 ? '' : 's') : l.unit === 'dash' ? l.amount + (l.amount === 1 ? ' dash' : ' dashes') : l.unit === 'drop' ? l.amount + (l.amount === 1 ? ' drop' : ' drops') : l.unit === 'leaves' ? l.amount + (l.amount === 1 ? ' leaf' : ' leaves') : l.note || l.unit;
-const toText = d => [`# ${d.name}${d.zero ? ' (zero proof)' : ''}`, d.glass && 'Glass: ' + d.glass, d.ice && 'Ice: ' + d.ice, d.method && 'Method: ' + d.method, d.base && 'Base: ' + d.base, d.taste && 'Taste: ' + d.taste,
+const toText = d => [`# ${d.name}${d.zero ? ' (zero proof)' : ''}`, d.glass && 'Glass: ' + d.glass, d.ice && 'Ice: ' + d.ice, d.method && 'Method: ' + d.method, d.base && 'Base: ' + d.base, d.taste && 'Taste: ' + d.taste, d.season && 'Season: ' + d.season,
   ...d.lines.map(l => l.amount != null ? `${l.amount}${l.max ? '-' + l.max : ''} ${l.unit} ${l.name}` : `${l.unit} ${l.name}${l.note ? ', ' + l.note : ''}`),
   d.garnish && 'Garnish: ' + d.garnish, d.like && `Like: ${d.like.name}${d.like.spec ? ` (${d.like.spec})` : ''}`, d.remember && 'Remember: ' + d.remember, d.from && `From: ${d.from.by}${d.from.url ? ' | ' + d.from.url : ''}`].filter(Boolean).join('\n');
 
@@ -267,18 +268,22 @@ function familyOf(d) {
 const SPIRITS = [
   ['vodka', 'Vodka', /vodka|tito|ketel one|absolut|stoli|grey goose|belvedere|chopin|smirnoff|skyy|haku|\bcrop\b/i],
   ['gin', 'Gin', /\bgin\b|tanqueray|sipsmith|hendrick|bombay|beefeater|plymouth|farmer'?s|empress|monkey 47|botanist/i],
-  ['rum', 'Rum', /\brum\b|bacardi|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|cacha[cç]a|captain morgan|havana club/i],
+  ['rum', 'Rum', /\brh?um\b|bacardi|gosling|zacapa|barrilito|mount gay|cruzan|diplom[aá]tico|appleton|cacha[cç]a|captain morgan|havana club/i],
   ['mezcal', 'Mezcal', /mezcal|siete misterios|del maguey|smoked agave/i],
   ['tequila', 'Tequila', /tequila|hornitos|patr[oó]n|casamigos|lalo|cazadores|don julio|espol[oò]n|herradura|milagro|reposado|a[nñ]ejo|blanco/i],
   ['scotch', 'Scotch', /scotch|glen(fiddich|livet|morangie|fiddle)|laphroaig|lagavulin|ardbeg|talisker|monkey shoulder|dewar|macallan|johnnie walker|chivas/i],
-  ['whiskey', 'Whiskey', /whisk|bourbon|\brye\b|jameson|maker|woodford|michter|four roses|knob creek|bulleit|buffalo trace|jim beam|jack daniel|bhakta/i],
+  ['bourbon', 'Bourbon', /^(?!.*\brye\b).*(bourbon|maker'?s|woodford|four roses|knob creek|bulleit|buffalo trace|jim beam|wild turkey|old forester|elijah craig|evan williams|angel'?s envy|basil hayden)/i],
+  ['rye', 'Rye', /\brye\b|old overholt|rittenhouse|whistlepig|bhakta/i],
+  ['whiskey', 'Irish and other whiskey', /whisk|jameson|jack daniel|tullamore|bushmills|redbreast|powers|suntory|\btoki\b|nikka/i],
   ['cognac', 'Cognac', /cognac|hennessy|courvoisier|r[eé]my|martell|pierre ferrand/i],
-  ['brandy', 'Brandy', /brandy|applejack|calvados|armagnac|pisco|st\.? george pear/i],
-  ['other', 'Liqueur, wine and bubbles', null], ['zero', 'Zero proof', null],
+  ['brandy', 'Brandy', /brandy|applejack|calvados|armagnac|pisco|kirsch|eau de vie|grappa|st\.? george pear/i],
+  ['other', 'Liqueurs, wine and more', null], ['zero', 'Zero proof', null],
 ];
+// One line for each list, so anyone can see why a drink is in it.
+const SPIRIT_RULE = { vodka: 'Vodka is the biggest pour of spirit.', gin: 'Gin is the biggest pour of spirit.', rum: 'Rum is the biggest pour of spirit. Cachaça and rhum agricole count as rum.', mezcal: 'Mezcal is the biggest pour of spirit.', tequila: 'Tequila is the biggest pour of spirit.', scotch: 'Scotch is the biggest pour of spirit.', bourbon: 'Bourbon is the biggest pour of spirit.', rye: 'Rye is the biggest pour of spirit.', whiskey: 'Irish, Japanese, Canadian and blended whiskey.', cognac: 'Cognac is the biggest pour of spirit.', brandy: 'Apple, pear and cherry brandy, pisco, and any brandy that is not cognac.', other: 'Led by a liqueur, vermouth, wine or beer instead of a base spirit.', zero: 'Made without alcohol.' };
 const spiritKey = n => (SPIRITS.find(s => s[2] && s[2].test(n)) || [])[0];
 function spiritsOf(d) {
-  if (d.zero) return ['zero']; const said = d.base && (SPIRITS.find(s => strip(s[1]) === strip(d.base)) || [])[0] || d.base && spiritKey(d.base); if (said) return [said];
+  if (d.zero) return ['zero']; const said = d.base && (SPIRITS.find(s => strip(s[1]) === strip(d.base)) || [])[0] || d.base && (spiritKey(d.base) || /liqueur|wine|other/i.test(d.base) && 'other'); if (said) return [said];
   const sum = {}; let rest = 0; for (const l of d.lines) { const oz = ozOf(l), k = l.shelf === 'spirits' && l.unit !== 'top' && spiritKey(l.name); if (k) sum[k] = (sum[k] || 0) + oz; else if (['spirits', 'liqueurs', 'wine'].includes(l.shelf)) rest = Math.max(rest, oz); }
   const top = Math.max(0, ...Object.values(sum)); if (!Object.keys(sum).length || rest >= top * 2 && rest > 1) return ['other']; return SPIRITS.map(s => s[0]).filter(k => sum[k] !== undefined && sum[k] >= top - .01);
 }
@@ -375,6 +380,6 @@ function fit(d, size, melt) {
   return { ...d, lines, raw: d, fit: { size, how, guessed, rate, abv, tin, water: tin * rate, total: before + each * fills.length, stay: !!stay, loose: lines.filter(l => l.unit === 'splash' || l.unit === 'add').map(l => l.name) } };
 }
 
-const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, stage, inOrder, steps, needsDrink, mixes: MIXED, why, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, dilution, fit, finish, balance, opinion };
+const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, stage, inOrder, steps, needsDrink, mixes: MIXED, why, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, SPIRIT_RULE, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, dilution, fit, finish, balance, opinion };
 if (typeof module !== 'undefined') module.exports = api; else root.BT = api;
 })(typeof window !== 'undefined' ? window : globalThis);

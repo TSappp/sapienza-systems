@@ -2,18 +2,26 @@
 // the same data is also kept in their own private space, so it follows them to other devices.
 (function () {
 const DEMO = !!window.DEMO, KEY = DEMO ? 'bartender-trainer-public' : 'bartender-trainer-2', E = window.BT, C = window.CARDS;
-const base = () => ({ v: 2, dev: Math.random().toString(36).slice(2, 8), menus: {}, current: '', mine: {}, prefAt: 0, set: { fresh: 12, max: 200, keep: .9, kinds: ['spec', 'serve', 'name', 'change'], sound: true, per: 2, pace: 0, picks: [DEMO ? 'stirred' : 'new'], by: [], help: true, glass: {}, fit: true, melt: { by: 'drink', shake: null, stir: null, drink: {} } }, mem: {}, miss: {}, memAt: {}, days: {}, best: {}, live: null, open: {} });
-let S = base(), timer, listeners = [], canSave = true;
+const base = () => ({ v: 2, dev: Math.random().toString(36).slice(2, 8), menus: {}, current: '', mine: {}, prefAt: 0, set: { fresh: 12, max: 200, keep: .9, kinds: ['spec', 'serve', 'name', 'change'], sound: true, per: 2, pace: 0, picks: ['all'], by: [], help: true, glass: {}, fit: true, melt: { by: 'drink', shake: null, stir: null, drink: {} } }, mem: {}, miss: {}, memAt: {}, days: {}, best: {}, live: null, open: {} });
+let S = base(), timer, listeners = [], canSave = true, dirty = new Set();
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.v === 2) S = { ...S, ...v, set: { ...S.set, ...v.set } }; else {
   const old = !DEMO && JSON.parse(localStorage.getItem('bartender-trainer-1')); // menus added in the first version come along
   for (const [id, m] of Object.entries((old && old.custom) || {})) if (m && m.text && !['spring', 'classics'].includes(id)) S.menus['m-' + String(id).replace(/[^a-z0-9]+/gi, '').slice(0, 30)] = { name: String(m.name || 'My menu').slice(0, 60), year: 2026.7, text: String(m.text), at: Date.now() };
 } } catch {}
+// Older versions kept stirred, shaken and tall among the places drinks come from.
+const settle = () => { const st = ['stirred', 'shaken', 'tall'], p = S.set.picks || [], l = p.filter(k => st.includes(k)); if (l.length) S.set = { ...S.set, picks: ['classic'], by: [...new Set([...(S.set.by || []), ...l])] }; }; settle();
+// A few drinks have a new name. Their flashcards and scores move with them. Old names are kept as numbers only.
+const MOVED = { '1tdebfg': 'peach-mint-smash', '1ev4h5k': 'tableside-boulevardier', '1j3tzmz': 'chartreuse-manhattan', 'sgxzcm': 'strawberry-bergamot-spritz', '1i9tr0q': 'rye-amaro-sidecar', '1a4wy1s': 'pomegranate-cucumber-southside', 'glxvbx': 'rosemary-greyhound' }, hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0; return h.toString(36); };
+function moveNames() {
+  for (const id of Object.keys(S.mem)) { const [k, kind] = id.split('|'), to = MOVED[hash(k)]; if (!to || !S.mem[id]) continue; const a = S.mem[id], b = S.mem[to + '|' + kind]; if (!b || (a.at || 0) > (b.at || 0)) { S.mem[to + '|' + kind] = a; dirty.add('mem-' + to); } delete S.mem[id]; }
+  for (const o of [S.miss, S.memAt, S.mine, S.set.melt && S.set.melt.drink]) for (const k of Object.keys(o || {})) { const to = MOVED[hash(k)]; if (to) { if (o[to] === undefined) o[to] = o[k]; delete o[k]; } }
+}
 const local = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch { canSave = false; } };
 const save = () => { clearTimeout(timer); timer = setTimeout(local, 250); };
 addEventListener('pagehide', local);
 
 const acct = { state: 'checking', name: '', note: '' }, tell = shut => listeners.forEach(f => f(acct, shut));
-let db = null, home = '', dirty = new Set(), busy = false, wait = null, ready = false;
+let db = null, home = '', busy = false, wait = null, ready = false; moveNames();
 const packDoc = id => {
   const t = id.slice(id.indexOf('-') + 1);
   if (id === 'prefs') return { current: S.current, mine: S.mine, set: S.set, best: S.best, at: S.prefAt };
@@ -43,7 +51,7 @@ const mineIds = () => [...(S.prefAt ? ['prefs'] : []), ...Object.keys(S.menus).m
 async function pull() {
   const snap = await Promise.race([db.collection(home).get(), new Promise((_, no) => setTimeout(() => no(new Error('slow')), 10000))]);
   const seen = new Set(); snap.docs.forEach(d => { seen.add(d.id); merge(d.id, d.data()); });
-  if (snap.metadata && snap.metadata.fromCache) return false;
+  settle(); moveNames(); if (snap.metadata && snap.metadata.fromCache) return false;
   for (const id of mineIds()) if (!seen.has(id)) dirty.add(id);
   ready = true; local(); return true;
 }
@@ -82,13 +90,27 @@ async function unlock(password) {
 async function recheck() {
   if (!keys().length) return; try { const r = await ask({ tokens: Object.fromEntries(keys().map(l => [l.id, S.open[l.id].token])) }); if (!r.ok) return; const v = await r.json(), shut = v.shut || []; for (const id of shut) delete S.open[id]; take(v.open || []); if (shut.length) tell(true); } catch {}
 }
-const menus = () => { const base = shipped(), all = { ...base, ...S.menus }; return Object.keys(all).filter(id => !all[id].gone).map(id => ({ id, name: all[id].name, year: all[id].year || 0, classic: !!all[id].classic, printed: !!all[id].printed, book: !!all[id].book, note: all[id].note || '', own: !!S.menus[id], shipped: !!base[id], text: all[id].text, drinks: fitted(id, parsed(id, all[id])) })).sort((a, b) => (a.book - b.book) || (a.classic - b.classic) || b.year - a.year); };
-const current = () => { const m = menus(); return m.find(x => x.id === S.current) || m.find(x => !x.classic && !x.book) || m[0]; };
+// A shipped recipe set you edited keeps its place and its name. Sets had other ids before, so edits saved under those are found too.
+const mineOf = (id, b) => { const a = S.menus[id], w = b.was && S.menus[b.was]; return a && w ? ((w.at || 0) > (a.at || 0) ? w : a) : a || w; };
+// An edit made before a drink was renamed or given its seasons takes both from the shipped recipe, and keeps your amounts.
+const carried = new Map(), carry = (id, text) => {
+  const k = id + text.length + (S.menus[id] || {}).at, base = shipped()[id]; if (!carried.has(k)) { const to = new Map(E.parseMenu(base.text).drinks.map(d => [d.id, d])); carried.set(k, E.parseMenu(text).drinks.map(d => { const b = to.get(MOVED[hash(d.id)] || d.id); return E.toText(b ? { ...d, name: b.name, season: d.season || b.season } : d); }).join('\n\n')); }
+  return carried.get(k);
+};
+const menus = () => {
+  const base = shipped(), used = new Set(Object.values(base).map(b => b.was)), all = {};
+  for (const [id, b] of Object.entries(base)) { const e = mineOf(id, b), old = e && e === S.menus[b.was] && e.text !== b.text; all[id] = e ? { ...b, text: old ? carry(id, e.text) : e.text, gone: e.gone, own: e.text !== b.text } : b; }
+  for (const [id, m] of Object.entries(S.menus)) if (!base[id] && !used.has(id) && !/^(fall|winter|spring|summer|feb|menu|early|brunch|h)\d*[a-d]?s?$/.test(id)) all[id] = { ...m, own: true };
+  return Object.keys(all).filter(id => !all[id].gone).map(id => { const m = all[id]; return { id, name: m.name, year: m.year || 0, classic: !!m.classic, printed: !!m.printed, book: !!m.book, house: !!m.house, newest: !!m.newest, own: !!m.own, shipped: !!base[id], text: m.text, drinks: fitted(id, parsed(id, m)) }; }).sort((a, b) => (a.book - b.book) || (a.classic - b.classic) || b.year - a.year);
+};
+// The list you added and made current, if there is one.
+const current = () => menus().find(x => x.id === S.current && !x.shipped) || null;
 let cat = null, sig = '';
-const catalogue = () => { const s = JSON.stringify([sizing(), keys().map(l => S.open[l.id].token), S.current, S.mine, Object.keys(S.menus).map(k => [k, S.menus[k].at])]); if (!cat || s !== sig) { sig = s; cat = C.catalogue(menus(), current().id, S.mine); } return cat; };
+const catalogue = () => { const s = JSON.stringify([sizing(), keys().map(l => S.open[l.id].token), S.current, S.mine, Object.keys(S.menus).map(k => [k, S.menus[k].at])]); if (!cat || s !== sig) { sig = s; cat = C.catalogue(menus(), (current() || {}).id, S.mine); } return cat; };
 window.STORE = { get S() { return S; }, save, touch, acct, connect, onAccount: f => listeners.push(f), get canSave() { return canSave; }, count, day, menus, shipped, LOCKED, unlock, recheck, isOpen: id => !!S.open[id], current, catalogue, local, sizeOf,
   pref(o) { Object.assign(S, o); S.prefAt = Date.now(); touch('prefs'); }, setting(o) { Object.assign(S.set, o); S.prefAt = Date.now(); touch('prefs'); },
   card(id, m) { S.mem[id] = m; touch('mem-' + id.split('|')[0]); }, unCard(id) { delete S.mem[id]; touch('mem-' + id.split('|')[0]); },
   missed(key, facts) { const m = S.miss[key] || (S.miss[key] = {}); for (const [f, ok] of facts) { const a = m[f] || (m[f] = [0, 0]); a[1]++; if (!ok) a[0]++; } S.memAt[key] = Date.now(); touch('mem-' + key); },
+  undo(id) { for (const k of [id, (shipped()[id] || {}).was]) if (k && S.menus[k]) { S.menus[k] = { ...shipped()[id], at: Date.now() }; touch('menu-' + k); } },
   menu(id, m) { S.menus[id] = { ...m, at: Date.now() }; touch('menu-' + id); }, _merge: merge };
 })();
