@@ -23,7 +23,7 @@ const SPIRITS = [
   ['cognac', 'Cognac', 'dark', 'grape, dried apricot and warm oak', 'orchard3 stone3 citrus2 warm2 nut2 chocolate2 vanilla2 berry2 honey2 coffee2 cream2 floral1 tea1 amaro1'],
   ['apple', 'Apple and pear brandy', 'dark', 'baked orchard fruit and spice', 'orchard3 warm3 honey3 nut2 pomegranate2 amaro2 ginger2 citrus1 herb1 vanilla1'],
   ['mezcal', 'Mezcal', 'smoky', 'wood smoke, roasted agave and salt', 'smoke3 hot3 tropical3 orangebitter3 amaro2 chocolate2 citrus2 pomegranate2 herb2 honey2 savory2 berry1 coffee1 stone1 ginger1'],
-  ['other', 'Something lighter', 'low', 'wine, vermouth and liqueur, so less alcohol', 'orangebitter3 citrus3 floral2 stone2 berry2 herb2 amaro2 orchard2 tropical1 nut1 tea1 mint1'],
+  ['other', 'Lower alcohol', 'low', 'one drink’s worth of alcohol, or less', 'orangebitter3 citrus3 floral2 stone2 berry2 herb2 amaro2 orchard2 tropical1 nut1 tea1 mint1'],
   ['zero', 'No alcohol', 'low', 'juice, tea and fresh things', 'citrus3 ginger3 mint3 berry3 tropical3 pomegranate2 floral2 tea2 cucumber2 orchard2 herb2 warm1 hot1 nut1'],
 ];
 const SP = Object.fromEntries(SPIRITS.map(([k, name, side, brings, c]) => [k, { k, name, side, brings, carry: Object.fromEntries(c.split(' ').map(s => [s.slice(0, -1), +s.slice(-1)])) }]));
@@ -97,6 +97,7 @@ function learn(cs) {
 // ---- the builds ----
 const loud = i => /^(allspice|cr[eè]me de menthe|fernet|absinthe)/i.test(i.name), wet = i => i.shelf === 'liqueurs' && !i.bitter && !loud(i), dessert = i => /coffee|cacao|chocolate|frangelico|amaretto|pistachio|baileys|banana|licor 43|vanilla|caramel/i.test(i.name) && i.shelf === 'liqueurs';
 const syr = i => i.shelf === 'syrups', plain = i => /^(simple|agave|demerara|honey|maple)/i.test(i.name), sharp = i => i.shelf === 'juices' && i.acid === 1, bitts = i => i.shelf === 'bitters' && /bitters/i.test(i.name), leaf = i => /^(mint|basil|rosemary|thyme|cucumber|jalape|raspberries|blackberries|strawberries|cilantro)/i.test(i.name) && i.shelf === 'extras', amari = i => i.shelf === 'liqueurs' && i.bitter >= .35 && i.proof > 0 && !loud(i), soft = i => i.shelf === 'liqueurs' && i.bitter >= .35 && !i.proof, tea = i => /\btea\b|earl grey|rooibos|matcha/i.test(i.name) && i.shelf !== 'syrups' && i.shelf !== 'spirits', creamed = i => /^(heavy cream|cream|half|coconut cream|whipped cream)/i.test(i.name), salty = i => /^(saline|nori)/i.test(i.name);
+const milky = i => /irish cream|baileys|rumchata|caramel cream/i.test(i.name); // splits in citrus and clouds a stirred drink
 const wine = i => i.shelf === 'wine' && /vermouth|lillet|sherry|port|madeira|punt e mes/i.test(i.name) && !/ximénez/i.test(i.name), dry = i => /dry vermouth|lillet|sherry|bianco/i.test(i.name) && wine(i), dark = s => SP[s].side === 'dark';
 const juice = i => i.shelf === 'juices' && i.acid < 1, fizz = i => i.shelf === 'bubbles' && i.proof === 0 && !/cherry soda|\bna\b/i.test(i.name), bubbly = i => i.shelf === 'bubbles' && i.proof > .06 && !/cider/i.test(i.name), spiritual = s => !['other', 'zero'].includes(s);
 // slot: [job, ounces, which bottles, may be left out]
@@ -162,7 +163,7 @@ function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), 
     let acid = null; if (B.sour) { acid = pool.filter(sharp).map(i => [i, (/lime/i.test(i.name) ? LIME.includes(s) ? 1 : ['gin', 'vodka', 'pisco', 'zero', 'other'].includes(s) ? .6 : .1 : /lemon/i.test(i.name) ? LIME.includes(s) ? .3 : 1 : .2 + .8 * (a.groups.includes('citrus') || a.notes.includes('citrus'))) + R() * .25]).sort((p, q) => q[1] - p[1])[0]; if (!acid) continue; }
     let paths = [[]]; let dead = false; const p4 = B.slots.length > 4 ? 3 : 4;
     for (const [role, amt, ok, free] of B.slots) {
-      const top = pool.filter(i => i !== base && ok(i)).map(i => [i, fit(s, i, role)]).sort((p, q) => q[1] - p[1]).slice(0, role === 'mod' || role === 'sweet' ? 6 : role === 'top' ? 2 : p4);
+      const top = pool.filter(i => i !== base && ok(i) && !(milky(i) && (B.shape !== 'creamy' || B.sour))).map(i => [i, fit(s, i, role)]).sort((p, q) => q[1] - p[1]).slice(0, role === 'mod' || role === 'sweet' ? 6 : role === 'top' ? 2 : p4);
       if (!top.length && !free) { dead = true; break; } const next = []; for (const p of paths) { if (free) next.push(p); for (const [i, v] of top) if (!p.some(q => q.i.id === i.id)) next.push([...p, { role, amt, i, v }]); } paths = next;
     }
     if (dead) continue;
@@ -190,7 +191,8 @@ function settle(o, a, rules, lib) {
   const kind = B.shape, d = { name: '?', lines: L, glass: B.glass || (kind === 'tall' ? 'Collins' : kind === 'stirred' ? 'Rocks' : LIME.slice(0, 3).includes(s) && kind === 'shaken' ? 'Rocks' : 'Coupe'), garnish: '', zero: s === 'zero', method: kind === 'tall' && !acid ? 'Build in the glass' : kind === 'stirred' ? 'Stir and strain' : p.some(q => leaf(q.i)) ? 'Muddle, shake and double strain' : 'Shake and strain' };
   d.ice = B.ice || (d.glass === 'Collins' || d.glass === 'Wine' ? 'Cubes' : d.glass === 'Rocks' ? kind === 'stirred' ? 'Big rock' : 'Cubes' : 'None');
   // What each line may be poured at. The first is the starting point, the rest cost a little.
-  const may = L.map((l, i) => { const role = roles[i]; if (B.even || l.unit !== 'oz') return [l.amount];
+  const less = l => [l.amount, l.amount - .25, l.amount - .5, l.amount - .75, l.amount - 1].filter(n => n >= .5); // under a limit, the alcohol comes down first
+  const may = L.map((l, i) => { const role = roles[i]; if (B.even || l.unit !== 'oz') return [l.amount]; if (rules.light && ['base', 'bitter', 'wine', 'wine2'].includes(role)) return less(l);
     if (role === 'sweet') return kind === 'stirred' ? [.25, .5, 0] : kind === 'creamy' ? [.25, .5, 0, .75] : ['Daiquiri', 'Collins', 'Averna Sour'].includes(B.id) ? [.5, .75, 1] : [0, .25, .5, .75];
     if (role === 'mod') return kind === 'stirred' ? [.25, 'spoon', .5] : kind === 'creamy' ? [l.amount, .5, .25, 1] : kind === 'tall' ? [l.amount, .25, 'spoon', .75] : [...new Set([l.amount, Math.max(.25, l.amount - .25)])];
     if (role === 'mod2') return [l.amount, .25, .75];
