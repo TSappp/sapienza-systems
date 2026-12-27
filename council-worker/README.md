@@ -21,3 +21,11 @@ The model receives the question, chosen notes and abstracts, previous answer and
 - Ask about a research design, attach a selected abstract and check every numbered reference.
 - Inspect which answer won and why. Challenge it with a binding new fact, then direct a question to one speaker.
 - Save, reload, resume and download. Confirm /council?episode=humility still plays and the home site opens.
+
+## Optional GPT-5.2 consultations
+
+The production form defaults to **Best available**. Choosing **GPT-OSS only** bypasses the gateway. Requests from older clients use the standard route. Automatic panel selection and guest lookup always use the Worker. The Next route uses the deployment's own OIDC token with the Vercel AI Gateway REST API. It never accepts a client model ID, key or provider URL. Both transports share the same case schema, prompts, stopping rules and output checks. A new Vercel grant may require a single initial request. The initial check contains only a fixed readiness question. Access, capacity and balance failures fall back to the existing Worker. Explicit safety refusals stop instead. A mid-round fallback clears the earlier partial response. Only the completed round gets a model label.
+
+Keep the team on free AI Gateway credits with auto top-up off. The balance endpoint reports amount and lifetime spend, not funding source. The application skips balances above $5, active Token Pass balances, invalid responses and amounts below $0.25 after first use. It limits rounds to 16 completions of at most 2,300 tokens each. These checks are not a shared spending ledger. If switching the team to paid billing, disable this route first. For local testing without a project token the standard Worker is selected automatically.
+
+Run the paired cases in scripts/council-compare.mjs with Node, passing the public origin and either standard or enhanced. Optional case IDs follow. Each case makes a real public request. Use synthetic questions only. The script stops enhanced testing on fallback and records the actual engine. Grade the final answers against the same constraints and examples before reading the model scores. Compare completed pairs only. Do not interpret the in-app revision score as a model benchmark.

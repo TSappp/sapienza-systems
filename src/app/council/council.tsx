@@ -114,6 +114,7 @@ export default function Council() {
       if (previous && !prompt)
         round = { ...round, prompt: "Test the previous answer against a new objection." };
       const data = {
+        mode: s.mode ?? "enhanced",
         question: s.question,
         ids: round.ids,
         guest: s.guest,
@@ -124,6 +125,8 @@ export default function Council() {
         history: history(rounds),
       };
       const res = await post("", data, ctl.signal);
+      if (res.headers.get("X-Council-Engine") === "gpt-oss")
+        round = { ...round, engine: "gpt-oss" };
       const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
       while (true) {
@@ -134,6 +137,8 @@ export default function Council() {
         for (const line of lines) {
           if (!line) continue;
           const evt = JSON.parse(line);
+          if (evt.restart) round = { ids: round.ids, views: [], edges: [], prompt: round.prompt };
+          if (evt.engine) round = { ...round, engine: evt.engine };
           if (evt.error) throw new Error(evt.error);
           if (evt.readings) round = { ...round, readings: evt.readings };
           if (evt.view) round = { ...round, views: [...round.views, evt.view] };
@@ -295,6 +300,25 @@ export default function Council() {
                 <Transcript r={partial} person={person} />
               </details>
             )}
+            <div className="inference">
+              <label>
+                <select
+                  aria-label="Consultation model"
+                  value={s.mode ?? "enhanced"}
+                  onChange={(e) =>
+                    set({ ...s, mode: e.target.value === "standard" ? "standard" : "enhanced" })
+                  }
+                >
+                  <option value="enhanced">Best available</option>
+                  <option value="standard">GPT-OSS only</option>
+                </select>
+              </label>
+              <span>
+                {s.mode === "standard"
+                  ? "Uses the standard Council models."
+                  : "Uses GPT-5.2 when available, otherwise GPT-OSS."}
+              </span>
+            </div>
             <small className="fine">
               AI interpretations · Leave out sensitive details.{" "}
               <button onClick={() => open("method")}>How it works</button>
@@ -500,11 +524,13 @@ function Method() {
       </p>
       <h3>Your evidence and memory</h3>
       <p>
-        Your question, notes, selected abstracts and recent discussion go through Vercel to OpenAI’s
-        GPT-OSS 120B and 20B models running on Cloudflare Workers AI. The latest answer and recent
-        exchanges travel into the next round. We don’t train a model on your feedback. Saving is
-        optional and uses local browser storage. Searches send the terms to academic indexes or
-        Wikipedia.
+        Best available tries OpenAI’s GPT-5.2 through Vercel AI Gateway while shared credits are
+        available. If it cannot complete a round, GPT-OSS on Cloudflare Workers AI can restart it.
+        GPT-OSS only keeps consultations on Cloudflare’s 120B and 20B models. Panel selection and
+        guest profiles always use Cloudflare. Your question, notes, selected abstracts and recent
+        discussion go to the services used. The latest answer and recent exchanges travel into the
+        next round. We don’t train a model on your feedback. Saving is optional and uses local
+        browser storage. Searches send the terms to academic indexes or Wikipedia.
       </p>
       <p>
         These are speculative AI interpretations. Check important claims against original sources.
@@ -528,7 +554,10 @@ function Outcome({ r }: { r: Round }) {
             exchanges completed.
           </small>
         )}
-        <b className="mini">{r.ids.length === 1 ? "The reply" : "The Council’s answer"}</b>
+        <b className="mini">
+          {r.ids.length === 1 ? "The reply" : "The Council’s answer"}
+          {r.engine && " · " + (r.engine === "gpt-5.2" ? "GPT-5.2" : "GPT-OSS")}
+        </b>
         {withhold ? (
           <>
             <h2>No recommendation cleared review.</h2>
