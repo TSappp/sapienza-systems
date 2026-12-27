@@ -188,6 +188,7 @@ Garnish: Apple Slice
 From: Drinks Ireland | https://www.ibec.ie/drinksireland/-/media/documents/drinks-ireland-new-website/irish-whiskey/irish-whiskey-cocktail-booklet.pdf
 
 # Après Ski
+Season: winter, spring
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -376,6 +377,7 @@ add Egg White
 From: Drinks Ireland | https://www.ibec.ie/drinksireland/-/media/documents/drinks-ireland-new-website/irish-whiskey/irish-whiskey-cocktail-booklet.pdf
 
 # Bosc Word
+Season: fall, winter
 Glass: Coupe
 Ice: None
 Method: Shake and strain
@@ -565,6 +567,7 @@ Garnish: Orange Twist
 From: St-Germain | https://www.stgermainliqueur.com/us/en/cocktails/traditional-elderfashioned/
 
 # Elderflower Gin & Tonic
+Base: Gin
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -575,6 +578,7 @@ Garnish: Lime Wedge, Rosemary Sprig
 From: St-Germain | https://www.stgermainliqueur.com/us/en/cocktails/st-germain-gin-and-tonic/
 
 # Fernandito
+Season: fall, summer
 Glass: Rocks
 Ice: Cubes
 Method: Build in the glass
@@ -968,6 +972,7 @@ Method: Shake and strain
 From: Haus Alpenz, David Embury | https://alpenz.com/recipe-G2mUOQsZth.html
 
 # Kill-Devil
+Season: fall, winter
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -1090,6 +1095,7 @@ Garnish: Mint Sprig, Pear Fan
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/not-far-from-a-tree
 
 # Old Flame
+Season: fall, winter
 Glass: Martini
 Ice: None
 Method: Shake and strain
@@ -1185,7 +1191,7 @@ Method: Build in the glass
 Garnish: Lemon Twist
 From: Haus Alpenz | https://alpenz.com/recipe-hopa8fG78j.html
 
-# Pear Martini
+# Pear Brandy Martini
 Glass: Martini
 Ice: None
 Method: Stir and strain
@@ -1327,6 +1333,7 @@ Method: Shake and strain
 From: Bar Assistant, Mark Smith | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/shaft
 
 # Sherry Cobbler
+Season: fall, summer
 Glass: Mug
 Ice: Crushed
 Method: Shake and strain
@@ -1338,6 +1345,7 @@ Garnish: Berries, Orange Slice, Lemon Wheel
 From: International Bartenders Association | https://iba-world.com/iba-cocktail/sherry-cobbler/
 
 # Shift Drink
+Season: fall, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -1357,6 +1365,7 @@ Garnish: Orange Twist
 From: Haus Alpenz, after Mike Fleming, Westbridge, Cambridge | https://alpenz.com/recipe-atppajJPus.html
 
 # SmokeRoni
+Season: fall, winter
 Glass: Rocks
 Ice: Big rock
 Method: Stir and strain
@@ -1456,6 +1465,7 @@ Garnish: Dried Orange, Cherry
 From: Bar Assistant | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/the-mean-fiddler
 
 # The Real Deal
+Season: fall, spring
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -1632,6 +1642,7 @@ Remember: From Valencia, Spain, 1959.
 From: our own measures, not tasted yet
 
 # Alabama Slammer
+Season: fall, summer
 Glass: Collins
 Ice: Cubes
 Method: Shake and strain
@@ -1963,6 +1974,7 @@ Garnish: Orange Slice
 From: our own measures, not tasted yet
 
 # Coquito
+Season: winter
 Glass: Rocks
 Ice: None
 Method: Shake and strain
@@ -2010,6 +2022,7 @@ Garnish: Cucumber Slice
 From: our own measures, not tasted yet
 
 # Cynar Spritz
+Season: fall, spring, summer
 Glass: Wine
 Ice: Cubes
 Method: Build in the glass
@@ -2077,6 +2090,7 @@ Remember: After a 1940s Trader Vic drink.
 From: our own measures, not tasted yet
 
 # Espresso Tonic (zero proof)
+Season: spring, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -2087,6 +2101,7 @@ Remember: From Sweden.
 From: our own measures, not tasted yet
 
 # Fernet and Coke
+Season: fall, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -2767,6 +2782,7 @@ Remember: From Andalusia, Spain.
 From: our own measures, not tasted yet
 
 # Red Sangria
+Season: fall, summer
 Glass: Wine
 Ice: Cubes
 Method: Build in the glass
@@ -3056,6 +3072,7 @@ Remember: From Martinique.
 From: our own measures, not tasted yet
 
 # Tinto de Verano
+Season: summer
 Glass: Wine
 Ice: Cubes
 Method: Build in the glass
@@ -3354,6 +3371,7 @@ Method: Shake and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Apple Pie
+Season: fall, winter
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -3473,6 +3491,7 @@ Method: Shake and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Bermuda Highball
+Season: spring, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -3502,6 +3521,7 @@ Garnish: Sugar Rim
 From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Blackberry Flip
+Season: fall, winter
 Glass: Coupe
 Ice: None
 Method: Shake and strain
@@ -3701,6 +3721,7 @@ top Soda Water
 From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Chrysanthemum
+Season: fall, winter
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -4064,6 +4085,7 @@ Method: Stir and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Grand Royal Fizz
+Season: spring, summer
 Glass: Collins
 Ice: None
 Method: Shake and strain
@@ -4240,6 +4262,7 @@ top Soda Water
 From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # Khatura Cooler
+Season: spring, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -4328,6 +4351,7 @@ Method: Shake and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Magnolia Blossom
+Season: winter, spring
 Glass: Coupe
 Ice: None
 Method: Shake and strain
@@ -4419,6 +4443,7 @@ Method: Shake and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Mint Cooler
+Season: spring, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
@@ -4480,6 +4505,7 @@ Garnish: Orange Twist
 From: Jacques Straub’s Manual of Mixed Drinks, 1913 | https://archive.org/details/corrected-ocr-1913-straub-manual-of-mixed-drinks
 
 # New Orleans Gin Fizz
+Season: spring, summer
 Glass: Collins
 Ice: None
 Method: Shake and double strain
@@ -4531,6 +4557,7 @@ Method: Stir and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Orange Bloom
+Season: winter, spring
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -4720,6 +4747,7 @@ Method: Stir and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Remus Fizz
+Season: spring, summer
 Glass: Collins
 Ice: None
 Method: Shake and strain
@@ -4912,6 +4940,7 @@ top Ginger Beer
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Shamrock
+Season: winter, spring
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -5037,6 +5066,7 @@ add Egg White
 From: Hugo Ensslin’s Recipes for Mixed Drinks, 1917 | https://archive.org/details/corrected-ocr-1917-ensslin-recipes-for-mixed-drinks
 
 # Stanley
+Season: spring, summer
 Glass: Coupe
 Ice: None
 Method: Shake and strain
@@ -5102,6 +5132,7 @@ Method: Stir and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # Three Miller
+Season: fall, winter
 Glass: Coupe
 Ice: None
 Method: Stir and strain
@@ -5239,6 +5270,7 @@ Method: Stir and strain
 From: The Savoy Cocktail Book, 1930 | https://archive.org/details/corrected-ocr-1930-craddock-savoy-cocktail-book
 
 # White Horse Cooler
+Season: fall, summer
 Glass: Collins
 Ice: Cubes
 Method: Build in the glass
