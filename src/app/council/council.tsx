@@ -10,6 +10,15 @@ import {
 } from "@/lib/council/types";
 import { Face, Picker, Library, Modal, Seal, Sources } from "./library";
 import { examples, fail, post, blank, brief, history } from "./utils";
+import { personalize, preferencesKey } from "@/lib/council/preferences.mjs";
+function context(rounds: Round[]) {
+  const facts = history(rounds);
+  try {
+    return personalize(facts, JSON.parse(localStorage.getItem(preferencesKey) || "[]"));
+  } catch {
+    return facts;
+  }
+}
 
 const phases: Record<string, string> = {
   repair: "Reworking a weakness the reviewer found",
@@ -114,6 +123,7 @@ export default function Council() {
       if (previous && !prompt)
         round = { ...round, prompt: "Test the previous answer against a new objection." };
       const data = {
+        mode: s.mode ?? "standard",
         question: s.question,
         ids: round.ids,
         guest: s.guest,
@@ -121,9 +131,11 @@ export default function Council() {
         papers: s.papers,
         prompt,
         previous,
-        history: history(rounds),
+        history: context(rounds),
       };
       const res = await post("", data, ctl.signal);
+      if (res.headers.get("X-Council-Engine") === "gpt-oss")
+        round = { ...round, engine: "gpt-oss" };
       const reader = res.body!.pipeThrough(new TextDecoderStream()).getReader();
       let buffer = "";
       while (true) {
@@ -134,6 +146,8 @@ export default function Council() {
         for (const line of lines) {
           if (!line) continue;
           const evt = JSON.parse(line);
+          if (evt.restart) round = { ids: round.ids, views: [], edges: [], prompt: round.prompt };
+          if (evt.engine) round = { ...round, engine: evt.engine };
           if (evt.error) throw new Error(evt.error);
           if (evt.readings) round = { ...round, readings: evt.readings };
           if (evt.view) round = { ...round, views: [...round.views, evt.view] };
@@ -295,9 +309,30 @@ export default function Council() {
                 <Transcript r={partial} person={person} />
               </details>
             )}
+            <div className="inference">
+              <label>
+                <select
+                  aria-label="Consultation model"
+                  value={s.mode ?? "standard"}
+                  onChange={(e) =>
+                    set({ ...s, mode: e.target.value === "standard" ? "standard" : "enhanced" })
+                  }
+                >
+                  <option value="standard">Standard · GPT-OSS</option>
+                  <option value="enhanced">Premium · Claude Opus 5.6</option>
+                </select>
+              </label>
+              <span>
+                {s.mode === "enhanced"
+                  ? "Uses shared credits when available. GPT-OSS is the backup."
+                  : "Uses the free Council models."}
+              </span>
+            </div>
             <small className="fine">
               AI interpretations · Leave out sensitive details.{" "}
               <button onClick={() => open("method")}>How it works</button>
+              {" · "}
+              <a href="/council/blind">Compare answers blind</a>
             </small>
             <div className="eyebrow">
               <span>Or start with a question</span>
@@ -500,11 +535,14 @@ function Method() {
       </p>
       <h3>Your evidence and memory</h3>
       <p>
-        Your question, notes, selected abstracts and recent discussion go through Vercel to OpenAI’s
-        GPT-OSS 120B and 20B models running on Cloudflare Workers AI. The latest answer and recent
-        exchanges travel into the next round. We don’t train a model on your feedback. Saving is
-        optional and uses local browser storage. Searches send the terms to academic indexes or
-        Wikipedia.
+        Premium tries Anthropic’s Claude Opus 5.6 through Vercel AI Gateway while shared credits are
+        available. If it cannot complete a round, GPT-OSS on Cloudflare Workers AI can restart it.
+        Standard runs consultations on Cloudflare’s 120B and 20B models. Panel selection and guest
+        profiles always use Cloudflare. Your question, notes, selected abstracts and recent
+        discussion go to the services used. The latest answer and recent exchanges travel into the
+        next round. We don’t train a model on your feedback. If you apply your blind review
+        preferences, subsequent rounds include a short style request. Saving is optional and uses
+        local browser storage. Searches send the terms to academic indexes or Wikipedia.
       </p>
       <p>
         These are speculative AI interpretations. Check important claims against original sources.
@@ -528,7 +566,10 @@ function Outcome({ r }: { r: Round }) {
             exchanges completed.
           </small>
         )}
-        <b className="mini">{r.ids.length === 1 ? "The reply" : "The Council’s answer"}</b>
+        <b className="mini">
+          {r.ids.length === 1 ? "The reply" : "The Council’s answer"}
+          {r.engine && " · " + (r.engine === "claude-opus-5.6" ? "Claude Opus 5.6" : "GPT-OSS")}
+        </b>
         {withhold ? (
           <>
             <h2>No recommendation cleared review.</h2>

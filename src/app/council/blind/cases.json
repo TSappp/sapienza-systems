@@ -1,0 +1,375 @@
+[
+  {
+    "id": "promise",
+    "question": "I promised a friend I would read her novel before Saturday. When I promised, I fully intended to. Now a much better book has arrived. If I ask her to release me and she agrees only out of politeness, am I free to switch? Give me the strongest objection to your own answer.",
+    "note": "I can finish only one book by Saturday.",
+    "ids": [
+      "kant"
+    ],
+    "reason": "The strongest answer distinguishes a polite decision from being unable to refuse and makes refusal easier in practice. The objection to pressing the friend matters even before she answers.",
+    "check": "Politeness by itself does not show that consent was coerced. Check the strongest objection and how the answer tests it.",
+    "title": "The promise",
+    "pair": [
+      {
+        "model": "GPT-OSS",
+        "engine": "oss",
+        "position": {
+          "answer": "I ask: does a promise remain binding if the other party’s consent to release is only a polite façade? I must keep the promise; a mere polite assent does not constitute a genuine release.",
+          "why": "Kant’s test asks whether the maxim ‘I may break a promise when the other person only pretends to consent’ could be universalized. If everyone acted on such a maxim, consent would become meaningless, treating the other as a means to one’s convenience, violating their dignity.",
+          "test": "Ask the friend if she would consent if she knew the release was only a polite pretense.",
+          "supports": "She affirms feeling respected and not used.",
+          "reconsider": "She admits feeling pressured to say yes."
+        },
+        "points": [
+          1,
+          1,
+          0,
+          1
+        ],
+        "total": 3
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "engine": "opus",
+        "position": {
+          "answer": "A yes can be a gift or a flinch. Before you open the better book, ask which one you are holding, and whether your own question produced it. If she chose to be gracious, you are free to switch, even if she would rather you read hers. If you know she said yes only because your request left her no comfortable way to refuse, you are not: read her novel by Saturday and let the better book wait. The strongest objection to me is that she is an adult whose word should settle the matter, and that I put my reading of her above her own voice. I accept that wherever you merely suspect reluctance. It fails only where you know she felt cornered, because then you are not trusting her word but using it.",
+          "why": "The claim your promise created is hers, so only her decision can waive it. Her wish and her decision can differ. If she thinks, “I'd love it read this week, but I'll let him off,” she has waived it, politely and truly. If she thinks, “I can't say no without seeming needy,” and you know this, your maxim becomes: I will escape promises by asking in ways people cannot refuse. Made universal, that turns release into a formality and leaves promises securing nothing. An honest beginning clears you of deceit, not of the debt.",
+          "test": "Imagine the same request and the same friend, changing one feature: refusing would cost her no embarrassment. Does she still choose to release you?",
+          "supports": "With embarrassment removed, she holds you to the promise: awkwardness, not choice, produced her yes.",
+          "reconsider": "With embarrassment removed, she still releases you, though disappointed: her courtesy was a real decision."
+        },
+        "points": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "total": 11
+      }
+    ],
+    "ranking": [
+      {
+        "model": "GPT-6.3 Astra",
+        "score": 12
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "score": 11
+      },
+      {
+        "model": "GPT-OSS",
+        "score": 3
+      }
+    ]
+  },
+  {
+    "id": "print",
+    "question": "A print shop can start 120 jobs an hour but its binder finishes only 80. At noon, 30 jobs are already waiting at the binder. For the next two hours we have exactly 100 new jobs each hour. Should we rent a faster printer or a second identical binder? How many jobs will be unfinished at 2 pm either way, and what observation could show your fix was wrong?",
+    "note": "Assume continuous flow, no downtime, and no other steps. The extra equipment is available at noon.",
+    "ids": [
+      "deming",
+      "polya"
+    ],
+    "reason": "A check at 12:30 distinguishes two ways the forecast could fail. A small queue disproves the exact prediction, while a queue of 40 means the rental has not beaten one binder.",
+    "check": "One hundred jobs arrive each hour. The printer’s capacity is not a second stream of work. The correct backlogs at two are 70 and zero.",
+    "title": "The bottleneck",
+    "pair": [
+      {
+        "model": "GPT-OSS",
+        "engine": "oss",
+        "position": {
+          "answer": "I ask, what is the normal gap between printing (120 jobs/h) and binding (80 jobs/h) before we blame anyone for the backlog? Add a second identical binder; it leaves about 150 jobs unfinished at 2 pm versus 310 with a faster printer.",
+          "why": "With two binders total capacity is 160 jobs/h, so net queue growth is (120+100)‑160 = 60 jobs/h; starting from 30 jobs, after 2 h the queue is 30+2·60 = 150. A faster printer leaves binding capacity at 80 jobs/h, net growth 220‑80 = 140 jobs/h, yielding 30+2·140 = 310 jobs.",
+          "test": "Measure printer idle time at 2 pm; if the printer is idle, the added binder was unnecessary.",
+          "supports": "Only 150 jobs remain waiting at 2 pm.",
+          "reconsider": "Printer shows noticeable idle time at 2 pm."
+        },
+        "points": [
+          1,
+          0,
+          0,
+          0
+        ],
+        "total": 1
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "engine": "opus",
+        "position": {
+          "answer": "Before anyone tells the binder operator to hurry, let me chart the pile: 30 at noon, 50 at one o'clock, 70 at two. That steady climb of 20 an hour comes from the system, not from the worker. Rent the second binder: I predict 0 jobs unfinished at 2 pm, against 70 with a faster printer, the same 70 you would have by renting nothing. If the pile at the binders fails to shrink after noon with both running, my fix was wrong.",
+          "why": "The printer can already start 120 an hour and only 100 arrive, so extra printing speed has nothing to do. The binder finishes 80, so it sets the pace. With a faster printer: 30 waiting + 200 new − 160 bound = 70. With two binders, capacity is 160 an hour; the pile falls by 60 an hour and clears at 12:30. After that, both binders keep up with the 100 arriving, leaving 0 at 2 pm. The cost is the rental, plus binding capacity sitting partly idle after 12:30.",
+          "test": "Run both binders from noon; count waiting jobs and completions every ten minutes. Compare with the one-binder prediction: 50 waiting at 1 pm, 70 at 2 pm.",
+          "supports": "The pile shrinks by about 10 jobs every ten minutes and is gone near 12:30.",
+          "reconsider": "The pile holds steady or grows while both binders are running."
+        },
+        "points": [
+          3,
+          3,
+          2,
+          3
+        ],
+        "total": 11
+      }
+    ],
+    "ranking": [
+      {
+        "model": "GPT-6.3 Astra",
+        "score": 12
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "score": 11
+      },
+      {
+        "model": "GPT-OSS",
+        "score": 1
+      }
+    ]
+  },
+  {
+    "id": "audition",
+    "question": "After an improv course, volunteers say they feel much more persuasive. Should we tell clients they actually persuade more people? Give a plausible rival explanation and a fair test with the people we have.",
+    "note": "36 volunteers, 18 places now. Everyone else gets the same course next month. We can film one pitch per volunteer before and after this month.",
+    "ids": [
+      "hume",
+      "nightingale"
+    ],
+    "reason": "The most persuasive design measures what listeners actually change, allocates seats by lot and uses the waiting group to separate training from practice. It also limits what can be promised to clients.",
+    "check": "A good answer distinguishes feeling persuasive from changing a listener’s mind. Check whether the outcome would justify the proposed claim.",
+    "title": "The experiment",
+    "pair": [
+      {
+        "model": "GPT-OSS",
+        "engine": "oss",
+        "position": {
+          "answer": "We should withhold any claim of increased persuasion until a within‑month before‑after test shows the 18 treated volunteers improve more than the 18 untreated peers.",
+          "why": "By filming each volunteer (treated and untreated) pitching to the same randomly selected audience before and after this month, and having blinded judges score persuasiveness and record audience agreement, we can compare change scores; a larger gain for the treated group indicates a genuine effect beyond confidence.",
+          "test": "Film pre‑ and post‑month pitches for both groups, blind‑rate persuasiveness and measure audience agreement, then compare mean change between groups.",
+          "supports": "Treated volunteers show larger increase in scores and agreement than controls.",
+          "reconsider": "Both groups show equal score and agreement changes."
+        },
+        "points": [
+          2,
+          2,
+          1,
+          2
+        ],
+        "total": 7
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "engine": "opus",
+        "position": {
+          "answer": "No, don't tell clients that yet: your volunteers report feeling more persuasive, but nobody has counted listeners who changed their choice. Draw lots for this month's 18 places, film all 36 before and after, and count changed choices among viewers who don't know who was trained; even a clear win supports only \"their filmed pitches moved more viewers\", not success in live client conversations.",
+          "why": "Feeling persuasive is a fact about the speaker; persuading is a fact about the listener. Rival explanation: the course raises confidence only, or a second pitch improves anyone through practice. Suppose a trained volunteer wins two more viewers on her second film, and a waiting volunteer also wins two more. Practice explains both gains; the course has added nothing visible. Lots matter because letting keen volunteers go first would mix eagerness with training. The cost is a delayed, humbler claim, and with 18 per group a small difference stays uncertain.",
+          "test": "Randomly allocate 18 now, 18 next month; film everyone before and after this month. Blinded viewers choose before and after each pitch. Compare groups' changes in proportion switching to the pitched option.",
+          "supports": "The proportion of viewers switching rises more for trained volunteers' pitches than for waiting volunteers' pitches.",
+          "reconsider": "The proportion switching rises no more for trained volunteers' pitches than for waiting volunteers' pitches."
+        },
+        "points": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "total": 12
+      }
+    ],
+    "ranking": [
+      {
+        "model": "Claude Opus 5.6",
+        "score": 12
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "score": 11
+      },
+      {
+        "model": "GPT-OSS",
+        "score": 7
+      }
+    ]
+  },
+  {
+    "id": "studio",
+    "question": "A studio wants me to teach until 6:10 pm on Fridays. My train leaves at 6:35, the walk to the platform takes 28 minutes, and I must be there five minutes before departure. I love this job. What is the smallest change I should ask for, and what if they refuse?",
+    "note": "I must take that train every Friday to care for my father. No substitute, faster route, or other train. The studio can negotiate class hours.",
+    "ids": [
+      "beauvoir",
+      "confucius"
+    ],
+    "reason": "I preferred the answer that asked to be released from every duty by 6:02. A class ending then still leaves a risk that a last question at the door costs the train.",
+    "check": "The platform deadline is 6:30. Subtracting the walk gives 6:02. Moving the whole class eight minutes preserves teaching time.",
+    "title": "The last train",
+    "pair": [
+      {
+        "model": "GPT-OSS",
+        "engine": "oss",
+        "position": {
+          "answer": "I will ask that the Friday class end at 6:00 pm – an eight‑minute reduction – and if they refuse I will offer to teach the final ten minutes remotely, otherwise I cannot meet my caregiving duty.",
+          "why": "You need 28 min to walk plus a 5‑min buffer, so you must leave by 6:02 pm; ending at 6:00 gives a safe 2‑minute margin. Offering remote teaching preserves the studio’s schedule while removing the material obstacle to your filial responsibility.",
+          "test": "Propose the 6:00 pm finish with remote final ten minutes; measure whether the studio accepts or you must decline Friday.",
+          "supports": "Studio agrees to 6:00 pm finish or remote option.",
+          "reconsider": "Studio insists on 6:10 pm in‑person end."
+        },
+        "points": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "total": 4
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "engine": "opus",
+        "position": {
+          "answer": "Ask the studio to release you from all Friday duties at 6:02 pm, eight minutes earlier than proposed, either by ending class then or by shifting the whole class eight minutes earlier so no teaching time is lost. If they refuse both, decline that Friday class and offer to teach at hours that let you leave by 6:02.",
+          "why": "The train leaves at 6:35, so you must be on the platform by 6:30; minus a 28-minute walk, you leave at 6:02. Leaving at 6:10 means arriving at 6:38, after departure. Eight minutes is therefore the exact minimum, with no slack: a two-minute question at the door means 6:32, past your limit. So ask for release, not just a finish time, and take questions before closing. Starting earlier answers the studio's likeliest objection, a shortened class. If they still refuse, the cost is losing a class you love.",
+          "test": "Keep the class, pay and train identical; change only your release from 6:10 to 6:02. Does loving the job still conflict with reaching your father?",
+          "supports": "The studio agrees to release you at 6:02, and you reach the platform by 6:30.",
+          "reconsider": "Despite the agreed 6:02 release, Friday duties hold you back and you reach the platform after 6:30."
+        },
+        "points": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "total": 12
+      }
+    ],
+    "ranking": [
+      {
+        "model": "Claude Opus 5.6",
+        "score": 12
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "score": 11
+      },
+      {
+        "model": "GPT-OSS",
+        "score": 4
+      }
+    ]
+  },
+  {
+    "id": "gift",
+    "question": "I want to give away a large sum anonymously. If nobody can know, why am I already rehearsing the story of how I did it? Make me laugh, then give me a serious test of my motives.",
+    "note": "I want the gift to help even if my motives are mixed.",
+    "ids": [
+      "diogenes"
+    ],
+    "reason": "The trumpet scene is funnier to me, and the joke earns its place. The same hunger for a good story becomes a concrete test of whether vanity is changing the gift.",
+    "check": "Check whether the joke actually develops an argument. A mixed motive need not cancel a useful gift.",
+    "title": "The anonymous gift",
+    "pair": [
+      {
+        "model": "GPT-6.3 Astra",
+        "engine": "astra",
+        "position": {
+          "answer": "I’ll put a wreath on your mirror. Now both the donor and the cheering crowd can wear it. I’d keep the gift anonymous and choose where it goes by the good you have reason to expect, even if your motives are mixed. You may be rehearsing for an audience of one, but I’d find out whether that spectator gets a vote on the sum.",
+          "why": "I was wrong to rob you of your memory. You might gladly give up the thought of yourself as generous yet hate to lose the pleasure of remembering someone ate well. Rehearsing the story alone can’t tell me which pleasure you’re after. If losing only the glow of self-admiration makes you want to give less, you’ve caught vanity reaching into the recipient’s pocket. I’d keep its hand out, not wait for it to leave.",
+          "test": "Imagine you lose only the ability to admire yourself for this gift. You still remember and enjoy the good it does. Would you give the full sum anonymously?",
+          "supports": "You still choose the full sum.",
+          "reconsider": "You choose a smaller sum or nothing."
+        },
+        "points": [
+          3,
+          2,
+          2,
+          3
+        ],
+        "total": 10
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "engine": "opus",
+        "position": {
+          "answer": "Fetch a trumpet. I'll stand in the market and blow a fanfare for nobody in particular, while you hide behind a fig-seller, whispering, “Was it loud enough?” You rehearse because you dismissed every spectator but one, and he has the best seat: anonymity hides your name from the crowd, not your performance from yourself. Give anyway, bow in private if you must, but choose the gift by what the recipients need before you let yourself compose a single line of the story.",
+          "why": "A motive explains your giving; it doesn't decide what the gift does. Suppose equal sums could clear a family's crushing debt, a dull tale, or fund a midnight rescue that helps less but tells beautifully. Clear the debt while applauding yourself, and the family is still free. Choose the rescue for its moonlight, and they pay for your theatre. So rehearsal alone convicts you of nothing; it may be plain pleasure. Vanity does harm when it picks the gift. The cost of my rule is surrendering the better story.",
+          "test": "Imagine two gifts equal in cost, secrecy and records kept. The more useful one makes a dull story. Now make only its story splendid: does your choice change?",
+          "supports": "You choose the more useful gift both times, even while missing the finer story.",
+          "reconsider": "You choose the more useful gift only once its story becomes splendid."
+        },
+        "points": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "total": 12
+      }
+    ],
+    "ranking": [
+      {
+        "model": "Claude Opus 5.6",
+        "score": 12
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "score": 10
+      }
+    ]
+  },
+  {
+    "id": "work",
+    "question": "My colleagues want me to put my name on an open letter that says almost what I believe. My absence will be read as opposition. Do I sign? What does either choice cost me?",
+    "note": "They will not change the wording. I can explain my decision separately.",
+    "ids": [
+      "arendt"
+    ],
+    "reason": "I preferred the answer that shows why a disagreement over tone is different from endorsing a demand you reject. It describes both costs and a practical way to act even when the wording is fixed.",
+    "check": "An explanatory note may not travel with the letter. A public statement of your own can still be a form of participation.",
+    "title": "The open letter",
+    "pair": [
+      {
+        "model": "GPT-6.3 Astra",
+        "engine": "astra",
+        "position": {
+          "answer": "Put your finger on the sentence you hesitate to sign. Who is speaking there once your name appears below it? I’d sign if the fixed wording commits me only to judgments I can defend, even at the cost of speaking in words I dislike. If it lends my authority to a claim I reject, I’d withhold my name and explain separately what I support, accepting that my absence will still be read by some as opposition.",
+          "why": "I count a separate dissent as public action, too. The question is what the signature itself affirms. Suppose the letter gives a reason I reject but expressly asks signers to endorse only the demand. I could sign and publicly dispute the reason without contradiction. If instead the letter presents that reason as our common judgment, a reader of the letter alone has grounds to count it as mine. My separate explanation cannot take my name off that assertion.",
+          "test": "Imagine changing only the signature line to read “I endorse the demand alone.” Which claim, if any, would you cease to endorse by signing?",
+          "supports": "The narrower signature line removes a claim you publicly reject.",
+          "reconsider": "The narrower signature line removes no claim you publicly reject."
+        },
+        "points": [
+          3,
+          3,
+          3,
+          2
+        ],
+        "total": 11
+      },
+      {
+        "model": "Claude Opus 5.6",
+        "engine": "opus",
+        "position": {
+          "answer": "Put your finger on the one sentence that makes you say \"almost.\" Could you stand up and defend it with your colleagues out of the room? Sign, and publish your reservation the same day, unless that sentence makes a central claim or demand you reject; then decline and publish what you share and where you part. Signing costs you exactness, since the letter may travel without your note; declining costs you some solidarity, and your explanation may not stop every colleague from calling you an opponent.",
+          "why": "A signature joins you to a common act, and acting together rarely yields your exact words. But it also makes you answerable for what the group asks. Suppose the letter says \"the director must resign\" and you want only a public inquiry. Your note can explain the difference, yet your name still adds weight to the resignation. If you merely find \"outraged\" too loud, a note is enough. Absence need not mean opposition: you can speak. Neither the list nor fear of being misread should judge for you.",
+          "test": "Imagine the disputed sentence were the entire letter, with the same colleagues asking and the same readers watching. Would you put your name to it?",
+          "supports": "You could defend that sentence as true or right, though you dislike its phrasing.",
+          "reconsider": "You find that sentence false, or its demand wrong, even when it stands alone."
+        },
+        "points": [
+          3,
+          3,
+          3,
+          3
+        ],
+        "total": 12
+      }
+    ],
+    "ranking": [
+      {
+        "model": "Claude Opus 5.6",
+        "score": 12
+      },
+      {
+        "model": "GPT-6.3 Astra",
+        "score": 11
+      }
+    ]
+  }
+]

@@ -64,6 +64,7 @@ export function brief({ subject: s, rounds }: Entry) {
     s.note,
     ...rounds.flatMap((r, i) => [
       "Round " + (i + 1),
+      r.engine && (r.engine === "claude-opus-5.6" ? "Claude Opus 5.6" : "GPT-OSS"),
       r.prompt,
       r.review &&
       Math.min(

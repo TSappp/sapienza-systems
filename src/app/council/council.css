@@ -320,11 +320,31 @@
 .council .deskbar .forum-go {
   margin-left: auto;
 }
+.council .inference {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  color: var(--green);
+  text-align: center;
+  font-size: 13px;
+  margin-top: 16px;
+}
+.council .inference select {
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: #fffef9;
+  border-radius: 7px;
+  padding: 6px 9px;
+}
 .council .fine {
   text-align: center;
-  margin: 18px 0 34px;
+  margin: 10px 0 28px;
 }
+.council .fine a,
 .council .fine button {
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

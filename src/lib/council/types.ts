@@ -26,6 +26,7 @@ export type Score = { fit: number; support: number; challenge: number; action: n
 export type Review = { first: Score; second: Score; reason: string; block: boolean };
 export type Judgement = { before: Score; after: Score; kept: boolean; reason: string };
 export type Case = {
+  mode?: "standard" | "enhanced";
   question: string;
   ids: string[];
   note: string;
@@ -35,6 +36,7 @@ export type Case = {
   clarification?: string;
 };
 export type Round = {
+  engine?: "gpt-oss" | "claude-opus-5.6";
   prompt: string;
   ids: string[];
   readings?: { index: number; finding: string; limit: string }[];

@@ -1,0 +1,209 @@
+.readings {
+  padding-bottom: 88px;
+}
+.readings .reading-width {
+  width: min(1100px, 92%);
+  margin: auto;
+}
+.readings .cap .reading-width,
+.readings .index,
+.readings .reveal summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.readings .cap .reading-width {
+  padding: 20px 0;
+  font-size: 14px;
+}
+.readings .cap a {
+  color: inherit;
+  font: 24px var(--serif);
+  text-decoration: none;
+}
+.readings .cap span {
+  color: var(--gold);
+}
+.readings .index {
+  margin: 44px 0 18px;
+}
+.readings .index span {
+  display: inline-block;
+  height: 5px;
+  width: clamp(9px, 3vw, 38px);
+  background: var(--line);
+  margin-left: 4px;
+  border-radius: 4px;
+}
+.readings .index .active {
+  background: var(--rust);
+}
+.readings h1 {
+  font-size: clamp(40px, 6vw, 66px);
+  outline: 0;
+}
+.readings h1 em {
+  color: var(--rust);
+}
+.readings .caption {
+  color: var(--muted);
+  margin: 12px 0 28px;
+  max-width: 840px;
+}
+.readings .question {
+  padding: 5px 22px;
+  border-left: 3px solid #bf8753;
+  margin: 26px 0;
+  color: var(--ink);
+}
+.readings .question p {
+  font: clamp(22px, 2vw, 28px)/1.18 var(--serif);
+  margin: 0 0 8px;
+}
+.readings .question span {
+  font-size: 15px;
+  color: var(--muted);
+}
+.readings .read-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.readings .passage {
+  background: #fffef9;
+  padding: clamp(18px, 2.5vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+}
+.readings .passage h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 22px;
+  font:
+    600 14px ForumText,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+.readings .passage h3 span {
+  background: var(--green);
+  color: var(--gold);
+  font: 24px/40px var(--serif);
+  text-align: center;
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+}
+.readings .passage p {
+  margin: 0 0 18px;
+}
+.readings .passage .first-line {
+  font: 23px/1.25 var(--serif);
+}
+.readings .check {
+  border-top: 1px solid var(--line);
+  margin-top: auto;
+  padding-top: 16px;
+  font-size: 14px;
+}
+.readings .check b {
+  color: var(--rust);
+}
+.readings .check p {
+  margin: 6px 0;
+}
+.readings .vote {
+  margin: 24px 0 38px;
+  text-align: center;
+  background: #e7e8dd;
+  border-radius: 18px;
+  padding: 28px 16px;
+}
+.readings .vote p {
+  margin: 18px auto 10px;
+  max-width: 690px;
+}
+.readings .choices {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 12px 0;
+}
+.readings .choices button,
+.readings .choices a {
+  border: 1px solid #a8b4aa;
+  border-radius: 10px;
+  background: #fffef9;
+  font-weight: 600;
+  padding: 10px 22px;
+  min-width: 82px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.readings .reasons button {
+  font-size: 14px;
+  padding: 9px 13px;
+}
+.readings .choices button[aria-pressed="true"] {
+  color: #fffef9;
+  background: var(--green);
+  border-color: var(--green);
+}
+.readings .choices button:hover {
+  box-shadow: 0 0 0 2px #cfa577;
+}
+.readings .vote .forum-go {
+  margin: 10px 0 12px;
+}
+.readings .vote button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.readings .reveal {
+  border-top: 1px solid #c6cbbd;
+  padding: 20px 0;
+}
+.readings .reveal summary {
+  cursor: pointer;
+}
+.readings .reveal summary b {
+  font: 26px var(--serif);
+}
+.readings .reveal summary span {
+  font-size: 14px;
+  color: var(--rust);
+}
+@media (max-width: 750px) {
+  .readings .read-grid {
+    grid-template-columns: 1fr;
+  }
+  .readings .cap .reading-width {
+    font-size: 12px;
+  }
+  .readings .cap a {
+    font-size: 21px;
+  }
+  .readings .index {
+    margin: 28px 0 14px;
+  }
+  .readings .mini {
+    font-size: 10px;
+  }
+  .readings .vote .choices button {
+    min-width: 56px;
+    padding: 10px 12px;
+  }
+  .readings .question {
+    padding: 3px 12px;
+  }
+  .readings .reveal summary span {
+    max-width: 105px;
+    text-align: right;
+  }
+}

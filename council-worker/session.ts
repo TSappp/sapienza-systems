@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { light, chair, Problem, think, question } from "./cloud";
+import { light, chair, Problem, think as standardThink, question } from "./cloud";
 import { paper, visitor, loadMember } from "../src/lib/council/library";
 import { member } from "../src/lib/council/types";
 import { resolve, pairs } from "../src/lib/council/judge.mjs";
@@ -65,7 +65,8 @@ const shape = `The answer field is a direct, standalone answer in 1–2 sentence
 export async function deliberate(
   args: z.infer<typeof request>,
   signal: AbortSignal,
-  emit: (evt: object) => void
+  emit: (evt: object) => void,
+  think = standardThink
 ) {
   const started = Date.now();
   const { ids, guest, ...material } = args;

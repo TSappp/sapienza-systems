@@ -21,3 +21,15 @@ The model receives the question, chosen notes and abstracts, previous answer and
 - Ask about a research design, attach a selected abstract and check every numbered reference.
 - Inspect which answer won and why. Challenge it with a binding new fact, then direct a question to one speaker.
 - Save, reload, resume and download. Confirm /council?episode=humility still plays and the home site opens.
+
+## Premium consultations
+
+Standard is the default and uses the free Cloudflare Worker. Premium selects Claude Opus 5.6 with a dedicated Vercel AI Gateway key bound only to production in COUNCIL_GATEWAY_KEY. Give this key a non-renewing, scope-specific budget. The comparison runner has a separate test key. Never use a personal key or automatic project credentials as a fallback. Keep auto-reload off. The REST credit check preserves a reserve on the original team balance. Key budgets are soft limits, so the configured budgets leave a margin. Missing, expired or exhausted keys return to the standard path. A mid-round restart discards the earlier partial transcript. Explicit safety refusals stop the round.
+
+Both paths share the same prompts, review and stopping rules. Automatic panel selection and guest lookup use Cloudflare. The displayed engine and exported brief reflect the completed round. Run scripts/council-compare.mjs with the site origin and standard or enhanced to collect synthetic cases. Run intentionally, since enhanced can consume credit. The script stops on a fallback.
+
+## Blind evaluations
+
+Use a new synthetic set for each comparison. Keep names, latency, cost, in-app review and position out of the initial grade. Shuffle separately for each reader. Preserve the five public result fields and fixed constraints. Before unmasking, record fit, support, objection handling and testability, each from 0 to 3. Keep factual failures separate from style preferences. A user vote never overrules a mathematical error. Include tie and neither. After a change, test one variable at a time on new questions and retain past failures as regression checks. Keep a change only when independent checks clear and it wins on the relevant cases.
+
+The blind page contains fixed, synthetic examples. It costs nothing to replay. Ballots and preferences stay in the browser. After review, users can apply up to two priorities they selected at least twice. Only the corresponding fixed guidance goes to the models. Do not train on public visitors or change the whole Council from one person's vote. Replace the edition ID when rotating cases.
