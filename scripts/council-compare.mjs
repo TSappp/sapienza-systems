@@ -72,7 +72,7 @@ for (const [id, ids, question, note = ""] of cases) {
   const seconds = (Date.now() - start) / 1000;
   console.log(JSON.stringify({ id, ids, question, note, mode, actual, route, seconds, events }));
   console.error(id, res.status, actual, route, last.phase || last.error, seconds);
-  if (last.phase !== "done" || (mode === "enhanced" && actual !== "gpt-5.2")) {
+  if (last.phase !== "done" || (mode === "enhanced" && actual !== "claude-opus-5.6")) {
     process.exitCode = 1;
     if (mode === "enhanced") break;
   }

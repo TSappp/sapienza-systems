@@ -36,7 +36,7 @@ export type Case = {
   clarification?: string;
 };
 export type Round = {
-  engine?: "gpt-oss" | "gpt-5.2";
+  engine?: "gpt-oss" | "claude-opus-5.6";
   prompt: string;
   ids: string[];
   readings?: { index: number; finding: string; limit: string }[];

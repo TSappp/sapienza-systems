@@ -1,4 +1,3 @@
-import { getVercelOidcTokenSync } from "@vercel/oidc";
 import { z } from "zod";
 import { withInference } from "../../../../council-worker/cloud";
 import { deliberate, request } from "../../../../council-worker/session";
@@ -31,12 +30,10 @@ export async function POST(req: Request) {
     if (Date.now() < cooldown) return await standard(lastReason);
     const stop = new AbortController();
     const signal = AbortSignal.any([req.signal, stop.signal, AbortSignal.timeout(110000)]);
-    let token: string;
-    try {
-      token = getVercelOidcTokenSync();
-    } catch {
-      return await standard("unavailable");
-    }
+    // A dedicated non-renewing key keeps public traffic separate from the test budget.
+    // Never fall back to project credentials when its allocation is unavailable.
+    const token = process.env.COUNCIL_GATEWAY_KEY;
+    if (!token) return await standard("unavailable");
     const api = gateway(token, signal);
     try {
       await api.available();
@@ -71,7 +68,8 @@ export async function POST(req: Request) {
             runSignal,
             (evt) => {
               runSignal.throwIfAborted();
-              if ("phase" in evt && evt.phase === "done") send({ ...evt, engine: "gpt-5.2" });
+              if ("phase" in evt && evt.phase === "done")
+                send({ ...evt, engine: "claude-opus-5.6" });
               else send(evt);
             },
             think

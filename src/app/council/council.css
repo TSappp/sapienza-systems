@@ -342,7 +342,9 @@
   text-align: center;
   margin: 10px 0 28px;
 }
+.council .fine a,
 .council .fine button {
+  color: inherit;
   text-decoration: underline;
   text-underline-offset: 3px;
 }

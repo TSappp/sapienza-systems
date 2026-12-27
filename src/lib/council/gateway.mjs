@@ -1,7 +1,9 @@
 // The public request cannot supply a model, a token, an endpoint or a token budget.
-export const model = "openai/gpt-5.2";
+export const model = "anthropic/claude-opus-5.6";
 const root = "https://ai-gateway.vercel.sh/v1/";
-const maxCredit = 5;
+// The production key has a separate non-renewing budget. Stop early if the team's
+// existing balance falls to its reserve even if the key still has room.
+const reserve = 20.25;
 export function eligibility(info) {
   if (
     !info ||
@@ -12,10 +14,8 @@ export function eligibility(info) {
     return "unknown";
   const balance = Number(info.balance);
   const used = Number(info.total_used);
-  if (!Number.isFinite(used) || balance > maxCredit) return "other-plan";
-  // Free credits may be granted on the first successful completion.
-  if (balance === 0 && used === 0) return "new";
-  return balance >= 0.25 ? "ready" : "low";
+  if (!Number.isFinite(used) || !Number.isFinite(balance)) return "unknown";
+  return balance >= reserve ? "ready" : "low";
 }
 export function gateway(token, signal, send = fetch) {
   async function request(path, data, ms) {
@@ -41,21 +41,7 @@ export function gateway(token, signal, send = fetch) {
   }
   async function available() {
     const state = eligibility(await request("credits", null, 3500));
-    if (state === "ready") return;
-    if (state !== "new") throw Error("credits");
-    // Tiny non-user probe for the first grant. Never send a consultation to an unverified account.
-    const probe = await request(
-      "chat/completions",
-      {
-        model,
-        messages: [{ role: "user", content: "Return only the word ready." }],
-        reasoning_effort: "none",
-        max_completion_tokens: 12,
-      },
-      6500
-    );
-    if (!probe.choices?.[0]?.message?.content) throw Error("provider");
-    if (eligibility(await request("credits", null, 3500)) !== "ready") throw Error("credits");
+    if (state !== "ready") throw Error("credits");
   }
   let calls = 0;
   async function complete({ messages, schema, name, maxTokens }) {
@@ -75,8 +61,7 @@ export function gateway(token, signal, send = fetch) {
     if (result?.message?.refusal || result?.finish_reason === "content_filter")
       throw Error("declined");
     if (result?.finish_reason !== "stop" || !result.message?.content) throw Error("incomplete");
-    if (data.model && !/^(?:openai\/)?gpt-5\.2(?:-\d{4}-\d\d-\d\d)?$/.test(data.model))
-      throw Error("model");
+    if (data.model !== model) throw Error("model");
     return result.message.content;
   }
   return { available, complete };
