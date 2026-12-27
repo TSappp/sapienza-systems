@@ -91,7 +91,7 @@ function learn(cs) {
   const suits = (s, a) => (SP[s].carry[a] ?? (a === 'lemonlime' ? 2 : 0)) - 1 + lift(by[s + ':' + a] || 0, (sn[s] || 0) * (one[a] || 0) / N);
   const mid = (xs, or) => { if (xs.length < 6) return or; xs.sort((a, b) => a - b); return Math.round(xs[xs.length >> 1] * 4) / 4; }, M = cs.filter(c => c.measured && !c.made), oz = (c, f) => c.d.lines.filter(f).reduce((n, l) => n + E.ozOf(l), 0);
   const base = sh => mid(M.filter(c => c.x.shape === sh).map(c => oz(c, l => l.shelf === 'spirits')).filter(n => n >= 1), 2), sharp = sh => mid(M.filter(c => c.x.shape === sh && c.x.isSour).map(c => oz(c, l => F.acid(l) === 1)).filter(n => n >= .5), .75);
-  return { pair, suits, n: (s, a) => by[s + ':' + a] || 0, both: (a, b) => two[pk(a, b)] || 0, pour: { shaken: Math.min(2, base('shaken')), tall: Math.min(2, base('tall')), stirred: Math.min(2, base('stirred')) }, sharp: { shaken: Math.min(1, sharp('shaken')), tall: Math.min(1, sharp('tall')) } };
+  return { cs, pair, suits, n: (s, a) => by[s + ':' + a] || 0, both: (a, b) => two[pk(a, b)] || 0, pour: { shaken: Math.min(2, base('shaken')), tall: Math.min(2, base('tall')), stirred: Math.min(2, base('stirred')) }, sharp: { shaken: Math.min(1, sharp('shaken')), tall: Math.min(1, sharp('tall')) } };
 }
 
 // ---- the builds ----
@@ -141,6 +141,9 @@ const inWant = (notes, a) => ({ group: !a.groups.length || a.groups.some(g => no
 // New drinks for a set of answers. rules: { ok(c), off(c) } from the flowchart, so an invented drink has to pass the same test as a real one.
 function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), skip = [], names = [], mine = false } = {}) {
   const R = rng(seed), fineHit = n => (a.fines || []).some(k => F.FINES[k].re.test(n)), pool = [...(stock || shelves(cs)).filter(i => !ODD.test(i.name)), { ...item('Saline', 'bitters'), n: 4 }], wants = [...a.notes, ...(a.pair || [])], shaped = a.styles || [];
+  // Smoke comes from a quarter ounce of mezcal or peaty Scotch, or from smoked tea when there is no alcohol.
+  const smoky = a.groups.includes('smoke') || wants.includes('smoke'), smokers = smoky ? pool.filter(i => /^(mezcal|(peated|peaty|islay) scotch)$/i.test(i.name)).map(i => ({ ...i, smoker: true, notes: ['smoke'] })) : [];
+  if (smoky && !mine && !pool.some(i => /lapsang/i.test(i.name))) pool.push({ ...item('Lapsang Souchong Tea', 'juices'), n: 3 });
   const asked = a.spirits.length ? a.spirits : SPIRITS.map(s => s[0]).filter(s => s !== 'zero'), hasBase = s => !spiritual(s) || pool.some(i => i.spirit === s && !tinted(i));
   const target = [...new Set([...wants, ...(a.notes.length ? [] : F.NOTES.filter(q => a.groups.includes(q[2])).map(q => q[0]))])];
   const bases = asked.filter(hasBase).map(s => [s, target.length ? Math.max(...target.map(t => lib.suits(s, t))) + R() * 1.4 : R() * 3]).sort((p, q) => q[1] - p[1]).slice(0, a.spirits.length ? 5 : 4).map(p => p[0]);
@@ -162,8 +165,9 @@ function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), 
     const base = spiritual(s) ? pool.filter(i => i.spirit === s && !tinted(i)).sort((p, q) => (q.n || 1) + jitter.get(q.id) - (p.n || 1) - jitter.get(p.id))[0] : null; if (spiritual(s) && !base) continue;
     let acid = null; if (B.sour) { acid = pool.filter(sharp).map(i => [i, (/lime/i.test(i.name) ? LIME.includes(s) ? 1 : ['gin', 'vodka', 'pisco', 'zero', 'other'].includes(s) ? .6 : .1 : /lemon/i.test(i.name) ? LIME.includes(s) ? .3 : 1 : .2 + .8 * (a.groups.includes('citrus') || a.notes.includes('citrus'))) + R() * .25]).sort((p, q) => q[1] - p[1])[0]; if (!acid) continue; }
     let paths = [[]]; let dead = false; const p4 = B.slots.length > 4 ? 3 : 4;
-    for (const [role, amt, ok, free] of B.slots) {
-      const top = pool.filter(i => i !== base && ok(i) && !(milky(i) && (B.shape !== 'creamy' || B.sour))).map(i => [i, fit(s, i, role)]).sort((p, q) => q[1] - p[1]).slice(0, role === 'mod' || role === 'sweet' ? 6 : role === 'top' ? 2 : p4);
+    const slots = smokers.length && spiritual(s) && s !== 'mezcal' && !/peat|islay/i.test(base.name) ? [...B.slots.filter(q => q[0] !== 'accent' && q[0] !== 'top'), ['smoke', .25, i => i.smoker], ...B.slots.filter(q => q[0] === 'top')] : B.slots;
+    for (const [role, amt, ok, free] of slots) {
+      const top = (role === 'smoke' ? smokers : pool).filter(i => i !== base && ok(i) && !(milky(i) && (B.shape !== 'creamy' || B.sour))).map(i => [i, fit(s, i, role)]).sort((p, q) => q[1] - p[1]).slice(0, role === 'mod' || role === 'sweet' ? 6 : role === 'top' ? 2 : p4);
       if (!top.length && !free) { dead = true; break; } const next = []; for (const p of paths) { if (free) next.push(p); for (const [i, v] of top) if (!p.some(q => q.i.id === i.id)) next.push([...p, { role, amt, i, v }]); } paths = next;
     }
     if (dead) continue;

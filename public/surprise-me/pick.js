@@ -13,7 +13,7 @@ const TASTE = {
   '': { ask: 'How sweet?', dry: ['Dry or tart', 'Little sugar'], mid: ['Balanced', 'Nothing sticks out'], sweet: ['On the sweet side', 'Fruitier, rounder'] },
 };
 const STRONG = [['light', 'Light', 'One drink’s worth of alcohol, or less'], ['medium', 'Medium', 'A normal cocktail'], ['strong', 'Strong', 'Sip it']], SCUT = [F.LIMIT.strong, 6.2, 8];
-const SIDES = [['light', 'Light spirits', 'Vodka, gin, light rum, tequila, pisco'], ['dark', 'Dark spirits', 'Bourbon, rye, Scotch, aged rum, Cognac'], ['smoky', 'Mezcal', 'Agave with wood smoke'], ['other', 'Lower alcohol', 'One drink’s worth, or less'], ['zero', 'No alcohol', 'Juice, tea, bubbles']];
+const SIDES = [['light', 'Light spirits', 'Vodka, gin, light rum, tequila, pisco'], ['dark', 'Dark spirits', 'Bourbon, rye, Scotch, aged rum, Cognac'], ['smoky', 'Mezcal', 'Agave with wood smoke'], ['zero', 'No alcohol', 'Juice, tea, bubbles']];
 const inSide = side => K.SPIRITS.filter(s => side === s[0] || side === s[2] && side !== 'low').map(s => s[0]);
 const EMPTY = () => ({ styles: [], palate: '', groups: [], fines: [], pair: [], spirits: [], base: '', strength: '', avoid: [] });
 const RED = /\bred wine\b|\b(ruby|tawny) port\b|sangria/i;
@@ -52,6 +52,8 @@ function catalogue(menus, only = '') {
   return [...by.values()].map(x => { const s = F.score(x.d); const sp = s.spirits || K.spiritsOf(x.d); return { ...x, x: s, spirits: s.none ? ['zero'] : sp.includes('zero') ? ['other'] : sp }; });
 }
 const NOTE = Object.fromEntries(F.NOTES.map(n => [n[0], n]));
+// Asked for lemon and lime with something beside it: a Cucumber Gimlet counts, though cucumber leads.
+const limes = c => c.x.isSour && c.d.lines.some(l => /^(lemon|lime) juice$/i.test(l.name));
 const inGroup = (c, g) => c.x.notes.some(n => NOTE[n][2] === g) || g === 'bitter' && isBitter(c) || g === 'floral' && F.hasFine(c, 'hibiscus');
 // Each answer is one rule. Several picks inside one question mean "any of these".
 const RULES = {
@@ -60,7 +62,7 @@ const RULES = {
   base: (c, a) => !a.base || c.d.lines.some(l => RED.test(l.name)), // for somebody who drinks red wine
   styles: (c, a) => !a.styles.length || a.styles.includes(c.x.shape) || a.styles.includes('bitter') && isBitter(c),
   palate: (c, a) => !a.palate || palateOf(c) === a.palate,
-  flavor: (c, a) => { if (!a.groups.length && !a.fines.length) return true; return a.groups.filter(g => !a.fines.some(f => F.FINES[f].group === g)).some(g => inGroup(c, g)) || a.fines.some(f => F.hasFine(c, f)); },
+  flavor: (c, a) => { if (!a.groups.length && !a.fines.length) return true; return a.groups.filter(g => !a.fines.some(f => F.FINES[f].group === g)).some(g => inGroup(c, g)) || a.fines.some(f => F.hasFine(c, f)) || a.pair.length > 0 && a.fines.includes('lemon') && limes(c); },
   pair: (c, a) => !a.pair.length || a.pair.some(n => c.x.notes.includes(n)),
   strength: (c, a) => !a.strength || limitOf(a) || strengthOf(c) === a.strength,
   avoid: (c, a) => !a.avoid.some(k => F.has(c.d, c.x, k)),
@@ -99,7 +101,7 @@ const Q = {
   flavor: () => ({ id: 'flavor', tab: 'Flavor', ask: 'Which flavors?', guest: 'Which flavor sounds best?', field: 'groups', opts: F.GROUPS.map(g => opt(...g)), any: 'Any flavor' }),
   fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].map(f => opt(f[0], f[1]))), any: 'Any of them' }),
   pair: (a, lib) => ({ id: 'pair', tab: 'With', ask: 'What goes alongside it?', guest: 'And what goes with it?', field: 'pair', opts: partners(a, lib).map(k => opt(k, NOTE[k][1])), any: 'Whatever works' }),
-  spirit: () => ({ id: 'spirit', tab: 'Spirit', ask: 'Which spirit?', guest: 'Which spirit?', field: 'spirits', opts: K.SPIRITS.map(s => ({ ...opt(s[0], s[1], s[3].replace(/^./, m => m.toUpperCase())), side: s[2] })), any: 'You pick the bottle' }),
+  spirit: () => ({ id: 'spirit', tab: 'Spirit', ask: 'Which spirit?', guest: 'Which spirit?', field: 'spirits', opts: K.SPIRITS.filter(s => s[0] !== 'other').map(s => ({ ...opt(s[0], s[1], s[3].replace(/^./, m => m.toUpperCase())), side: s[2] })), any: 'You pick the bottle' }),
   side: () => ({ id: 'side', tab: 'Spirit', guest: 'Which side of the bar?', field: 'spirits', opts: SIDES.map(s => ({ ...opt(...s), put: inSide(s[0]) })), any: 'You pick the bottle' }),
   strength: () => ({ id: 'strength', tab: 'Strength', ask: 'How strong?', guest: 'How strong?', field: 'strength', opts: STRONG.map(s => opt(...s)), any: 'Doesn’t matter' }),
   avoid: () => ({ id: 'avoid', tab: 'Leave out', ask: 'Anything to leave out?', guest: 'Anything to leave out?', field: 'avoid', opts: F.AVOID.map(([k, n]) => opt(k, n)), any: 'Nothing' }),
@@ -112,9 +114,11 @@ const put = (a, q, o) => settled({ ...a, [q.field]: single(q.field) ? o.id : o.p
 const count = (cs, a) => fits(cs, a).length;
 const wantNotes = a => a.fines.length ? a.fines.map(f => F.FINES[f].note).filter(Boolean) : F.NOTES.filter(n => a.groups.includes(n[2])).map(n => n[0]);
 // The best company for the flavors picked: what bartenders lean on, weighted by what these recipes do.
+// Partners that some drink here really has come first, so none on offer leads nowhere.
+const company = (a, lib, k) => { const q = { ...EMPTY(), groups: a.groups, fines: a.fines, pair: [k], spirits: a.spirits.includes('zero') ? ['zero'] : [] }; return (lib.cs || []).some(c => !misses(c, q).length) ? 1 : 0; };
 function partners(a, lib) {
   const own = wantNotes(a), from = own.length ? own : ['citrus', 'berry', 'honey'];
-  return F.NOTES.map(n => n[0]).filter(k => k !== 'lemonlime' && !own.includes(k) && !(a.groups.length && a.groups.includes(NOTE[k][2]))).map(k => [k, Math.max(...from.map(f => lib.pair(f, k))) + (a.spirits.length ? Math.max(...a.spirits.map(s => lib.suits(s, k))) * .25 : 0)]).sort((p, q) => q[1] - p[1]).slice(0, 6).map(p => p[0]);
+  return F.NOTES.map(n => n[0]).filter(k => k !== 'lemonlime' && !own.includes(k) && !(a.groups.length && a.groups.includes(NOTE[k][2]))).map(k => [k, Math.max(...from.map(f => lib.pair(f, k))) + (a.spirits.length ? Math.max(...a.spirits.map(s => lib.suits(s, k))) * .25 : 0)]).map(([k, v]) => [k, v, company(a, lib, k)]).sort((p, q) => q[2] - p[2] || q[1] - p[1]).filter((p, i) => p[2] || i < 4).slice(0, 6).map(p => p[0]);
 }
 // Spirits that carry the chosen flavors best, best first.
 function carriers(a, lib) { const w = wantNotes(a); if (!w.length) return []; return K.SPIRITS.map(s => s[0]).filter(s => s !== 'other' && s !== 'zero').map(s => [s, Math.max(...w.map(n => lib.suits(s, n)))]).sort((p, q) => q[1] - p[1]).filter(p => p[1] >= 1.6).slice(0, 4).map(p => p[0]); }
@@ -152,7 +156,7 @@ const food = c => FOOD.find(f => f[0](c))[1];
 function describe(c) {
   // The same words the questions use, so a drink picked as balanced is never called dry.
   const x = c.x, t = SAYS[x.isSour && x.shape === 'stirred' ? 'shaken' : x.shape][palateOf(c)];
-  const s = x.none ? 'no alcohol' : c.menu && !c.known ? '' : x.strong >= SCUT[2] ? 'very strong' : { light: 'light', medium: 'medium strength', strong: 'strong' }[strengthOf(c)], b = x.bitter >= 5 ? ', bitter' : x.bitter >= 2.5 ? ', a bitter edge' : '';
+  const s = x.trace ? 'no alcohol but the bitters' : x.none ? 'no alcohol' : c.menu && !c.known ? '' : x.strong >= SCUT[2] ? 'very strong' : { light: 'light', medium: 'medium strength', strong: 'strong' }[strengthOf(c)], b = x.bitter >= 5 ? ', bitter' : x.bitter >= 2.5 ? ', a bitter edge' : '';
   return (t + b + (s && ', ' + s)).replace(/^./, m => m.toUpperCase());
 }
 const find = (list, k) => list.find(q => q[0] === k)[1];

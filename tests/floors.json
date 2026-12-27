@@ -1,0 +1,11 @@
+{
+  "note": "Measured December 27, 2026. A worse number stops the update. Raise a floor when a change makes it better; lower one only when Thomas agrees.",
+  "surpriseMe": {
+    "any": { "drinks": 119, "exact": 23.6, "single": 36, "avoidable": 422 },
+    "good": { "drinks": 252, "exact": 39.6, "single": 47.4, "avoidable": 99 },
+    "craft": { "drinks": 744, "exact": 60.1, "single": 32.9, "avoidable": 45 },
+    "deadEnds": { "iphone": 0, "site": 0 },
+    "noAlcohol": 40
+  },
+  "trainer": { "drinks": 531, "zeroProof": 5 }
+}
