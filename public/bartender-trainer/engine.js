@@ -122,6 +122,8 @@ function parseMenu(text) {
     else problems.push({ no, text: t, why: 'could not be read as an ingredient' });
     blank = false;
   }
+  // "Float the amaretto" or "Drizzle the crème de mûre" in the note means that bottle goes in after straining.
+  for (const x of drinks) { const f = strip(x.remember || '').match(/(?:float|drizzle) the ([^,;]+?)(?= on\b| over\b| last\b| a new\b|,|;|$)/); if (f) for (const l of x.lines) if (strip(l.name).includes(f[1]) || f[1].includes(strip(l.name))) l.last = true; }
   const seen = new Set(), good = [];
   for (const x of drinks) {
     if (!x.lines.length) { problems.push({ no: 0, text: x.name, why: 'has no ingredients, so it was left out' }); continue; }
@@ -147,22 +149,76 @@ const factsOf = d => [d.glass && { key: 'glass', kind: 'glass', want: d.glass },
 const measured = d => d.lines.some(l => l.amount != null);
 const amountOk = (g, w) => w.unit === 'add' || g.unit === w.unit && (w.amount == null || Math.abs(g.amount - w.amount) < .02 || (w.max && g.amount > w.amount && g.amount <= w.max + .02));
 
-// build = { glass, ice, method, garnish: [names], pours: [{name, unit, amount}] }
+// ---- Where and when each thing goes in ----
+// rim and rinse: the empty serving glass. base: the tin or the mixing glass (or the glass, for built drinks). last: after straining. free: either way is fine.
+const MIXED = m => /shake|stir/i.test(m || ''), FROTH = /egg|aquafaba|foam/i;
+function stage(l, d) {
+  if (l.unit === 'rim') return /meringue/i.test(l.name) ? 'last' : 'rim';
+  if (l.unit === 'rinse') return d.lines.slice(0, d.lines.indexOf(l)).some(x => x.unit !== 'rim') ? 'free' : 'rinse';
+  if (l.last) return 'last'; if (!MIXED(d.method)) return l.unit === 'top' ? 'last' : 'base';
+  if (l.shelf === 'bubbles' || l.unit === 'top' && !/milk/i.test(l.name)) return 'last';
+  return l.unit === 'add' || l.unit === 'splash' || l.shelf === 'bitters' && d.lines.some(x => FROTH.test(x.name)) ? 'free' : 'base';
+}
+const STAGES = ['rim', 'rinse', 'base', 'free', 'last'], inOrder = d => { const at = l => { const s = stage(l, d); return s === 'free' ? (l.unit === 'rinse' ? 4 : 2) : STAGES.indexOf(s); }; return d.lines.map((l, i) => [l, at(l), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]); };
+// A twist or a sprig needs a drink to sit on. A wheel or a wedge can go on the rim before.
+const needsDrink = g => !/wheel|wedge|slice|half|dried|dehydrated|chip|spear|fan\b/i.test(g);
+const and = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+// The build in words, in the order a bartender does it.
+function steps(d) {
+  if (!d.method) return []; const ls = inOrder(d), of = s => ls.filter(l => stage(l, d) === s), out = [], glass = d.glass ? { Rocks: 'rocks glass', Coupe: 'coupe', Martini: 'martini glass', Collins: 'Collins glass', Wine: 'wine glass', 'Nick & Nora': 'Nick & Nora', Flute: 'flute', Mug: 'mug' }[d.glass] || d.glass + ' glass' : 'glass', nm = l => l.name;
+  const mixed = MIXED(d.method), stir = /stir/i.test(d.method), late = l => stage(l, d) === 'last' || stage(l, d) === 'free' && l.unit === 'rinse', base = ls.filter(l => ['base', 'free'].includes(stage(l, d)) && !late(l));
+  for (const l of of('rim')) out.push(`Rim ${/half/.test(l.note || '') ? 'half the' : 'the'} ${glass}: ${nm(l)}.`); for (const l of of('rinse')) out.push(`Rinse the empty ${glass} with ${nm(l)} and tip out the rest.`);
+  const ice = d.ice && d.ice !== 'None' ? { 'Big rock': 'one big rock', Spear: 'an ice spear', Crushed: 'crushed ice', Cubes: 'fresh cubes' }[d.ice] || d.ice.toLowerCase() : '';
+  if (ice) out.push(`Put ${ice} in the ${glass}.`);
+  if (base.length) out.push(mixed ? `Into the ${stir ? 'mixing glass' : 'tin'}: ${and(base.map(nm))}.` : `Pour into the ${glass}: ${and(base.map(nm))}.`);
+  if (mixed) out.push(`${/muddle/i.test(d.method) ? 'Muddle, then shake' : stir ? 'Stir' : 'Shake'} with ice and ${/double/i.test(d.method) ? 'double strain' : 'strain'} into the ${glass}.`);
+  for (const l of ls.filter(late)) out.push(l.unit === 'top' ? `Top with ${nm(l)}.` : l.last ? `Pour the ${nm(l)} over the top.` : l.unit === 'rinse' ? `Finish with a little ${nm(l)}.` : l.unit === 'rim' ? `Rim: ${nm(l)}.` : `Add the ${nm(l)}.`);
+  if (list(d.garnish).length) out.push(`Garnish: ${and(list(d.garnish))}.`); return out;
+}
+// Why a pour or a garnish is right but went in at the wrong moment. Pours without a time (older saves) are never faulted.
+function mistimed(l, g, d, b) {
+  const s = stage(l, d), did = MIXED(b.method), verb = /stir/i.test(b.method) ? 'stirred' : 'shook';
+  if ((s === 'rim' || s === 'rinse') && g.late) return `the drink was already in the glass. A ${s} goes on the empty glass`;
+  if (MIXED(d.method) && did) {
+    if (s === 'base' && g.late) return `it went in after you ${verb}, so it never got mixed or chilled`;
+    if (s === 'last' && g.early) return l.shelf === 'bubbles' ? `you ${verb} it with the rest. The fizz goes flat, and a tin can burst open. Add it after straining` : `you ${verb} it with the rest. It goes on top after straining`;
+  }
+  // Ginger beer first and dark rum floated on it is a proper build too.
+  if (!MIXED(d.method) && !did && s === 'last' && g.first && (l.last || d.lines.some(x => x.shelf === 'spirits' && ozOf(x) >= 1) && !d.lines.some(x => /dark|black|goslings/i.test(x.name) && x.shelf === 'spirits'))) return 'it went in first. Pour it last, so it fills the glass and keeps its fizz';
+  return '';
+}
+const MORE = { strong: 'the drink is stronger than it should be', liqueur: 'it takes over the drink', sour: 'the drink turns sharp', sweet: 'the drink turns too sweet', bitter: 'the bitters take over', long: 'the drink is washed out' }, LESS = { strong: 'the drink is weak and everything else sticks out', liqueur: 'its flavor goes missing', sour: 'the drink is flat and too sweet', sweet: 'the drink is too sharp', bitter: 'the drink loses its depth', long: 'the drink is too strong and short' };
+// One plain reason for a miss, or nothing when there is nothing useful to say.
+function why(r, d, b) {
+  if (r.state === 'order') return '';
+  if (r.kind === 'pour') { const g = r.got, w = r.want; if (!g) return ''; if (g.unit !== w.unit) return w.unit === 'top' ? 'fill to the top instead of measuring' : w.unit === 'rinse' ? 'only coat the glass and tip it out' : ''; if (w.amount == null) return ''; const up = g.amount > (w.max || w.amount), t = up ? g.amount / (w.max || w.amount) : w.amount / g.amount, role = (up ? MORE : LESS)[ROLE(w)]; return role ? `${up && Math.abs(t - 2) < .01 ? 'twice as much: ' : !up && Math.abs(t - 2) < .01 ? 'half as much: ' : ''}${role}` : ''; }
+  if (r.kind === 'ice' && r.got) return r.want === 'None' ? 'it is served up. Ice is only for mixing' : '';
+  if (r.kind !== 'method' || !r.got) return '';
+  const w = r.want, g = r.got, S = /shake/i, T = /stir/i, D2 = /double/i;
+  if (S.test(w) && !S.test(g)) return d.lines.some(l => isSour(l) || l.shelf === 'juices') ? 'juice needs a hard shake to blend and chill' : 'shaking gives it the chill and the texture';
+  if (T.test(w) && S.test(g)) return 'shaking makes it cloudy and adds more water. Stirring keeps it clear and silky'; if (T.test(w)) return 'it needs chilling and water from the stir before it is served';
+  if (!MIXED(w)) return d.lines.some(l => l.shelf === 'bubbles') ? 'it is mixed in the glass, so the fizz stays' : 'it is mixed in the glass it is served in';
+  if (/muddle/i.test(w) !== /muddle/i.test(g)) return /muddle/i.test(w) ? 'muddle first to press out the flavor' : 'there is nothing to muddle here'; return D2.test(w) ? 'the second strainer catches ice chips and pulp' : 'one strainer is enough here';
+}
+
+// build = { glass, ice, method, garnish: [names], early: [garnishes put on too soon], pours: [{name, unit, amount, late, first}], slips: [mistakes that were fixed] }
+// late: the drink was already in the glass. first: nothing was in the glass before it.
 // Every fact counts once, and so does everything that should not have gone in.
 function grade(d, build) {
-  const left = build.pours.slice(), loose = (build.garnish || []).slice(), rows = [], facts = factsOf(d), got = new Map();
+  const left = []; for (const p of build.pours) { const o = left.find(x => x.name === p.name && x.unit === p.unit), t = { ...p, late: p.late === true, early: p.late === false, first: !!p.first }; if (!o) left.push(t); else { if (p.amount != null) o.amount = +((o.amount || 0) + p.amount).toFixed(2); o.late = o.late || t.late; o.early = o.early || t.early; o.first = o.first || t.first; } }
+  const loose = (build.garnish || []).slice(), rows = [], facts = factsOf(d), got = new Map();
   const take = f => { const i = left.findIndex(f); return i < 0 ? null : left.splice(i, 1)[0]; };
   // Match the exact pour first, then the bottle, so a second pour of the same bottle can't steal the line.
   const pours = facts.filter(f => f.kind === 'pour');
   for (const test of [(p, w) => p.name === w.name && amountOk(p, w), (p, w) => p.name === w.name]) for (const f of pours) if (!got.get(f)) got.set(f, take(p => test(p, f.want)));
   for (const f of facts) {
-    if (f.kind === 'pour') { const g = got.get(f); rows.push({ ...f, got: g, state: !g ? 'missing' : amountOk(g, f.want) ? 'right' : 'amount' }); }
-    else if (f.kind === 'garnish') { const i = loose.findIndex(x => strip(x) === strip(f.want)); if (i >= 0) loose.splice(i, 1); rows.push({ ...f, got: i >= 0 ? f.want : null, state: i >= 0 ? 'right' : 'missing' }); }
+    if (f.kind === 'pour') { const g = got.get(f); const off = g ? mistimed(f.want, g, d, build) : ''; rows.push({ ...f, got: g, stage: stage(f.want, d), off, state: !g ? 'missing' : !amountOk(g, f.want) ? 'amount' : off ? 'order' : 'right' }); }
+    else if (f.kind === 'garnish') { const i = loose.findIndex(x => strip(x) === strip(f.want)); if (i >= 0) loose.splice(i, 1); const soon = i >= 0 && (build.early || []).some(x => strip(x) === strip(f.want)); rows.push({ ...f, got: i >= 0 ? f.want : null, off: soon ? 'it went on before the drink was in the glass' : '', state: i < 0 ? 'missing' : soon ? 'order' : 'right' }); }
     else { const g = build[f.kind]; rows.push({ ...f, got: g || null, state: g && strip(g) === strip(f.want) ? 'right' : g ? 'wrong' : 'missing' }); }
   }
   const extra = [...left.map(p => ({ kind: 'pour', got: p })), ...loose.map(g => ({ kind: 'garnish', got: g }))];
   const right = rows.filter(r => r.state === 'right').length, total = rows.length + extra.length;
-  return { rows, extra, right, total, perfect: right === total };
+  const perfect = right === total; return { rows, extra, right, total, perfect, first: perfect && !(build.slips || []).length };
 }
 
 // What is different between two versions of a drink with the same name.
@@ -184,7 +240,7 @@ const ozOf = l => l.unit === 'oz' ? (l.max ? (l.amount + l.max) / 2 : l.amount) 
 // For the picture and the taste of a drink with no amounts only. A guess is never shown, asked or graded.
 const volOf = l => l.unit !== 'add' ? ozOf(l) : { spirits: 2, liqueurs: .75, wine: 1, syrups: .5, juices: isSour(l) ? .75 : 1, bitters: .03, bubbles: 2.5 }[l.shelf] || (/espresso|coffee|\btea\b|milk|lemonade|half (and|&) half|^cream$|coconut cream|\bmix$/i.test(l.name) ? 1 : 0);
 const FAMILIES = {
-  savory: ['Savory', 'Tomato juice or brine with hot and salty seasoning. The Red Snapper, with gin, is a good one to start with.'],
+  savory: ['Savory', 'Tomato juice or brine with hot and salty seasoning. Build the seasoning first, then taste it.'],
   sour: ['Sour', 'Strong, sour and sweet. The Daiquiri is the plain version.'],
   daisy: ['Sour with a liqueur', 'A sour where a liqueur brings some or all of the sweetness, like a Margarita or a Sidecar.'],
   old: ['Old Fashioned', 'Spirit, a little sugar and bitters, stirred over ice.'],
@@ -270,7 +326,7 @@ const unitsFor = b => ({ spirits: ['oz', 'rinse'], liqueurs: ['oz', 'rinse'], wi
 const abvOf = l => { const n = strip(l.name); if (/\bna\b|non alc|zero|0%/.test(n)) return 0;
   if (l.shelf === 'spirits') return /overproof|cask|barrel proof|bonded|navy/.test(n) ? .5 : .4; if (l.shelf === 'bitters') return .45; if (l.shelf === 'wine') return /vermouth|sherry|port|lillet|cocchi|madeira/.test(n) ? .17 : .12;
   return l.shelf !== 'liqueurs' ? 0 : /absinthe/.test(n) ? .6 : /green chartreuse/.test(n) ? .55 : /cointreau|chartreuse|benedictine|drambuie|grand marnier|fernet/.test(n) ? .4 : /nonino|maraschino|triple sec|curacao/.test(n) ? .32 : /aperol|falernum/.test(n) ? .11 : .24; };
-const isFill = l => l.unit === 'top' && (l.shelf === 'bubbles' || /juice|tea|lemonade/i.test(l.name)), inTin = l => l.shelf !== 'bubbles' && l.unit !== 'top';
+const isFill = l => l.unit === 'top' && (l.shelf === 'bubbles' || /juice|tea|lemonade/i.test(l.name)), inTin = l => l.shelf !== 'bubbles' && l.unit !== 'top' && !l.last;
 // Dave Arnold's measured curves (Liquid Intelligence, 2014): water added, as a share of the mix, from the strength of the mix.
 const CURVE = { shaken: x => -1.567 * x * x + 1.742 * x + .203, stirred: x => -1.21 * x * x + 1.246 * x + .145 };
 function dilution(d, melt = {}) {
@@ -319,6 +375,6 @@ function fit(d, size, melt) {
   return { ...d, lines, raw: d, fit: { size, how, guessed, rate, abv, tin, water: tin * rate, total: before + each * fills.length, stay: !!stay, loose: lines.filter(l => l.unit === 'splash' || l.unit === 'add').map(l => l.name) } };
 }
 
-const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, dilution, fit, finish, balance, opinion };
+const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, stage, inOrder, steps, needsDrink, mixes: MIXED, why, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, dilution, fit, finish, balance, opinion };
 if (typeof module !== 'undefined') module.exports = api; else root.BT = api;
 })(typeof window !== 'undefined' ? window : globalThis);

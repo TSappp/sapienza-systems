@@ -74,7 +74,7 @@ function fromService(x, g, mem, now, keep) {
   for (const [k, kinds] of [['spec', ['pour']], ['serve', ['glass', 'ice', 'method', 'garnish']]]) {
     const id = x.key + '|' + k, m = mem[id], good = ok(kinds); if (m && m.off) continue;
     if (m && m.at && dayOf(m.at) === dayOf(now) && (good || m.st === 3)) continue;
-    out[id] = review(m, good ? 3 : 1, now, keep);
+    out[id] = review(m, !good ? 1 : g.first === false && g.perfect ? 2 : 3, now, keep);
   }
   return out;
 }
