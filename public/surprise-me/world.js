@@ -306,6 +306,21 @@ Zombie|Collins|x|z|Mint|iba:zombie|1.5 oz Jamaican Rum; 1.5 oz Aged Rum; 1 oz Da
 Three Dots and a Dash|Collins|x|z|Cherries, Pineapple|iba:three-dots-and-a-dash|1.5 oz Rhum Agricole; 0.5 oz Aged Rum; 0.25 oz Falernum; 0.25 oz Allspice Liqueur; 0.5 oz Lime Juice; 0.5 oz Orange Juice; 0.5 oz Honey Syrup; 2 dashes Angostura Bitters
 Ramos Gin Fizz|Collins|n|s||iba:ramos-fizz|1.5 oz Gin; 0.5 oz Lime Juice; 0.5 oz Lemon Juice; 1 oz Simple Syrup; 2 oz Heavy Cream; 1 oz Egg White; 3 dashes Orange Flower Water; top Soda Water|Henry Ramos, New Orleans, 1888
 Grand Margarita|Rocks|c|s|Lime slice|iba:grand-margarita|1.5 oz Blanco Tequila; 1 oz Grand Marnier; 0.5 oz Lime Juice; rim Salt
+Soda and Lime (zero proof)|Collins|c|b|Lime wedge|std|0.5 oz Lime Juice; top Soda Water
+Cranberry and Soda (zero proof)|Collins|c|b|Lime wedge|std|4 oz Cranberry Juice; 0.25 oz Lime Juice; top Soda Water
+Virgin Lime Rickey (zero proof)|Collins|c|b|Lime wheel|std|1 oz Lime Juice; 0.75 oz Simple Syrup; top Soda Water
+Virgin Moscow Mule (zero proof)|Mug|c|b|Lime wedge|std|0.75 oz Lime Juice; top Ginger Beer
+Virgin Sunrise (zero proof)|Collins|c|b|Orange slice|std|4 oz Orange Juice; 0.25 oz Lime Juice; 0.5 oz Grenadine
+Virgin Paloma (zero proof)|Collins|c|b|Grapefruit slice|std|0.5 oz Lime Juice; top Grapefruit Soda; rim Salt
+Virgin Strawberry Daiquiri (zero proof)|Coupe|x|z|Strawberry|std|2 oz Strawberry Purée; 1 oz Lime Juice; 0.5 oz Simple Syrup
+Virgin Cosmopolitan (zero proof)|Martini|n|s|Lime wheel|std|2 oz Cranberry Juice; 1 oz Orange Juice; 0.5 oz Lime Juice; 0.25 oz Simple Syrup
+Virgin White Russian (zero proof)|Rocks|c|b||std|2 oz Cold Brew Coffee; 0.75 oz Vanilla Syrup; 1.5 oz Heavy Cream
+Virgin Cucumber Gimlet (zero proof)|Coupe|n|m|Cucumber slice|std|4 slices Cucumber; 0.75 oz Lime Juice; 0.5 oz Simple Syrup; 2 oz Water
+White Wine Spritzer|Wine|c|b|Lemon twist|std|3 oz White Wine; 3 oz Soda Water
+Campari and Soda|Collins|c|b|Orange slice|std|1.5 oz Campari; 4 oz Soda Water
+Apple Lemon Soda (zero proof)|Collins|c|b|Apple slice|std|2 oz Apple Juice; 0.5 oz Lemon Juice; top Soda Water
+Salted Lime Soda (zero proof)|Collins|c|b|Lime wheel|std|1 oz Lime Juice; 0.25 oz Simple Syrup; top Soda Water; rim Salt|India’s fresh lime soda
+Salted Cream Cold Brew (zero proof)|Collins|c|b||std|4 oz Cold Brew Coffee; 1 oz Heavy Cream; 0.25 oz Vanilla Syrup; 2 dash Saline
 `;
 const NOTE = { 'Vodka Cranberry': 'Also called a Cape Codder', 'Kir Royale': 'Listed under the Kir', 'The Slope': 'Julie Reiner, Clover Club, Brooklyn', Newark: 'John Deragon and Jim Meehan, PDT, New York', 'Caribbean Queen': 'Natasha Bermudez, Llama San, New York', 'Away Colors': 'Zack Gelnaw-Rubin, Lion Lion', "Day-O' Fashioned": 'Robin Berwick, Bird of Paradise, Houston', Bushwick: 'Phil Ward, Death & Co, New York', Bensonhurst: 'Chad Solomon, Pegu Club, New York', 'Perfect BQE': 'Ivy Mix, Clover Club, Brooklyn', "Widow's Kiss": 'George Kappeler, New York, 1895', Conference: 'Brian Miller, Death & Co, New York', 'Elder Fashion': 'Phil Ward, Death & Co, New York', 'Elderflower Manhattan': 'Simon Difford', 'Venceremos': 'Won the 2016 Bacardí Legacy global final. Gn Chan, Angel\'s Share, New York', 'Clarita': 'Won the 2017 Bacardí Legacy global final. Ran Van Ongevalle, The Pharmacy, Belgium', 'Mariel': 'Runner-up, 2017 Bacardí Legacy global final. Kentaro Satoh, Yokohama', 'Anything Else': 'Runner-up, 2016 Bacardí Legacy global final. Lizaveta Molyavka, Minsk', 'Penicillin': 'Sam Ross, Milk & Honey, New York', 'Old Cuban': 'Audrey Saunders, New York', 'Naked and Famous': 'Joaquín Simó, Death & Co, New York', 'Oaxaca Old Fashioned': 'Phil Ward, Death & Co, New York', 'White Negroni': 'Wayne Collins', 'Amen Corner': 'Nick Brown, New York', 'Apóstol': 'Runner-up, 2017 Bacardí Legacy global final. Grace Tsai, Tainan', 'Greenpoint': 'Michael McIlroy, Milk & Honey, New York', 'Red Hook': 'Enzo Errico, Milk & Honey, New York', 'Carroll Gardens': 'Joaquín Simó', 'Guillotine': 'Yanni Kehagiaras, San Francisco', 'Revolver': 'Jon Santer, San Francisco', 'Division Bell': 'Phil Ward, Mayahuel, New York', 'Namesake': 'Tommy Klus, Portland, Oregon', 'Fall Manhattan': 'Chris Goggins, Chicago', 'Porn Star Martini': 'Douglas Ankrah, London' };
 // The researched drinks live in bars.js, made by src/build.js; an eighth part says who made the drink and what it won.
