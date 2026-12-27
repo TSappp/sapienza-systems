@@ -29,6 +29,19 @@ for (const place of PLACES) test(`the first pick is no worse than the floor: ${p
   A.deepEqual(r.broken, [], 'a drink with alcohol was offered to somebody who asked for none');
   A.ok(r.drinks >= f.drinks, `drinks ${r.drinks}, floor ${f.drinks}`); A.ok(r.exact >= f.exact, `exact ${r.exact}, floor ${f.exact}`); A.ok(r.single <= f.single, `one candidate ${r.single}, floor ${f.single}`); A.ok(r.avoidable <= f.avoidable, `avoidable flavor losses ${r.avoidable}, floor ${f.avoidable}`);
 });
+test('what the blind picks showed: spice is not a Bloody Mary, dry is not sweet tea, mezcal is not rum', () => {
+  const first = (place, a) => O.rank(site, ask(a), { place })[0].c, tomato = c => c.d.lines.some(l => /tomato|clamato/i.test(l.name));
+  for (const place of ['good', 'craft']) for (const s of P.STYLES) for (const [p] of P.PALATE) for (const spirits of [['vodka'], ['tequila'], ['mezcal'], ['zero']]) { const c = first(place, { styles: [s[0]], palate: p, groups: ['spice'], spirits }); A.ok(!tomato(c), `${place} ${s[0]} ${p} ${spirits}: ${show(c)}`); }
+  for (const styles of [['shaken'], ['tall'], ['stirred']]) for (const place of PLACES) { const c = first(place, { styles, palate: 'dry', groups: ['floral'], spirits: ['zero'] }); A.equal(P.palateOf(c), 'dry', show(c)); }
+  for (const groups of [['tropical'], ['coffee']]) A.ok(first('good', { styles: ['creamy'], palate: 'mid', groups, spirits: ['mezcal'] }).spirits.includes('mezcal'));
+});
+test('smoky means mezcal or Scotch, or smoked tea with no alcohol', () => {
+  const smoky = c => c.d.lines.some(l => /mezcal|scotch|laphroaig|bowmore|islay|peat|lapsang/i.test(l.name));
+  for (const place of PLACES) for (const styles of [...P.STYLES.map(s => [s[0]]), []]) for (const palate of [...P.PALATE.map(p => p[0]), '']) for (const o of [...P.Q.side().opts, { id: 'any', put: [] }]) {
+    if (place !== 'craft' && o.id === 'zero' || place === 'any' && o.id === 'light') continue; // no smoked tea there, and no mezcal or smoky Scotch to put in a light drink
+    const c = O.rank(site, ask({ styles, palate, groups: ['smoke'], spirits: o.put }), { place })[0].c; A.ok(smoky(c), `${place} ${styles} ${palate} ${o.id}: ${show(c)}`);
+  }
+});
 for (const [name, cs] of [['iphone', iphone], ['site', site]]) test(`no flavor question leads nowhere: ${name}`, () => {
   const lib = K.learn(cs), stock = K.shelves(cs), next = (k, a) => { const q = P.Q[k](a, lib); return q.opts.map(o => P.put(a, q, o)).concat(a); }, dead = []; let n = 0;
   for (const g of next('flavor', P.EMPTY())) for (const f of next('fine', g)) for (const a of next('pair', f)) { n++; if (P.fits(cs, a).length) continue; if (![1, 29, 6842].some(seed => P.invent(cs, a, { lib, stock, seed, n: 4 }).some(c => !P.misses(c, a).length))) dead.push([a.groups, a.fines, a.pair].join(' ')); }

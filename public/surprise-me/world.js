@@ -373,6 +373,31 @@ Cucumber Gin Iced Tea|Collins|c|m|Cucumber slice|std|1.5 oz Gin; 0.5 oz Lemon Ju
 London Fog Cocktail|Mug|n|b||std|1.5 oz Gin; 0.75 oz Vanilla Syrup; 4 oz Earl Grey Tea; 1.5 oz Milk
 Mezcal Mary|Collins|c|b|Celery, Lime wedge|std|2 oz Mezcal; 4 oz Tomato Juice; 0.5 oz Lime Juice; 2 dashes Worcestershire; 3 dashes Hot Sauce; 1 dash Celery Salt
 Whisky Yuzu Tea|Collins|c|b|Lemon wheel|std|1.5 oz Japanese Whisky; 0.5 oz Yuzu Juice; 0.75 oz Honey Syrup; 4 oz Iced Tea
+Lemon Iced Tea (zero proof)|Collins|c|m|Lemon wheel|std|5 oz Iced Tea; 0.75 oz Lemon Juice; 0.25 oz Simple Syrup
+Sparkling Iced Tea (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Iced Tea; 0.5 oz Lemon Juice; 0.25 oz Simple Syrup; top Soda Water
+Honey Lemon Soda (zero proof)|Collins|c|b|Lemon wheel|std|0.75 oz Lemon Juice; 0.5 oz Honey Syrup; top Soda Water
+Vanilla Cream Coffee (zero proof)|Rocks|c|m||std|3 oz Coffee; 1.5 oz Heavy Cream; 1.25 oz Vanilla Syrup
+Mezcal Piña Colada|Wine|x|z|Pineapple, Cherry|std|2 oz Mezcal; 1.5 oz Coconut Cream; 1.5 oz Pineapple Juice; 0.5 oz Lime Juice
+Mezcal Espresso Martini|Coupe|n|s|Coffee beans|std|1.5 oz Mezcal; 0.5 oz Coffee Liqueur; 1 oz Espresso; 0.25 oz Simple Syrup
+Mezcal Elderflower Collins|Collins|c|s|Lemon wheel|std|1.5 oz Mezcal; 0.75 oz Elderflower Liqueur; 0.75 oz Lemon Juice; 0.25 oz Simple Syrup; top Soda Water
+Mezcal Cranberry Soda|Collins|c|b|Lime wedge|std|1.5 oz Mezcal; 1.5 oz Cranberry Juice; 0.25 oz Lime Juice; top Soda Water
+Campari Paloma|Collins|c|b|Grapefruit slice|std|1.5 oz Blanco Tequila; 0.75 oz Campari; 1 oz Grapefruit Juice; 0.5 oz Lime Juice; 0.5 oz Agave Syrup; top Soda Water; rim Salt
+Cranberry Ginger Fizz (zero proof)|Collins|c|b|Lime wedge|std|2 oz Cranberry Juice; top Ginger Ale
+Mezcal White Russian|Rocks|c|b||std|1.5 oz Mezcal; 1 oz Coffee Liqueur; 1 oz Heavy Cream
+Mezcal Pineapple Sour|Rocks|c|s|Lime wheel|std|2 oz Mezcal; 1.5 oz Pineapple Juice; 0.75 oz Lime Juice; 0.5 oz Agave Syrup
+Mezcal Bramble|Rocks|x|s|Lemon wheel|std|1.5 oz Mezcal; 0.75 oz Lemon Juice; 0.25 oz Simple Syrup; 0.5 oz Crème de Mûre
+Mezcal Elderflower Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Elderflower Liqueur; 0.75 oz Lime Juice; 0.25 oz Agave Syrup
+Honey Fig Sour|Rocks|c|s|Lemon wheel|std|2 oz Bourbon; 0.75 oz Lemon Juice; 0.5 oz Fig Syrup; 0.25 oz Honey Syrup
+Smoky Old Fashioned|Rocks|r|t|Orange twist|std|1.75 oz Scotch; 0.25 oz Laphroaig; 0.25 oz Demerara Syrup; 2 dashes Angostura Bitters
+Smoky Scotch Sour|Rocks|c|s|Lemon wheel|std|1.5 oz Scotch; 0.5 oz Laphroaig; 0.75 oz Lemon Juice; 0.75 oz Honey Syrup
+Smoky Rob Roy|Coupe|n|t|Cherry|std|1.75 oz Scotch; 0.25 oz Laphroaig; 1 oz Sweet Vermouth; 2 dashes Angostura Bitters
+Smoky Scotch Highball|Collins|c|b|Lemon twist|std|1.5 oz Scotch; 0.25 oz Laphroaig; top Soda Water
+Smoky Iced Tea (zero proof)|Collins|c|m|Lemon wheel|std|5 oz Lapsang Souchong Tea; 0.5 oz Lemon Juice; 0.5 oz Honey Syrup
+Smoky Arnold Palmer (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 3 oz Lemonade
+Smoky Tea Fizz (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 0.5 oz Lemon Juice; 0.25 oz Honey Syrup; top Soda Water
+Smoky Grapefruit Cooler (zero proof)|Collins|c|b|Grapefruit slice|std|3 oz Lapsang Souchong Tea; 2 oz Grapefruit Juice; 0.5 oz Honey Syrup; top Soda Water
+Mezcal Hibiscus Cooler|Collins|c|b|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Hibiscus Syrup; 0.75 oz Lime Juice; top Soda Water
+Mezcal Hibiscus Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Hibiscus Syrup; 0.75 oz Lime Juice; 0.25 oz Triple Sec
 `;
 const NOTE = { 'Vodka Cranberry': 'Also called a Cape Codder', 'Kir Royale': 'Listed under the Kir', 'The Slope': 'Julie Reiner, Clover Club, Brooklyn', Newark: 'John Deragon and Jim Meehan, PDT, New York', 'Caribbean Queen': 'Natasha Bermudez, Llama San, New York', 'Away Colors': 'Zack Gelnaw-Rubin, Lion Lion', "Day-O' Fashioned": 'Robin Berwick, Bird of Paradise, Houston', Bushwick: 'Phil Ward, Death & Co, New York', Bensonhurst: 'Chad Solomon, Pegu Club, New York', 'Perfect BQE': 'Ivy Mix, Clover Club, Brooklyn', "Widow's Kiss": 'George Kappeler, New York, 1895', Conference: 'Brian Miller, Death & Co, New York', 'Elder Fashion': 'Phil Ward, Death & Co, New York', 'Elderflower Manhattan': 'Simon Difford', 'Venceremos': 'Won the 2016 Bacardí Legacy global final. Gn Chan, Angel\'s Share, New York', 'Clarita': 'Won the 2017 Bacardí Legacy global final. Ran Van Ongevalle, The Pharmacy, Belgium', 'Mariel': 'Runner-up, 2017 Bacardí Legacy global final. Kentaro Satoh, Yokohama', 'Anything Else': 'Runner-up, 2016 Bacardí Legacy global final. Lizaveta Molyavka, Minsk', 'Penicillin': 'Sam Ross, Milk & Honey, New York', 'Old Cuban': 'Audrey Saunders, New York', 'Naked and Famous': 'Joaquín Simó, Death & Co, New York', 'Oaxaca Old Fashioned': 'Phil Ward, Death & Co, New York', 'White Negroni': 'Wayne Collins', 'Amen Corner': 'Nick Brown, New York', 'Apóstol': 'Runner-up, 2017 Bacardí Legacy global final. Grace Tsai, Tainan', 'Greenpoint': 'Michael McIlroy, Milk & Honey, New York', 'Red Hook': 'Enzo Errico, Milk & Honey, New York', 'Carroll Gardens': 'Joaquín Simó', 'Guillotine': 'Yanni Kehagiaras, San Francisco', 'Revolver': 'Jon Santer, San Francisco', 'Division Bell': 'Phil Ward, Mayahuel, New York', 'Namesake': 'Tommy Klus, Portland, Oregon', 'Fall Manhattan': 'Chris Goggins, Chicago', 'Porn Star Martini': 'Douglas Ankrah, London' };
 // The researched drinks live in bars.js, made by src/build.js; an eighth part says who made the drink and what it won.
