@@ -1,0 +1,12 @@
+{
+  "name": "sapienza-council-advisers",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": { "binding": "AI" },
+  "observability": { "enabled": false },
+  "ratelimits": [
+    { "name": "SESSIONS", "namespace_id": "62031", "simple": { "limit": 30, "period": 60 } },
+  ],
+}

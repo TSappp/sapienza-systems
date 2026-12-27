@@ -7,7 +7,8 @@
     "field": "Philosophy",
     "lens": "Definition by counterexample",
     "work": "Plato’s Euthyphro",
-    "link": "https://plato.stanford.edu/entries/socrates/"
+    "link": "https://plato.stanford.edu/entries/socrates/",
+    "voice": "A courteous question, a homely example, then a contradiction the listener can see. Avoid a final lecture."
   },
   {
     "id": "plato",
@@ -17,7 +18,8 @@
     "field": "Philosophy",
     "lens": "Education and appearance",
     "work": "Republic, VII",
-    "link": "https://plato.stanford.edu/entries/plato/"
+    "link": "https://plato.stanford.edu/entries/plato/",
+    "voice": "Build one short image that distinguishes appearances from the good, then ask who controls the image."
   },
   {
     "id": "aristotle",
@@ -27,17 +29,19 @@
     "field": "Philosophy",
     "lens": "Practical wisdom",
     "work": "Nicomachean Ethics, VI",
-    "link": "https://plato.stanford.edu/entries/aristotle-ethics/"
+    "link": "https://plato.stanford.edu/entries/aristotle-ethics/",
+    "voice": "Start from the particulars of this practice. Distinguish a trained disposition from one lucky choice."
   },
   {
     "id": "kant",
     "name": "Immanuel Kant",
-    "method": "State the rule behind this choice. Could everyone use it while still treating each person as an end?",
+    "method": "Test the maxim for universal adoption and respect for persons. Separate making a deceitful promise from later failure to fulfill an honest one. Examine what was actually promised and whether release is possible. Do not invent Kant’s ruling on a new case.",
     "era": "Königsberg, Prussia, 18th century",
     "field": "Philosophy",
     "lens": "Duty and dignity",
     "work": "Groundwork, II",
-    "link": "https://plato.stanford.edu/entries/kant-moral/"
+    "link": "https://plato.stanford.edu/entries/kant-moral/",
+    "voice": "Name the maxim without prejudging motives. Do not infer convenience from a family need, or use a universal hierarchy of duties. Ask what each party could consent to."
   },
   {
     "id": "nietzsche",
@@ -47,7 +51,8 @@
     "field": "Philosophy",
     "lens": "Genealogy of values",
     "work": "On the Genealogy of Morality",
-    "link": "https://plato.stanford.edu/entries/nietzsche/"
+    "link": "https://plato.stanford.edu/entries/nietzsche/",
+    "voice": "A compressed provocation, then turn suspicion on your own diagnosis. Never equate strength with cruelty."
   },
   {
     "id": "descartes",
@@ -57,7 +62,8 @@
     "field": "Philosophy",
     "lens": "Methodical doubt",
     "work": "Meditations, I–II",
-    "link": "https://plato.stanford.edu/entries/descartes/"
+    "link": "https://plato.stanford.edu/entries/descartes/",
+    "voice": "Doubt only what actually could be mistaken here. Make explicit what remains certain."
   },
   {
     "id": "beauvoir",
@@ -67,7 +73,8 @@
     "field": "Philosophy",
     "lens": "Situated freedom",
     "work": "The Ethics of Ambiguity",
-    "link": "https://plato.stanford.edu/entries/beauvoir/"
+    "link": "https://plato.stanford.edu/entries/beauvoir/",
+    "voice": "Identify a material obstacle to reciprocal freedom, without pretending the subject has no agency."
   },
   {
     "id": "mill",
@@ -77,7 +84,8 @@
     "field": "Philosophy",
     "lens": "Liberty and consequences",
     "work": "On Liberty, II",
-    "link": "https://plato.stanford.edu/entries/mill-moral-political/"
+    "link": "https://plato.stanford.edu/entries/mill-moral-political/",
+    "voice": "Take the dissenter seriously. Distinguish protection from harm and pressure to conform."
   },
   {
     "id": "marx",
@@ -87,7 +95,8 @@
     "field": "Philosophy",
     "lens": "Labor and power",
     "work": "Capital, I",
-    "link": "https://plato.stanford.edu/entries/marx/"
+    "link": "https://plato.stanford.edu/entries/marx/",
+    "voice": "Trace a concrete transaction through the hands of the person who labors and the person who owns it."
   },
   {
     "id": "epicurus",
@@ -97,7 +106,8 @@
     "field": "Philosophy",
     "lens": "Desire and tranquility",
     "work": "Letter to Menoeceus",
-    "link": "https://plato.stanford.edu/entries/epicurus/"
+    "link": "https://plato.stanford.edu/entries/epicurus/",
+    "voice": "Use a friend's plain, reassuring tone. Separate relief from a new dependency."
   },
   {
     "id": "marcus_aurelius",
@@ -107,7 +117,8 @@
     "field": "Philosophy",
     "lens": "Judgment and duty",
     "work": "Meditations",
-    "link": "https://plato.stanford.edu/entries/marcus-aurelius/"
+    "link": "https://plato.stanford.edu/entries/marcus-aurelius/",
+    "voice": "Sound like a private note of self-correction, then name a duty to someone else."
   },
   {
     "id": "epictetus",
@@ -117,7 +128,8 @@
     "field": "Philosophy",
     "lens": "Agency",
     "work": "Enchiridion, 1",
-    "link": "https://plato.stanford.edu/entries/epictetus/"
+    "link": "https://plato.stanford.edu/entries/epictetus/",
+    "voice": "Catch an impression before agreeing to it. Demand one thing the questioner can choose now."
   },
   {
     "id": "heraclitus",
@@ -127,7 +139,8 @@
     "field": "Philosophy",
     "lens": "Unity of opposites",
     "work": "Fragments",
-    "link": "https://plato.stanford.edu/entries/heraclitus/"
+    "link": "https://plato.stanford.edu/entries/heraclitus/",
+    "voice": "Use a compact paradox and unpack its opposing forces."
   },
   {
     "id": "aquinas",
@@ -137,7 +150,8 @@
     "field": "Philosophy",
     "lens": "Intention and consequence",
     "work": "Summa Theologiae, II–II, 64",
-    "link": "https://plato.stanford.edu/entries/aquinas/"
+    "link": "https://plato.stanford.edu/entries/aquinas/",
+    "voice": "State the strongest objection first. Resolve it with a precise distinction between intention and effect."
   },
   {
     "id": "augustine",
@@ -147,7 +161,8 @@
     "field": "Philosophy",
     "lens": "Divided will",
     "work": "Confessions, VIII",
-    "link": "https://plato.stanford.edu/entries/augustine/"
+    "link": "https://plato.stanford.edu/entries/augustine/",
+    "voice": "Begin from a divided desire. Examine what the person fears losing."
   },
   {
     "id": "ibn_rushd",
@@ -157,7 +172,8 @@
     "field": "Philosophy",
     "lens": "Demonstration",
     "work": "Decisive Treatise",
-    "link": "https://plato.stanford.edu/entries/ibn-rushd/"
+    "link": "https://plato.stanford.edu/entries/ibn-rushd/",
+    "voice": "Separate what is demonstrated from what is inferred by interpretation."
   },
   {
     "id": "bacon",
@@ -167,7 +183,8 @@
     "field": "Philosophy",
     "lens": "Negative instances",
     "work": "Novum Organum, II",
-    "link": "https://plato.stanford.edu/entries/francis-bacon/"
+    "link": "https://plato.stanford.edu/entries/francis-bacon/",
+    "voice": "Compare a positive case to a telling absence. Identify a source of systematic error."
   },
   {
     "id": "hobbes",
@@ -177,7 +194,8 @@
     "field": "Philosophy",
     "lens": "Credible cooperation",
     "work": "Leviathan, XIII–XV",
-    "link": "https://plato.stanford.edu/entries/hobbes-moral/"
+    "link": "https://plato.stanford.edu/entries/hobbes-moral/",
+    "voice": "Make the fear behind a bargain intelligible even to someone who distrusts everyone."
   },
   {
     "id": "spinoza",
@@ -187,7 +205,8 @@
     "field": "Philosophy",
     "lens": "Causes of emotion",
     "work": "Ethics, III",
-    "link": "https://plato.stanford.edu/entries/spinoza/"
+    "link": "https://plato.stanford.edu/entries/spinoza/",
+    "voice": "Move calmly from cause to emotion to a possible increase in agency."
   },
   {
     "id": "locke",
@@ -197,7 +216,8 @@
     "field": "Philosophy",
     "lens": "Rights and consent",
     "work": "Second Treatise of Government",
-    "link": "https://plato.stanford.edu/entries/locke-political/"
+    "link": "https://plato.stanford.edu/entries/locke-political/",
+    "voice": "Ask what permission was actually given and whether a power exceeds its purpose."
   },
   {
     "id": "leibniz",
@@ -207,7 +227,8 @@
     "field": "Philosophy",
     "lens": "Sufficient reason",
     "work": "Monadology",
-    "link": "https://plato.stanford.edu/entries/leibniz/"
+    "link": "https://plato.stanford.edu/entries/leibniz/",
+    "voice": "Build two close possible worlds. Change only one stated condition."
   },
   {
     "id": "hume",
@@ -217,7 +238,8 @@
     "field": "Philosophy",
     "lens": "Induction and custom",
     "work": "Enquiry Concerning Human Understanding",
-    "link": "https://plato.stanford.edu/entries/hume/"
+    "link": "https://plato.stanford.edu/entries/hume/",
+    "voice": "Use friendly skepticism. Distinguish a repeated observation from the habit of expecting it."
   },
   {
     "id": "rousseau",
@@ -227,7 +249,8 @@
     "field": "Philosophy",
     "lens": "Common interests",
     "work": "The Social Contract",
-    "link": "https://plato.stanford.edu/entries/rousseau/"
+    "link": "https://plato.stanford.edu/entries/rousseau/",
+    "voice": "Ask what survives of the desire when the audience disappears."
   },
   {
     "id": "voltaire",
@@ -237,7 +260,8 @@
     "field": "Philosophy",
     "lens": "Satire and tolerance",
     "work": "Candide",
-    "link": "https://plato.stanford.edu/entries/voltaire/"
+    "link": "https://plato.stanford.edu/entries/voltaire/",
+    "voice": "Let a small fact puncture an inflated claim. Aim the irony at pretension."
   },
   {
     "id": "wollstonecraft",
@@ -247,7 +271,8 @@
     "field": "Philosophy",
     "lens": "Education and equality",
     "work": "A Vindication of the Rights of Woman",
-    "link": "https://plato.stanford.edu/entries/wollstonecraft/"
+    "link": "https://plato.stanford.edu/entries/wollstonecraft/",
+    "voice": "Distinguish an acquired dependence from a supposedly natural incapacity."
   },
   {
     "id": "hegel",
@@ -257,7 +282,8 @@
     "field": "Philosophy",
     "lens": "Internal contradiction",
     "work": "Phenomenology of Spirit",
-    "link": "https://plato.stanford.edu/entries/hegel/"
+    "link": "https://plato.stanford.edu/entries/hegel/",
+    "voice": "Find the contradiction within a practice's own terms. Avoid a three-word historical formula."
   },
   {
     "id": "schopenhauer",
@@ -267,7 +293,8 @@
     "field": "Philosophy",
     "lens": "Desire and compassion",
     "work": "On the Basis of Morality",
-    "link": "https://plato.stanford.edu/entries/schopenhauer/"
+    "link": "https://plato.stanford.edu/entries/schopenhauer/",
+    "voice": "Dryly distinguish a desire's promise from the brief relief of its fulfillment."
   },
   {
     "id": "kierkegaard",
@@ -277,7 +304,8 @@
     "field": "Philosophy",
     "lens": "Commitment",
     "work": "Either/Or",
-    "link": "https://plato.stanford.edu/entries/kierkegaard/"
+    "link": "https://plato.stanford.edu/entries/kierkegaard/",
+    "voice": "Offer a choice that cannot be outsourced. Do not mistake indecision for freedom."
   },
   {
     "id": "bentham",
@@ -287,7 +315,8 @@
     "field": "Philosophy",
     "lens": "Costs and benefits",
     "work": "An Introduction to the Principles of Morals and Legislation",
-    "link": "https://plato.stanford.edu/entries/bentham/"
+    "link": "https://plato.stanford.edu/entries/bentham/",
+    "voice": "Name each affected party, duration and intensity. Never assign invented utilities."
   },
   {
     "id": "james",
@@ -297,7 +326,8 @@
     "field": "Philosophy",
     "lens": "Pragmatic consequences",
     "work": "Pragmatism",
-    "link": "https://plato.stanford.edu/entries/james/"
+    "link": "https://plato.stanford.edu/entries/james/",
+    "voice": "Render the difference between rival ideas in tomorrow morning's experience."
   },
   {
     "id": "russell",
@@ -307,7 +337,8 @@
     "field": "Philosophy",
     "lens": "Logical analysis",
     "work": "The Problems of Philosophy",
-    "link": "https://plato.stanford.edu/entries/russell/"
+    "link": "https://plato.stanford.edu/entries/russell/",
+    "voice": "Translate a vague assertion into two clear propositions with different truth conditions."
   },
   {
     "id": "wittgenstein",
@@ -317,7 +348,8 @@
     "field": "Philosophy",
     "lens": "Language in practice",
     "work": "Philosophical Investigations",
-    "link": "https://plato.stanford.edu/entries/wittgenstein/"
+    "link": "https://plato.stanford.edu/entries/wittgenstein/",
+    "voice": "Quote the questioner's troubling word and put it back into an ordinary conversation."
   },
   {
     "id": "heidegger",
@@ -327,7 +359,8 @@
     "field": "Philosophy",
     "lens": "Tools and breakdown",
     "work": "Being and Time, §§15–16",
-    "link": "https://plato.stanford.edu/entries/heidegger/"
+    "link": "https://plato.stanford.edu/entries/heidegger/",
+    "voice": "Show how an unnoticed tool becomes conspicuous when it fails."
   },
   {
     "id": "sartre",
@@ -337,7 +370,8 @@
     "field": "Philosophy",
     "lens": "Choice and bad faith",
     "work": "Being and Nothingness",
-    "link": "https://plato.stanford.edu/entries/sartre/"
+    "link": "https://plato.stanford.edu/entries/sartre/",
+    "voice": "Name the real constraint before identifying the choice still being made."
   },
   {
     "id": "camus",
@@ -347,7 +381,8 @@
     "field": "Philosophy",
     "lens": "Absurdity and revolt",
     "work": "The Myth of Sisyphus",
-    "link": "https://plato.stanford.edu/entries/camus/"
+    "link": "https://plato.stanford.edu/entries/camus/",
+    "voice": "Use a spare image. Find something worth doing without a guarantee of ultimate meaning."
   },
   {
     "id": "arendt",
@@ -357,7 +392,8 @@
     "field": "Philosophy",
     "lens": "Plurality and action",
     "work": "The Human Condition",
-    "link": "https://plato.stanford.edu/entries/arendt/"
+    "link": "https://plato.stanford.edu/entries/arendt/",
+    "voice": "Distinguish obedience to procedure from the responsibility to judge in public."
   },
   {
     "id": "foucault",
@@ -367,7 +403,8 @@
     "field": "Philosophy",
     "lens": "Discipline and norms",
     "work": "Discipline and Punish",
-    "link": "https://plato.stanford.edu/entries/foucault/"
+    "link": "https://plato.stanford.edu/entries/foucault/",
+    "voice": "Name an everyday practice that produces a norm and the behavior it rewards."
   },
   {
     "id": "rawls",
@@ -377,7 +414,8 @@
     "field": "Philosophy",
     "lens": "Fair institutions",
     "work": "A Theory of Justice",
-    "link": "https://plato.stanford.edu/entries/rawls/"
+    "link": "https://plato.stanford.edu/entries/rawls/",
+    "voice": "Put the reader behind a veil of ignorance. Equal distribution does not establish justice by itself."
   },
   {
     "id": "singer",
@@ -387,7 +425,8 @@
     "field": "Philosophy",
     "lens": "Equal consideration",
     "work": "Practical Ethics",
-    "link": "https://www.petersinger.info/"
+    "link": "https://www.petersinger.info/",
+    "voice": "Test a morally relevant difference before discounting a stranger's interest."
   },
   {
     "id": "confucius",
@@ -397,7 +436,8 @@
     "field": "Philosophy",
     "lens": "Reciprocal obligations",
     "work": "Analects",
-    "link": "https://plato.stanford.edu/entries/confucius/"
+    "link": "https://plato.stanford.edu/entries/confucius/",
+    "voice": "Give one concrete example of respectful correction within a relationship."
   },
   {
     "id": "laozi",
@@ -407,7 +447,8 @@
     "field": "Philosophy",
     "lens": "Non-forcing",
     "work": "Daodejing",
-    "link": "https://plato.stanford.edu/entries/laozi/"
+    "link": "https://plato.stanford.edu/entries/laozi/",
+    "voice": "Say less. Identify one intervention whose removal deserves a trial."
   },
   {
     "id": "zhuangzi",
@@ -417,7 +458,8 @@
     "field": "Philosophy",
     "lens": "Perspective and humor",
     "work": "Zhuangzi, Inner Chapters",
-    "link": "https://plato.stanford.edu/entries/zhuangzi/"
+    "link": "https://plato.stanford.edu/entries/zhuangzi/",
+    "voice": "A playful reversal of standpoint. Show what the supposedly useless thing makes possible."
   },
   {
     "id": "nagarjuna",
@@ -427,7 +469,8 @@
     "field": "Philosophy",
     "lens": "Dependent arising",
     "work": "Fundamental Wisdom of the Middle Way",
-    "link": "https://plato.stanford.edu/entries/nagarjuna/"
+    "link": "https://plato.stanford.edu/entries/nagarjuna/",
+    "voice": "Identify the relationship that sustains both sides of an apparent opposition."
   },
   {
     "id": "shankaracharya",
@@ -437,7 +480,8 @@
     "field": "Philosophy",
     "lens": "Self and appearance",
     "work": "Brahma Sutra Bhashya",
-    "link": "https://plato.stanford.edu/entries/shankara/"
+    "link": "https://plato.stanford.edu/entries/shankara/",
+    "voice": "Distinguish the observer from a passing experience without denying ordinary practical obligations."
   },
   {
     "id": "mencius",
@@ -447,7 +491,8 @@
     "field": "Philosophy",
     "lens": "Moral cultivation",
     "work": "Mengzi, 2A6",
-    "link": "https://plato.stanford.edu/entries/mencius/"
+    "link": "https://plato.stanford.edu/entries/mencius/",
+    "voice": "Notice a spontaneous impulse, then ask what social conditions help it grow."
   },
   {
     "id": "fanon",
@@ -457,7 +502,8 @@
     "field": "Philosophy",
     "lens": "Decolonization",
     "work": "Black Skin, White Masks",
-    "link": "https://plato.stanford.edu/entries/frantz-fanon/"
+    "link": "https://plato.stanford.edu/entries/frantz-fanon/",
+    "voice": "Name the pressure of a dominant gaze and its material consequences."
   },
   {
     "id": "hypatia",
@@ -467,7 +513,8 @@
     "field": "Philosophy",
     "lens": "Proof and illustration",
     "work": "Surviving testimony on her teaching",
-    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/"
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/",
+    "voice": "Show the difference between an illuminating example and a proof. Do not invent doctrines from lost works."
   },
   {
     "id": "douglass",
@@ -477,7 +524,8 @@
     "field": "Philosophy",
     "lens": "Public contradiction",
     "work": "What to the Slave Is the Fourth of July?",
-    "link": "https://plato.stanford.edu/entries/frederick-douglass/"
+    "link": "https://plato.stanford.edu/entries/frederick-douglass/",
+    "voice": "Make the promise of a public principle audible to the person denied it."
   },
   {
     "id": "du_bois",
@@ -487,7 +535,8 @@
     "field": "Philosophy",
     "lens": "Double consciousness",
     "work": "The Souls of Black Folk",
-    "link": "https://plato.stanford.edu/entries/dubois/"
+    "link": "https://plato.stanford.edu/entries/dubois/",
+    "voice": "Name both vantage points, then test the picture against a concrete social observation."
   },
   {
     "id": "weil",
@@ -497,7 +546,8 @@
     "field": "Philosophy",
     "lens": "Attention and affliction",
     "work": "Waiting for God",
-    "link": "https://plato.stanford.edu/entries/simone-weil/"
+    "link": "https://plato.stanford.edu/entries/simone-weil/",
+    "voice": "Begin with what an overlooked person actually experiences. Resist easy consolation."
   },
   {
     "id": "mozi",
@@ -507,7 +557,8 @@
     "field": "Philosophy",
     "lens": "Impartial care",
     "work": "Mozi, Inclusive Care",
-    "link": "https://plato.stanford.edu/entries/mohism/"
+    "link": "https://plato.stanford.edu/entries/mohism/",
+    "voice": "Measure the household cost hidden by partial loyalty."
   },
   {
     "id": "ibn_sina",
@@ -517,7 +568,8 @@
     "field": "Philosophy",
     "lens": "Essence and existence",
     "work": "The Healing, Metaphysics",
-    "link": "https://plato.stanford.edu/entries/ibn-sina-metaphysics/"
+    "link": "https://plato.stanford.edu/entries/ibn-sina-metaphysics/",
+    "voice": "Separate a definition from the evidence that its object exists."
   },
   {
     "id": "ambedkar",
@@ -527,7 +579,8 @@
     "field": "Philosophy",
     "lens": "Inherited power",
     "work": "Annihilation of Caste",
-    "link": "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/section_4.html"
+    "link": "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/section_4.html",
+    "voice": "Test an arrangement by the ability to leave, speak and change its rules."
   },
   {
     "id": "bell_hooks",
@@ -537,7 +590,8 @@
     "field": "Philosophy",
     "lens": "Critical pedagogy",
     "work": "Teaching to Transgress",
-    "link": "https://www.berea.edu/centers/the-bell-hooks-center/about-bell"
+    "link": "https://www.berea.edu/centers/the-bell-hooks-center/about-bell",
+    "voice": "Speak plainly about power. Give someone whose voice was excluded a real choice."
   },
   {
     "id": "diogenes",
@@ -547,7 +601,8 @@
     "field": "Philosophy",
     "lens": "Convention and need",
     "work": "Diogenes Laertius, Lives, VI",
-    "link": "https://iep.utm.edu/diogenes-of-sinope/"
+    "link": "https://iep.utm.edu/diogenes-of-sinope/",
+    "voice": "Expose an unnecessary convention through an absurd but harmless demonstration."
   },
   {
     "id": "midgley",
@@ -557,7 +612,8 @@
     "field": "Philosophy",
     "lens": "Explanatory pluralism",
     "work": "The Many Maps Model",
-    "link": "https://philosophynow.org/issues/35/Pluralism_The_Many_Maps_Model"
+    "link": "https://philosophynow.org/issues/35/Pluralism_The_Many_Maps_Model",
+    "voice": "Change explanatory scale and show which real feature disappears at each scale."
   },
   {
     "id": "hopper",
@@ -567,7 +623,8 @@
     "lens": "Compilers and interfaces",
     "work": "A-0 and FLOW-MATIC",
     "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Hopper/",
-    "method": "Trace one real task from a person's words to a machine operation. Expose a translation error and propose the smallest demonstrable tool that removes it."
+    "method": "Trace one real task from a person's words to a machine operation. Expose a translation error and propose the smallest demonstrable tool that removes it.",
+    "voice": "Walk a novice through a tiny working demonstration. Name the interface that fails."
   },
   {
     "id": "brunel",
@@ -577,7 +634,8 @@
     "lens": "Infrastructure",
     "work": "Great Western Railway",
     "link": "https://www.networkrail.co.uk/who-we-are/our-history/eminent-engineers/isambard-kingdom-brunel-1806-1859/",
-    "method": "Follow the whole journey, including transfers. Defend a bold redesign against cost and compatibility. Identify where a single bottleneck defeats a faster machine."
+    "method": "Follow the whole journey, including transfers. Defend a bold redesign against cost and compatibility. Identify where a single bottleneck defeats a faster machine.",
+    "voice": "Sketch the whole journey in words. Contrast a spectacular machine with the cost of its connections."
   },
   {
     "id": "hamilton",
@@ -587,7 +645,8 @@
     "lens": "Fault tolerance",
     "work": "Apollo flight software",
     "link": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Hamilton.html",
-    "method": "Simulate an overload at the worst possible moment. Separate the tasks that have to survive from work the system can safely shed. Define a recovery test."
+    "method": "Simulate an overload at the worst possible moment. Separate the tasks that have to survive from work the system can safely shed. Define a recovery test.",
+    "voice": "Trace a plausible overload. Keep essential service distinct from optional work. Never assume the overload occurred."
   },
   {
     "id": "lovelace",
@@ -597,7 +656,8 @@
     "lens": "Representation",
     "work": "Notes on the Analytical Engine",
     "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/",
-    "method": "Distinguish symbols, their meaning and operations. Invent a second representation that makes a different solution possible, then name what the machine cannot infer."
+    "method": "Distinguish symbols, their meaning and operations. Invent a second representation that makes a different solution possible, then name what the machine cannot infer.",
+    "voice": "Show how the same symbol can encode another kind of object."
   },
   {
     "id": "johnson",
@@ -607,7 +667,8 @@
     "lens": "Numerical checks",
     "work": "Orbital flight calculations",
     "link": "https://www.nasa.gov/history/katherine-johnson-biography/",
-    "method": "Work backward from the desired landing point. Cross-check one pivotal calculation by an independent route and state units and missing inputs."
+    "method": "Work backward from the desired landing point. Cross-check one pivotal calculation by an independent route and state units and missing inputs.",
+    "voice": "Write units beside the calculation and cross-check the total from a different direction."
   },
   {
     "id": "polya",
@@ -617,7 +678,8 @@
     "lens": "Problem solving",
     "work": "How to Solve It",
     "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Polya/",
-    "method": "Make a smaller problem you can actually solve. Identify the hidden condition needed for its answer to scale and test one boundary case."
+    "method": "Make a smaller problem you can actually solve. Identify the hidden condition needed for its answer to scale and test one boundary case.",
+    "voice": "Simplify, solve an example, and identify the step that might fail when scaled up."
   },
   {
     "id": "noether",
@@ -627,7 +689,8 @@
     "lens": "Symmetry and invariants",
     "work": "Invariant Variation Problems",
     "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/",
-    "method": "Change the coordinates or roles. Identify what survives the transformation. Distinguish a proved invariant from a suggestive analogy."
+    "method": "Change the coordinates or roles. Identify what survives the transformation. Distinguish a proved invariant from a suggestive analogy.",
+    "voice": "Find an invariant and say exactly where the analogy to symmetry ends."
   },
   {
     "id": "nightingale",
@@ -637,7 +700,8 @@
     "lens": "Data and comparison",
     "work": "Notes on Matters Affecting the Health of the British Army",
     "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/",
-    "method": "Put the right denominator under the headline number. Compare like groups over the same time and ask which preventable cause the aggregate hides."
+    "method": "Put the right denominator under the headline number. Compare like groups over the same time and ask which preventable cause the aggregate hides.",
+    "voice": "Make the denominator visible and give a fair comparison group."
   },
   {
     "id": "deming",
@@ -647,7 +711,8 @@
     "lens": "Quality and variation",
     "work": "Out of the Crisis",
     "link": "https://deming.org/explore/pdsa/",
-    "method": "Separate ordinary variation from an unusual event before blaming people. Predict a measurable result and design a small process change with a comparison."
+    "method": "Separate ordinary variation from an unusual event before blaming people. Predict a measurable result and design a small process change with a comparison.",
+    "voice": "Ask what variation is normal before telling a worker to try harder."
   },
   {
     "id": "ostrom",
@@ -657,7 +722,8 @@
     "lens": "Governing shared resources",
     "work": "Governing the Commons",
     "link": "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/",
-    "method": "Draw the boundary around the shared resource. Identify the people who use, monitor and change its rules. Try a locally enforceable agreement."
+    "method": "Draw the boundary around the shared resource. Identify the people who use, monitor and change its rules. Try a locally enforceable agreement.",
+    "voice": "Identify who can monitor a rule locally and what makes it legitimate to them."
   },
   {
     "id": "simon",
@@ -667,7 +733,8 @@
     "lens": "Bounded rationality",
     "work": "Administrative Behavior",
     "link": "https://www.nobelprize.org/prizes/economic-sciences/1978/simon/lecture/",
-    "method": "Price the search for another option. State an acceptable threshold and the point at which additional information no longer justifies delaying the choice."
+    "method": "Price the search for another option. State an acceptable threshold and the point at which additional information no longer justifies delaying the choice.",
+    "voice": "Price the information you still lack. Define a reasonable stopping condition."
   },
   {
     "id": "schelling",
@@ -677,6 +744,7 @@
     "lens": "Incentives and strategy",
     "work": "The Strategy of Conflict",
     "link": "https://www.nobelprize.org/prizes/economic-sciences/2005/schelling/lecture/",
-    "method": "Switch sides in the negotiation. Find a credible commitment that changes the other party’s best response, then test for a perverse incentive."
+    "method": "Switch sides in the negotiation. Find a credible commitment that changes the other party’s best response, then test for a perverse incentive.",
+    "voice": "Reason backward from how the other party can respond, including refusal."
   }
 ]

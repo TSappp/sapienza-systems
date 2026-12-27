@@ -1,0 +1,790 @@
+@font-face {
+  font-family: ForumText;
+  src: url("/council/dm-sans-latin-wght-normal-DZLx6dj7.woff2");
+  font-display: swap;
+  font-weight: 100 1000;
+}
+@font-face {
+  font-family: ForumSerif;
+  src: url("/council/eb-garamond-latin-400-normal-BKo5Ze7N.woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: ForumSerif;
+  src: url("/council/eb-garamond-latin-400-italic-B_skiSp4.woff2");
+  font-style: italic;
+  font-display: swap;
+}
+.council {
+  --ink: #153934;
+  --green: #10332f;
+  --paper: #f6f3ea;
+  --gold: #ecc994;
+  --muted: #576862;
+  --line: #dcdcd1;
+  --rust: #984221;
+  --serif: ForumSerif, Georgia, serif;
+  min-height: 100svh;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    16px/1.55 ForumText,
+    Arial,
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.council h1,
+.council h2,
+.council h3 {
+  font: 400 38px/1.1 var(--serif);
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+.council h3 {
+  font-size: 27px;
+  margin: 28px 0 8px;
+}
+.council button,
+.council select {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+.council :focus-visible {
+  outline: 3px solid #ce9554;
+  outline-offset: 3px;
+}
+.council button:hover,
+.council summary:hover,
+.council a:hover {
+  color: var(--rust);
+}
+.council button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.council small {
+  color: var(--muted);
+  font-size: 13px;
+  display: block;
+}
+.council input,
+.council textarea {
+  border: 0;
+  background: transparent;
+  width: 100%;
+  display: block;
+  border-radius: 0;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+}
+.council textarea::placeholder,
+.council input::placeholder {
+  color: #6a7771;
+}
+.council .cap,
+.council .forum-hero {
+  background: var(--green);
+  color: #fff9ea;
+}
+.council .mast,
+.council .pairing,
+.council .deskbar,
+.council .toplinks,
+.council .wordmark,
+.council .row,
+.council .speaker,
+.council .lineup,
+.council .tools,
+.council .roster,
+.council .filters,
+.council .progress {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.council .mast,
+.council .pairing {
+  justify-content: space-between;
+}
+.council .mast {
+  max-width: 1320px;
+  width: 92%;
+  margin: auto;
+  padding: 18px 0;
+  border-bottom: 1px solid #ffefbe30;
+}
+.council .wordmark {
+  text-decoration: none;
+  font: 27px/1 var(--serif);
+  letter-spacing: -0.03em;
+  gap: 12px;
+}
+.council .wordmark svg {
+  color: var(--gold);
+}
+.council .toplinks {
+  gap: 30px;
+  font-weight: 500;
+  font-size: 14px;
+}
+.council .mast a:hover,
+.council .mast button:hover {
+  color: var(--gold);
+}
+.council .forum-watch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 8px 18px;
+  border: 1px solid #efd09e75;
+  border-radius: 30px;
+  color: #ffdeae;
+}
+.council .forum-watch span {
+  font-size: 19px;
+  line-height: 1;
+}
+.council .forum-hero {
+  text-align: center;
+  position: relative;
+  padding: 40px 16px 148px;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #25544a 0, transparent 58%), var(--green);
+}
+.council .orbits {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(#0002, #000 20%, #0004 76%, transparent);
+}
+.council .orbits div {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: 1250px;
+  height: 380px;
+  border: 1px solid #e3ce9440;
+  border-radius: 100%;
+  transform: translate(-50%, -50%) rotate(-12deg);
+}
+.council .orbits div:nth-child(2) {
+  transform: translate(-50%, -50%) rotate(12deg);
+}
+.council .orbits div:nth-child(3) {
+  transform: translate(-50%, -50%) rotate(0);
+  width: 1560px;
+  height: 550px;
+}
+.council .arc {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 26px;
+  isolation: isolate;
+}
+.council .face {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  background: #12382f center/cover;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px #17342c22;
+}
+.council .arc button {
+  position: relative;
+  display: flex;
+  margin: 0 -0.45vw;
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 3px var(--green),
+    0 8px 28px #001b1855;
+}
+.council .arc .face {
+  width: clamp(56px, 8vw, 98px);
+  border: 1px solid #dcaf78;
+}
+.council .arc button:is(:first-child, :last-child) {
+  transform: translateY(18px) scale(0.77);
+}
+.council .arc button:is(:nth-child(2), :nth-child(6)) {
+  z-index: 1;
+  transform: translateY(5px) scale(0.89);
+}
+.council .arc button:is(:nth-child(3), :nth-child(5)) {
+  z-index: 2;
+}
+.council .arc button:nth-child(4) {
+  z-index: 3;
+  transform: translateY(-4px) scale(1.12);
+}
+.council .arc button:hover {
+  z-index: 5;
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.council .forum-hero h1 {
+  font-size: clamp(49px, 6vw, 84px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.council .forum-hero h1 em {
+  color: var(--gold);
+  font-weight: 400;
+}
+.council .forum-hero p {
+  margin: 14px auto 0;
+  font-size: 18px;
+  line-height: 1.48;
+  color: #d6e2d8;
+  max-width: 575px;
+  text-wrap: balance;
+}
+.council .page {
+  margin: auto;
+  max-width: 880px;
+  width: 90%;
+  padding-bottom: 76px;
+}
+.council .desk {
+  position: relative;
+  background: #fffef9;
+  border: 1px solid #fffefa;
+  border-radius: 20px;
+  padding: 23px 26px 18px;
+  margin-top: -113px;
+  box-shadow:
+    0 10px 40px #182d2114,
+    0 2px 6px #16251313;
+}
+.council .desk textarea {
+  min-height: 90px;
+  font: 25px/1.32 var(--serif);
+  resize: vertical;
+  padding: 3px 4px;
+}
+.council .desk textarea:focus {
+  outline: none;
+}
+.council .desk:focus-within {
+  box-shadow:
+    0 0 0 3px #c5a679,
+    0 12px 42px #182d2120;
+}
+.council .deskbar {
+  border-top: 1px solid var(--line);
+  margin-top: 10px;
+  padding-top: 14px;
+  font-size: 14px;
+  gap: 22px;
+  font-weight: 600;
+}
+.council .deskbar button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+}
+.council button.forum-go {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  background: var(--green);
+  color: #fffaf0;
+  border-radius: 10px;
+  padding: 13px 21px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.council button.forum-go:hover {
+  background: #235448;
+  color: white;
+}
+.council .forum-go span {
+  font-size: 21px;
+  line-height: 1;
+  color: #ffdaa1;
+}
+.council .deskbar .forum-go {
+  margin-left: auto;
+}
+.council .fine {
+  text-align: center;
+  margin: 18px 0 34px;
+}
+.council .fine button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.council .eyebrow,
+.council .mini {
+  font:
+    700 11px ForumText,
+    Arial,
+    sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--rust);
+}
+.council .eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 12px;
+}
+.council .eyebrow:before,
+.council .eyebrow:after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d9d5c8;
+}
+.council .examples button {
+  display: grid;
+  grid-template-columns: 105px 1fr 20px;
+  width: 100%;
+  align-items: center;
+  gap: 16px;
+  text-align: left;
+  padding: 16px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.council .examples b {
+  font-size: 13px;
+  font-weight: 600;
+  color: #45655c;
+}
+.council .examples span {
+  font: 21px/1.27 var(--serif);
+}
+.council .examples i {
+  font-style: normal;
+  color: var(--rust);
+}
+.council .meet {
+  display: block;
+  margin: 32px auto;
+  font-size: 15px;
+  font-weight: 600;
+}
+.council dialog {
+  width: min(650px, 96vw);
+  max-width: none;
+  max-height: 89svh;
+  background: #fffef9;
+  color: var(--ink);
+  border: 0;
+  border-radius: 18px;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+.council dialog::backdrop {
+  background: #041e1cd1;
+}
+body:has(.council dialog[open]) {
+  overflow: hidden;
+}
+.council .forum-sheet {
+  padding: 30px;
+}
+.council .forum-sheet h2 {
+  font-size: 34px;
+}
+.council .forum-sheet p {
+  margin: 12px 0;
+}
+.council .forum-sheet .xc {
+  font-size: 26px;
+  padding: 2px 10px;
+}
+.council .forum-sheet input,
+.council .forum-sheet textarea,
+.council .follow textarea {
+  background: #f8f7ef;
+  border: 1px solid #d3d8cc;
+  padding: 12px;
+  border-radius: 9px;
+  margin: 12px 0;
+}
+.council .row {
+  align-items: start;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+.council .row details,
+.council .row div,
+.council .row button:first-child {
+  flex: 1;
+  text-align: left;
+}
+.council .row summary {
+  list-style: none;
+}
+.council .row summary::-webkit-details-marker {
+  display: none;
+}
+.council summary {
+  cursor: pointer;
+}
+.council .row button.add {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border: 1px solid #becbc2;
+  border-radius: 50%;
+  font-size: 21px;
+}
+.council .filters,
+.council .roster,
+.council .tools {
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 14px 0;
+}
+.council .filters button,
+.council .roster button,
+.council .tools button {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 12px;
+  gap: 6px;
+  background: #f1f0e8;
+  border-radius: 22px;
+  font-size: 14px;
+}
+.council button[aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+}
+.council .roster button {
+  background: #e4ede6;
+}
+.council .roster .face {
+  width: 28px;
+}
+.council .invite {
+  padding: 14px;
+  background: #f3f0e4;
+  margin-bottom: 10px;
+}
+.council .invite button {
+  font-weight: 600;
+}
+.council .bio {
+  font-size: 15px;
+}
+.council .bio span,
+.council .bio small,
+.council .argument i {
+  color: #526963;
+}
+.council .pin {
+  position: sticky;
+  bottom: -1px;
+  background: #fffef9;
+  padding: 12px 0;
+  margin-bottom: -22px;
+  border-top: 1px solid var(--line);
+}
+.council [role="alert"] {
+  position: relative;
+  background: #ffebdd;
+  padding: 14px;
+  border-radius: 8px;
+  margin: 16px 0;
+  color: #833611;
+}
+.council .room {
+  max-width: 815px;
+  padding-top: 28px;
+}
+.council .room h1 {
+  margin: 22px 0 12px;
+  font-size: clamp(32px, 4vw, 48px);
+}
+.council .frame {
+  color: var(--muted);
+}
+.council .lineup {
+  flex-wrap: wrap;
+  margin: 22px 0 24px;
+  gap: 14px 24px;
+}
+.council .lineup button {
+  display: flex;
+  text-align: left;
+  align-items: center;
+  gap: 9px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.council .lineup small {
+  font-weight: 400;
+}
+.council .prompt {
+  padding: 14px 20px;
+  border-left: 3px solid #a68a60;
+  font: 23px var(--serif);
+}
+.council .progress {
+  margin: 20px 0;
+  color: #fff6de;
+  background: var(--green);
+  padding: 15px;
+  border-radius: 12px;
+}
+.council .progress svg {
+  color: var(--gold);
+  flex: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .council .progress svg {
+    animation: orbit 20s linear infinite;
+  }
+}
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.council .finding,
+.council .follow,
+.council .message,
+.council .argument {
+  background: #fffef9;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: clamp(18px, 3vw, 32px);
+  margin: 16px 0;
+}
+.council .finding h2 {
+  margin: 12px 0;
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.17;
+}
+.council .room p {
+  line-height: 1.62;
+  margin: 12px 0;
+}
+.council .room p:last-child {
+  margin-bottom: 0;
+}
+.council .trial,
+.council .rebuttal {
+  background: #e9efe5;
+  padding: 16px 20px;
+  border-radius: 9px;
+  margin: 16px 0;
+}
+.council .trial p {
+  margin: 4px 0;
+}
+.council .room details {
+  border-top: 1px solid #ccd3c5;
+  padding: 13px 0;
+}
+.council .room summary {
+  font-weight: 600;
+}
+.council .room table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 14px;
+  margin: 16px 0;
+}
+.council td,
+.council th {
+  border-bottom: 1px solid #d7d9ce;
+  padding: 6px;
+}
+.council .tools button {
+  border: 1px solid #b5c7b7;
+  background: none;
+}
+.council .speaker button {
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--rust);
+}
+.council .follow {
+  background: #e5ebdf;
+  border: 0;
+}
+.council .follow textarea {
+  background: #fffef9;
+}
+.council .follow label {
+  font: 26px var(--serif);
+}
+.council .follow select {
+  max-width: 54%;
+  font-size: 15px;
+}
+.council .records h2 {
+  font-size: 32px;
+  margin: 34px 0 8px;
+}
+.council .argument .face {
+  width: 38px;
+}
+@media (max-width: 760px) {
+  .council .mast {
+    padding: 13px 0;
+  }
+  .council .wordmark {
+    font-size: 23px;
+    gap: 7px;
+  }
+  .council .wordmark i,
+  .council .about {
+    display: none;
+  }
+  .council .wordmark svg {
+    width: 34px;
+    height: 34px;
+  }
+  .council .toplinks {
+    font-size: 13px;
+    gap: 14px;
+  }
+  .council .forum-watch {
+    padding: 7px 13px;
+    gap: 6px;
+  }
+  .council .forum-hero {
+    padding: 36px 12px 135px;
+  }
+  .council .arc .face {
+    width: 13vw;
+    max-width: 76px;
+  }
+  .council .arc button {
+    margin: 0 -0.45vw;
+  }
+  .council .forum-hero h1 {
+    font-size: clamp(39px, 9vw, 57px);
+  }
+  .council .forum-hero p {
+    font-size: 16px;
+    max-width: 450px;
+  }
+  .council .desk {
+    padding: 14px 16px;
+    margin-top: -106px;
+  }
+  .council .desk textarea {
+    font-size: 22px;
+  }
+  .council .deskbar {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-top: 6px;
+    font-size: 14px;
+  }
+  .council .deskbar .forum-go {
+    width: 100%;
+    margin-top: 4px;
+  }
+  .council .examples button {
+    grid-template-columns: 1fr 18px;
+    gap: 5px;
+  }
+  .council .examples b {
+    grid-column: 1/-1;
+    color: var(--rust);
+  }
+  .council .examples span {
+    font-size: 20px;
+  }
+  .council .fine {
+    font-size: 12px;
+    margin-bottom: 24px;
+  }
+  .council .forum-sheet {
+    padding: 18px;
+  }
+  .council .pin {
+    margin-bottom: -14px;
+  }
+  .council .lineup .face {
+    width: 38px;
+  }
+  .council .lineup small {
+    display: none;
+  }
+  .council .lineup {
+    gap: 8px 16px;
+  }
+  .council .row,
+  .council .pairing {
+    gap: 10px;
+  }
+  .council .row .face {
+    width: 40px;
+  }
+  .council .speaker {
+    gap: 9px;
+  }
+  .council .speaker strong {
+    line-height: 1.25;
+  }
+  .council .eyebrow {
+    letter-spacing: 0.12em;
+  }
+}
+@media (max-width: 420px) {
+  .council .wordmark {
+    font-size: 20px;
+  }
+  .council .wordmark svg {
+    width: 26px;
+  }
+  .council .forum-watch {
+    padding: 6px 9px;
+  }
+  .council .forum-watch span {
+    display: none;
+  }
+  .council .toplinks {
+    font-size: 12px;
+    gap: 10px;
+  }
+  .council .deskbar {
+    font-size: 13px;
+    justify-content: space-between;
+    gap: 4px;
+  }
+  .council .forum-hero h1 {
+    font-size: 10.1vw;
+  }
+  .council .forum-hero p {
+    font-size: 15px;
+  }
+  .council .desk textarea {
+    min-height: 82px;
+  }
+  .council .forum-hero p {
+    max-width: 340px;
+  }
+  .council .arc button {
+    margin: 0 -0.75vw;
+  }
+}
+.council .provisional {
+  color: #8a381f;
+  font-size: 15px;
+}
