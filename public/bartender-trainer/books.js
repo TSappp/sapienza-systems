@@ -1595,11 +1595,13 @@ From: Haus Alpenz | https://alpenz.com/recipe-WUddhVNO91.html
 
 # Willsour
 Glass: Collins
+Ice: Cubes
 Method: Shake and strain
 2 oz Pear Brandy
 0.25 oz Elderflower Liqueur
 0.5 oz Simple Syrup
 1 oz Lemon Juice
+Remember: The recipe names a tall glass but no ice; the cubes are our choice.
 From: Bar Assistant, Karlo Mikuš | https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/willsour
 
 # Yale Cocktail

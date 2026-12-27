@@ -148,7 +148,9 @@ const factsOf = d => [d.glass && { key: 'glass', kind: 'glass', want: d.glass },
   ...list(d.garnish).map(g => ({ key: 'g:' + strip(g), kind: 'garnish', want: g }))].filter(Boolean);
 // A printed menu often says what goes in but not how much. Then any pour of the right bottle is right.
 const measured = d => d.lines.some(l => l.amount != null);
-const amountOk = (g, w) => w.unit === 'add' || g.unit === w.unit && (w.amount == null || Math.abs(g.amount - w.amount) < .02 || (w.max && g.amount > w.amount && g.amount <= w.max + .02));
+// A line without an amount still has a sensible most: one egg white is about an ounce. A printed menu's bottles have no such line.
+const most = w => /egg white/i.test(w.name) ? 1 : /egg/i.test(w.name) ? 2 : w.shelf === 'extras' ? 1.5 : Infinity;
+const amountOk = (g, w) => w.unit === 'add' && (g.unit !== 'oz' || g.amount == null || g.amount <= most(w) + .02) || g.unit === w.unit && (w.amount == null || Math.abs(g.amount - w.amount) < .02 || (w.max && g.amount > w.amount && g.amount <= w.max + .02));
 
 // ---- Where and when each thing goes in ----
 // rim and rinse: the empty serving glass. base: the tin or the mixing glass (or the glass, for built drinks). last: after straining. free: either way is fine.
@@ -192,7 +194,7 @@ const MORE = { strong: 'the drink is stronger than it should be', liqueur: 'it t
 // One plain reason for a miss, or nothing when there is nothing useful to say.
 function why(r, d, b) {
   if (r.state === 'order') return '';
-  if (r.kind === 'pour') { const g = r.got, w = r.want; if (!g) return ''; if (g.unit !== w.unit) return w.unit === 'top' ? 'fill to the top instead of measuring' : w.unit === 'rinse' ? 'only coat the glass and tip it out' : ''; if (w.amount == null) return ''; const up = g.amount > (w.max || w.amount), t = up ? g.amount / (w.max || w.amount) : w.amount / g.amount, role = (up ? MORE : LESS)[ROLE(w)]; return role ? `${up && Math.abs(t - 2) < .01 ? 'twice as much: ' : !up && Math.abs(t - 2) < .01 ? 'half as much: ' : ''}${role}` : ''; }
+  if (r.kind === 'pour') { const g = r.got, w = r.want; if (!g) return ''; if (g.unit !== w.unit) return w.unit === 'add' ? /egg white/i.test(w.name) ? 'one egg white is about an ounce' : 'that is far more than the drink can take' : w.unit === 'top' ? 'fill to the top instead of measuring' : w.unit === 'rinse' ? 'only coat the glass and tip it out' : ''; if (w.amount == null) return ''; const up = g.amount > (w.max || w.amount), t = up ? g.amount / (w.max || w.amount) : w.amount / g.amount, role = (up ? MORE : LESS)[ROLE(w)]; return role ? `${up && Math.abs(t - 2) < .01 ? 'twice as much: ' : !up && Math.abs(t - 2) < .01 ? 'half as much: ' : ''}${role}` : ''; }
   if (r.kind === 'ice' && r.got) return r.want === 'None' ? 'it is served up. Ice is only for mixing' : '';
   if (r.kind !== 'method' || !r.got) return '';
   const w = r.want, g = r.got, S = /shake/i, T = /stir/i, D2 = /double/i;
@@ -331,6 +333,8 @@ const unitsFor = b => ({ spirits: ['oz', 'rinse'], liqueurs: ['oz', 'rinse'], wi
 const abvOf = l => { const n = strip(l.name); if (/\bna\b|non alc|zero|0%/.test(n)) return 0;
   if (l.shelf === 'spirits') return /overproof|cask|barrel proof|bonded|navy/.test(n) ? .5 : .4; if (l.shelf === 'bitters') return .45; if (l.shelf === 'wine') return /vermouth|sherry|port|lillet|cocchi|madeira/.test(n) ? .17 : .12;
   return l.shelf !== 'liqueurs' ? 0 : /absinthe/.test(n) ? .6 : /green chartreuse/.test(n) ? .55 : /cointreau|chartreuse|benedictine|drambuie|grand marnier|fernet/.test(n) ? .4 : /nonino|maraschino|triple sec|curacao/.test(n) ? .32 : /aperol|falernum/.test(n) ? .11 : .24; };
+// Zero proof means nothing with alcohol in it. The one exception (Thomas, December 2026): up to six dashes of Angostura.
+const noAlcohol = d => !!d.zero && d.lines.every(l => l.name === 'Angostura Bitters' && l.unit === 'dash' || !(abvOf(l) > 0) && !/\b(prosecco|champagne|sparkling wine|lager|stout|hard cider)\b/i.test(l.name.replace(/.*\b(na|non.alcoholic|alcohol.free)\b.*/i, ''))) && d.lines.reduce((n, l) => n + (l.shelf === 'bitters' && l.unit === 'dash' && /angostura/i.test(l.name) ? l.amount || 0 : 0), 0) <= 6;
 const isFill = l => l.unit === 'top' && (l.shelf === 'bubbles' || /juice|tea|lemonade/i.test(l.name)), inTin = l => l.shelf !== 'bubbles' && l.unit !== 'top' && !l.last;
 // Dave Arnold's measured curves (Liquid Intelligence, 2014): water added, as a share of the mix, from the strength of the mix.
 const CURVE = { shaken: x => -1.567 * x * x + 1.742 * x + .203, stirred: x => -1.21 * x * x + 1.246 * x + .145 };
@@ -380,6 +384,6 @@ function fit(d, size, melt) {
   return { ...d, lines, raw: d, fit: { size, how, guessed, rate, abv, tin, water: tin * rate, total: before + each * fills.length, stay: !!stay, loose: lines.filter(l => l.unit === 'splash' || l.unit === 'add').map(l => l.name) } };
 }
 
-const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, stage, inOrder, steps, needsDrink, mixes: MIXED, why, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, SPIRIT_RULE, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, dilution, fit, finish, balance, opinion };
+const api = { GLASSES, ICES, METHODS, UNITS, COUNTED, SHELVES, strip, shelfOf, readIngredient, readNumber, parseMenu, toText, nice, pour, list, factsOf, stage, inOrder, steps, needsDrink, mixes: MIXED, why, grade, changes, ROLE, ozOf, volOf, measured, FAMILIES, familyOf, SPIRITS, SPIRIT_RULE, spiritsOf, TASTES, tastesOf, stationOf, unitsFor, abvOf, noAlcohol, dilution, fit, finish, balance, opinion };
 if (typeof module !== 'undefined') module.exports = api; else root.BT = api;
 })(typeof window !== 'undefined' ? window : globalThis);

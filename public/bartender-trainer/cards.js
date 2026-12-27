@@ -31,7 +31,7 @@ const SPIRITS = E.SPIRITS.map(s => s[0]), SEASONS = E.SEASONS.map(s => s[0]), ST
 const SETS = { stirred: ['old', 'manhattan', 'negroni'], shaken: ['sour', 'daisy', 'other'], tall: ['tall', 'spritz', 'highball', 'savory'] };
 // picks says where the drinks come from. by narrows that to some spirits, some seasons, or to stirred, shaken or tall.
 const inDecks = (x, picks, by = []) => { const only = (all, has) => { const l = by.filter(k => all.includes(k)); return !l.length || l.some(has); }; return from(x, picks) && only(SPIRITS, k => x.spirits.includes(k)) && only(SEASONS, k => x.seasons.includes(k)) && only(STYLES.map(s => s[0]), k => x.style === k); };
-const from = (x, picks) => picks.includes('all') || picks.includes(x.status) || (picks.includes('zero') && !!x.d.zero) || (picks.includes('newest') && !!x.newest);
+const from = (x, picks) => picks.includes('all') || picks.includes(x.status) || (picks.includes('zero') && E.noAlcohol(x.d)) || (picks.includes('newest') && !!x.newest);
 
 const KINDS = { spec: ['Full recipe', 'See the name, recall every ingredient and amount'], serve: ['Glass, ice, method, garnish', 'See the name, recall how it is served'], amounts: ['Amounts only', 'See the ingredients, recall each pour'], name: ['Name the drink', 'See the ingredients, recall the name'], change: ['What changed', 'For drinks whose spec is different from an earlier recipe'] };
 const cardsOf = (x, kinds) => ['spec', 'serve', 'amounts', 'name', 'change'].filter(k => kinds.includes(k) && (k !== 'change' || x.changes) && (k !== 'serve' || x.d.glass || x.d.garnish) && (k !== 'amounts' || x.d.lines.some(l => l.amount != null))).map(k => ({ id: x.key + '|' + k, kind: k, x }));
