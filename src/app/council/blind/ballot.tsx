@@ -141,12 +141,12 @@ export default function Ballot() {
   }
   return (
     <main className="council readings">
-      <header className="cap">
+      <div className="cap">
         <div className="reading-width">
           <a href="/council">← The Council</a>
           <span>Blind reading &nbsp; / &nbsp; 01</span>
         </div>
-      </header>
+      </div>
       <div className="reading-width">
         {error && <p role="alert">{error}</p>}
         {!d ? (
@@ -195,7 +195,7 @@ export default function Ballot() {
                 ))}
               </div>
               <button disabled={!choice || !reason} onClick={record} className="forum-go">
-                {i === cases.length - 1 ? "Reveal the results" : "Save & continue"} <span>→</span>
+                {i === cases.length - 1 ? "Reveal the results" : "Save & continue"} <span aria-hidden>→</span>
               </button>
               <small>Votes stay in this browser. No new AI calls or credit use.</small>
             </section>
