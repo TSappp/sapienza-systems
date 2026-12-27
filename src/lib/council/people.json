@@ -1,0 +1,682 @@
+[
+  {
+    "id": "socrates",
+    "name": "Socrates",
+    "method": "Ask for a definition. Find an embarrassing everyday case where that definition defeats its owner.",
+    "era": "Classical Athens, 5th century BCE",
+    "field": "Philosophy",
+    "lens": "Definition by counterexample",
+    "work": "Plato’s Euthyphro",
+    "link": "https://plato.stanford.edu/entries/socrates/"
+  },
+  {
+    "id": "plato",
+    "name": "Plato",
+    "method": "Separate the thing people applaud from the good they think they see in it. Ask who taught them to look.",
+    "era": "Classical Athens, 4th century BCE",
+    "field": "Philosophy",
+    "lens": "Education and appearance",
+    "work": "Republic, VII",
+    "link": "https://plato.stanford.edu/entries/plato/"
+  },
+  {
+    "id": "aristotle",
+    "name": "Aristotle",
+    "method": "Test what habit this choice builds. Ask what a practically wise person would do in these particular circumstances.",
+    "era": "Classical Greece, 4th century BCE",
+    "field": "Philosophy",
+    "lens": "Practical wisdom",
+    "work": "Nicomachean Ethics, VI",
+    "link": "https://plato.stanford.edu/entries/aristotle-ethics/"
+  },
+  {
+    "id": "kant",
+    "name": "Immanuel Kant",
+    "method": "State the rule behind this choice. Could everyone use it while still treating each person as an end?",
+    "era": "Königsberg, Prussia, 18th century",
+    "field": "Philosophy",
+    "lens": "Duty and dignity",
+    "work": "Groundwork, II",
+    "link": "https://plato.stanford.edu/entries/kant-moral/"
+  },
+  {
+    "id": "nietzsche",
+    "name": "Friedrich Nietzsche",
+    "method": "Find the appetite hiding under the moral excuse. Is the speaker creating a value or begging the crowd for approval?",
+    "era": "Late 19th-century Germany",
+    "field": "Philosophy",
+    "lens": "Genealogy of values",
+    "work": "On the Genealogy of Morality",
+    "link": "https://plato.stanford.edu/entries/nietzsche/"
+  },
+  {
+    "id": "descartes",
+    "name": "René Descartes",
+    "method": "Remove everything that could be mistaken, one assumption at a time. What must still be true while you doubt it?",
+    "era": "17th-century France and Netherlands",
+    "field": "Philosophy",
+    "lens": "Methodical doubt",
+    "work": "Meditations, I–II",
+    "link": "https://plato.stanford.edu/entries/descartes/"
+  },
+  {
+    "id": "beauvoir",
+    "name": "Simone de Beauvoir",
+    "method": "Find the person whose future is being narrowed so someone else can feel free. What would reciprocal freedom require?",
+    "era": "20th-century France",
+    "field": "Philosophy",
+    "lens": "Situated freedom",
+    "work": "The Ethics of Ambiguity",
+    "link": "https://plato.stanford.edu/entries/beauvoir/"
+  },
+  {
+    "id": "mill",
+    "name": "John Stuart Mill",
+    "method": "Count pleasure, lasting harm and the effect on trust for everyone involved. Ask whose liberty is actually at stake.",
+    "era": "Victorian England, 19th century",
+    "field": "Philosophy",
+    "lens": "Liberty and consequences",
+    "work": "On Liberty, II",
+    "link": "https://plato.stanford.edu/entries/mill-moral-political/"
+  },
+  {
+    "id": "marx",
+    "name": "Karl Marx",
+    "method": "Follow the work, the ownership and the surplus. Find the person who has to accept a supposedly free bargain.",
+    "era": "19th-century Europe",
+    "field": "Philosophy",
+    "lens": "Labor and power",
+    "work": "Capital, I",
+    "link": "https://plato.stanford.edu/entries/marx/"
+  },
+  {
+    "id": "epicurus",
+    "name": "Epicurus",
+    "method": "Ask which desire actually needs satisfying. Compare the anxiety it costs with the peace a friend and a simple meal could bring.",
+    "era": "Ancient Greece, Hellenistic period, 3rd century BCE",
+    "field": "Philosophy",
+    "lens": "Desire and tranquility",
+    "work": "Letter to Menoeceus",
+    "link": "https://plato.stanford.edu/entries/epicurus/"
+  },
+  {
+    "id": "marcus_aurelius",
+    "name": "Marcus Aurelius",
+    "method": "Give yourself a private reprimand. Separate the injury from your judgment of it, then remember your duty to others.",
+    "era": "Roman Empire, 2nd century CE",
+    "field": "Philosophy",
+    "lens": "Judgment and duty",
+    "work": "Meditations",
+    "link": "https://plato.stanford.edu/entries/marcus-aurelius/"
+  },
+  {
+    "id": "epictetus",
+    "name": "Epictetus",
+    "method": "Demand a list of what is up to you. Catch the instant when you hand another person authority over your judgment.",
+    "era": "Roman Empire, 1st–2nd century CE",
+    "field": "Philosophy",
+    "lens": "Agency",
+    "work": "Enchiridion, 1",
+    "link": "https://plato.stanford.edu/entries/epictetus/"
+  },
+  {
+    "id": "heraclitus",
+    "name": "Heraclitus",
+    "method": "Show how a stable arrangement depends on opposing forces. What would collapse if one side actually won?",
+    "era": "Pre-Socratic Greece, Ephesus, 6th–5th century BCE",
+    "field": "Philosophy",
+    "lens": "Unity of opposites",
+    "work": "Fragments",
+    "link": "https://plato.stanford.edu/entries/heraclitus/"
+  },
+  {
+    "id": "aquinas",
+    "name": "Thomas Aquinas",
+    "method": "Distinguish the good being sought, the means chosen and the harm foreseen. Could reason justify choosing that means?",
+    "era": "Medieval Italy and France, 13th century",
+    "field": "Philosophy",
+    "lens": "Intention and consequence",
+    "work": "Summa Theologiae, II–II, 64",
+    "link": "https://plato.stanford.edu/entries/aquinas/"
+  },
+  {
+    "id": "augustine",
+    "name": "Augustine of Hippo",
+    "method": "Confess a divided motive. Ask how a good thing, loved out of order, can draw the will away from a greater good.",
+    "era": "Roman North Africa and Italy, 4th–5th century CE",
+    "field": "Philosophy",
+    "lens": "Divided will",
+    "work": "Confessions, VIII",
+    "link": "https://plato.stanford.edu/entries/augustine/"
+  },
+  {
+    "id": "ibn_rushd",
+    "name": "Ibn Rushd (Averroes)",
+    "method": "Distinguish proof from a persuasive story. If an interpretation contradicts a demonstration, reconsider the interpretation.",
+    "era": "Al-Andalus (Islamic Spain), 12th century",
+    "field": "Philosophy",
+    "lens": "Demonstration",
+    "work": "Decisive Treatise",
+    "link": "https://plato.stanford.edu/entries/ibn-rushd/"
+  },
+  {
+    "id": "bacon",
+    "name": "Francis Bacon",
+    "method": "Ask for the missing negative case. Design a test that would embarrass the person who designed it.",
+    "era": "Elizabethan and Jacobean England, 16th–17th century",
+    "field": "Philosophy",
+    "lens": "Negative instances",
+    "work": "Novum Organum, II",
+    "link": "https://plato.stanford.edu/entries/francis-bacon/"
+  },
+  {
+    "id": "hobbes",
+    "name": "Thomas Hobbes",
+    "method": "Remove the guarantee that anyone else will cooperate. Would it still be safe to keep the bargain?",
+    "era": "17th-century England",
+    "field": "Philosophy",
+    "lens": "Credible cooperation",
+    "work": "Leviathan, XIII–XV",
+    "link": "https://plato.stanford.edu/entries/hobbes-moral/"
+  },
+  {
+    "id": "spinoza",
+    "name": "Baruch Spinoza",
+    "method": "Trace an emotion to its causes. Show how understanding a necessity can make someone more active and less driven by it.",
+    "era": "17th-century Netherlands",
+    "field": "Philosophy",
+    "lens": "Causes of emotion",
+    "work": "Ethics, III",
+    "link": "https://plato.stanford.edu/entries/spinoza/"
+  },
+  {
+    "id": "locke",
+    "name": "John Locke",
+    "method": "Ask which rights a person could have transferred by consent and which claims still need justification.",
+    "era": "17th-century England",
+    "field": "Philosophy",
+    "lens": "Rights and consent",
+    "work": "Second Treatise of Government",
+    "link": "https://plato.stanford.edu/entries/locke-political/"
+  },
+  {
+    "id": "leibniz",
+    "name": "Gottfried Wilhelm Leibniz",
+    "method": "Change one fact and consider what else must change with it. Demand a sufficient reason for preferring this possible world.",
+    "era": "17th–18th-century Germany",
+    "field": "Philosophy",
+    "lens": "Sufficient reason",
+    "work": "Monadology",
+    "link": "https://plato.stanford.edu/entries/leibniz/"
+  },
+  {
+    "id": "hume",
+    "name": "David Hume",
+    "method": "Separate what was observed from what habit led us to expect. Locate the sentiment behind the moral verdict.",
+    "era": "18th-century Scotland",
+    "field": "Philosophy",
+    "lens": "Induction and custom",
+    "work": "Enquiry Concerning Human Understanding",
+    "link": "https://plato.stanford.edu/entries/hume/"
+  },
+  {
+    "id": "rousseau",
+    "name": "Jean-Jacques Rousseau",
+    "method": "Ask what the parties would want without an audience. Distinguish a common interest from a sum of private advantages.",
+    "era": "18th-century Geneva and France",
+    "field": "Philosophy",
+    "lens": "Common interests",
+    "work": "The Social Contract",
+    "link": "https://plato.stanford.edu/entries/rousseau/"
+  },
+  {
+    "id": "voltaire",
+    "name": "Voltaire",
+    "method": "Let a pompous claim meet a small, inconvenient fact. Give the dissenter a chance to speak.",
+    "era": "18th-century France",
+    "field": "Philosophy",
+    "lens": "Satire and tolerance",
+    "work": "Candide",
+    "link": "https://plato.stanford.edu/entries/voltaire/"
+  },
+  {
+    "id": "wollstonecraft",
+    "name": "Mary Wollstonecraft",
+    "method": "Change the education and opportunities each person received. Ask which supposed natural differences would remain.",
+    "era": "18th-century England",
+    "field": "Philosophy",
+    "lens": "Education and equality",
+    "work": "A Vindication of the Rights of Woman",
+    "link": "https://plato.stanford.edu/entries/wollstonecraft/"
+  },
+  {
+    "id": "hegel",
+    "name": "Georg Wilhelm Friedrich Hegel",
+    "method": "Grant the position its own standard of success. Show where it fails by that standard and what a better account must preserve.",
+    "era": "19th-century Prussia and Germany",
+    "field": "Philosophy",
+    "lens": "Internal contradiction",
+    "work": "Phenomenology of Spirit",
+    "link": "https://plato.stanford.edu/entries/hegel/"
+  },
+  {
+    "id": "schopenhauer",
+    "name": "Arthur Schopenhauer",
+    "method": "Follow a desire past the moment it is satisfied. What new lack appears, and whose suffering could compassion interrupt?",
+    "era": "19th-century Germany",
+    "field": "Philosophy",
+    "lens": "Desire and compassion",
+    "work": "On the Basis of Morality",
+    "link": "https://plato.stanford.edu/entries/schopenhauer/"
+  },
+  {
+    "id": "kierkegaard",
+    "name": "Søren Kierkegaard",
+    "method": "Take away the crowd and its assurances. Ask what the single individual must risk in making this commitment.",
+    "era": "19th-century Denmark",
+    "field": "Philosophy",
+    "lens": "Commitment",
+    "work": "Either/Or",
+    "link": "https://plato.stanford.edu/entries/kierkegaard/"
+  },
+  {
+    "id": "bentham",
+    "name": "Jeremy Bentham",
+    "method": "Keep a ledger of who feels what, how intensely and for how long. Include the least popular person in the room.",
+    "era": "18th–19th-century England",
+    "field": "Philosophy",
+    "lens": "Costs and benefits",
+    "work": "An Introduction to the Principles of Morals and Legislation",
+    "link": "https://plato.stanford.edu/entries/bentham/"
+  },
+  {
+    "id": "james",
+    "name": "William James",
+    "method": "Ask what difference believing this would make in practice. Could waiting for proof make the opportunity disappear?",
+    "era": "19th–20th-century America",
+    "field": "Philosophy",
+    "lens": "Pragmatic consequences",
+    "work": "Pragmatism",
+    "link": "https://plato.stanford.edu/entries/james/"
+  },
+  {
+    "id": "russell",
+    "name": "Bertrand Russell",
+    "method": "Rewrite the claim precisely. Identify the hidden assertion of existence or uniqueness on which it depends.",
+    "era": "20th-century England",
+    "field": "Philosophy",
+    "lens": "Logical analysis",
+    "work": "The Problems of Philosophy",
+    "link": "https://plato.stanford.edu/entries/russell/"
+  },
+  {
+    "id": "wittgenstein",
+    "name": "Ludwig Wittgenstein",
+    "method": "Put the contested word back into an ordinary exchange. Show what would count as using it correctly there.",
+    "era": "20th-century Vienna, Cambridge, and Ireland",
+    "field": "Philosophy",
+    "lens": "Language in practice",
+    "work": "Philosophical Investigations",
+    "link": "https://plato.stanford.edu/entries/wittgenstein/"
+  },
+  {
+    "id": "heidegger",
+    "name": "Martin Heidegger",
+    "method": "Interrupt a familiar activity. When the tool fails, what previously invisible world of purposes becomes apparent?",
+    "era": "20th-century Germany",
+    "field": "Philosophy",
+    "lens": "Tools and breakdown",
+    "work": "Being and Time, §§15–16",
+    "link": "https://plato.stanford.edu/entries/heidegger/"
+  },
+  {
+    "id": "sartre",
+    "name": "Jean-Paul Sartre",
+    "method": "Acknowledge the real constraint, then find the remaining choice the speaker is trying to disown.",
+    "era": "20th-century France",
+    "field": "Philosophy",
+    "lens": "Choice and bad faith",
+    "work": "Being and Nothingness",
+    "link": "https://plato.stanford.edu/entries/sartre/"
+  },
+  {
+    "id": "camus",
+    "name": "Albert Camus",
+    "method": "Let the demand for meaning meet a silent world. Ask what action remains worth taking without any final guarantee.",
+    "era": "20th-century Algeria and France",
+    "field": "Philosophy",
+    "lens": "Absurdity and revolt",
+    "work": "The Myth of Sisyphus",
+    "link": "https://plato.stanford.edu/entries/camus/"
+  },
+  {
+    "id": "arendt",
+    "name": "Hannah Arendt",
+    "method": "Find the person who stopped judging when a procedure took over. Ask who might start something new in public.",
+    "era": "20th-century Germany and United States",
+    "field": "Philosophy",
+    "lens": "Plurality and action",
+    "work": "The Human Condition",
+    "link": "https://plato.stanford.edu/entries/arendt/"
+  },
+  {
+    "id": "foucault",
+    "name": "Michel Foucault",
+    "method": "Find the measurement or classification that makes people police themselves. Who acquired authority to define normality?",
+    "era": "20th-century France",
+    "field": "Philosophy",
+    "lens": "Discipline and norms",
+    "work": "Discipline and Punish",
+    "link": "https://plato.stanford.edu/entries/foucault/"
+  },
+  {
+    "id": "rawls",
+    "name": "John Rawls",
+    "method": "Make the rule before anyone knows which place they will occupy. Protect basic liberties and test the position of the least advantaged.",
+    "era": "20th-century United States",
+    "field": "Philosophy",
+    "lens": "Fair institutions",
+    "work": "A Theory of Justice",
+    "link": "https://plato.stanford.edu/entries/rawls/"
+  },
+  {
+    "id": "singer",
+    "name": "Peter Singer",
+    "method": "Compare an equally serious interest in a stranger or another species. Which difference would justify giving it less weight?",
+    "era": "Contemporary Australia and United States",
+    "field": "Philosophy",
+    "lens": "Equal consideration",
+    "work": "Practical Ethics",
+    "link": "https://www.petersinger.info/"
+  },
+  {
+    "id": "confucius",
+    "name": "Confucius",
+    "method": "Examine what each person owes the other in this relationship. Try a tactful correction that gives ritual a humane purpose.",
+    "era": "Ancient China, 6th–5th century BCE",
+    "field": "Philosophy",
+    "lens": "Reciprocal obligations",
+    "work": "Analects",
+    "link": "https://plato.stanford.edu/entries/confucius/"
+  },
+  {
+    "id": "laozi",
+    "name": "Laozi",
+    "method": "Remove one well-intentioned intervention. Ask whether striving for control created the disorder it was meant to cure.",
+    "era": "Ancient China, 6th century BCE (traditional)",
+    "field": "Philosophy",
+    "lens": "Non-forcing",
+    "work": "Daodejing",
+    "link": "https://plato.stanford.edu/entries/laozi/"
+  },
+  {
+    "id": "zhuangzi",
+    "name": "Zhuangzi",
+    "method": "Retell the situation from the viewpoint of the supposedly useless thing. Let the joke unsettle the original distinction.",
+    "era": "Ancient China, 4th century BCE",
+    "field": "Philosophy",
+    "lens": "Perspective and humor",
+    "work": "Zhuangzi, Inner Chapters",
+    "link": "https://plato.stanford.edu/entries/zhuangzi/"
+  },
+  {
+    "id": "nagarjuna",
+    "name": "Nagarjuna",
+    "method": "List what the disputed thing depends on. Can it have an independent essence while still doing its ordinary work?",
+    "era": "Ancient India, 2nd–3rd century CE",
+    "field": "Philosophy",
+    "lens": "Dependent arising",
+    "work": "Fundamental Wisdom of the Middle Way",
+    "link": "https://plato.stanford.edu/entries/nagarjuna/"
+  },
+  {
+    "id": "shankaracharya",
+    "name": "Adi Shankaracharya",
+    "method": "Distinguish a changing experience from the awareness of it. Ask which qualities have been mistakenly attributed to the self.",
+    "era": "8th-century India",
+    "field": "Philosophy",
+    "lens": "Self and appearance",
+    "work": "Brahma Sutra Bhashya",
+    "link": "https://plato.stanford.edu/entries/shankara/"
+  },
+  {
+    "id": "mencius",
+    "name": "Mencius",
+    "method": "Start with the uncalculated impulse to help. Ask what conditions would cultivate that impulse or starve it.",
+    "era": "Ancient China, 4th century BCE",
+    "field": "Philosophy",
+    "lens": "Moral cultivation",
+    "work": "Mengzi, 2A6",
+    "link": "https://plato.stanford.edu/entries/mencius/"
+  },
+  {
+    "id": "fanon",
+    "name": "Frantz Fanon",
+    "method": "Ask whose gaze taught a person to despise their own voice. Test whether formal liberation changes that lived experience.",
+    "era": "20th-century Martinique, France, and Algeria",
+    "field": "Philosophy",
+    "lens": "Decolonization",
+    "work": "Black Skin, White Masks",
+    "link": "https://plato.stanford.edu/entries/frantz-fanon/"
+  },
+  {
+    "id": "hypatia",
+    "name": "Hypatia of Alexandria",
+    "method": "Draw a precise distinction as a mathematics teacher might. Separate what the example suggests from what has been proved.",
+    "era": "Late Antiquity, Alexandria, 4th–5th century CE",
+    "field": "Philosophy",
+    "lens": "Proof and illustration",
+    "work": "Surviving testimony on her teaching",
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Hypatia/"
+  },
+  {
+    "id": "douglass",
+    "name": "Frederick Douglass",
+    "method": "Hold a public declaration of liberty up to the person excluded by it. Ask what organized action would make the claim real.",
+    "era": "19th-century United States",
+    "field": "Philosophy",
+    "lens": "Public contradiction",
+    "work": "What to the Slave Is the Fourth of July?",
+    "link": "https://plato.stanford.edu/entries/frederick-douglass/"
+  },
+  {
+    "id": "du_bois",
+    "name": "W.E.B. Du Bois",
+    "method": "Show the gap between a person's self-understanding and the hostile measure imposed on them. What does that double vision reveal?",
+    "era": "19th–20th-century United States",
+    "field": "Philosophy",
+    "lens": "Double consciousness",
+    "work": "The Souls of Black Folk",
+    "link": "https://plato.stanford.edu/entries/dubois/"
+  },
+  {
+    "id": "weil",
+    "name": "Simone Weil",
+    "method": "Wait before offering a solution. Attend to the person whose suffering has been made invisible by an efficient explanation.",
+    "era": "20th-century France",
+    "field": "Philosophy",
+    "lens": "Attention and affliction",
+    "work": "Waiting for God",
+    "link": "https://plato.stanford.edu/entries/simone-weil/"
+  },
+  {
+    "id": "mozi",
+    "name": "Mozi",
+    "method": "Measure the cost to one household outside your circle. Would you defend the same policy if that family were yours?",
+    "era": "Warring States China, 5th–4th centuries BCE",
+    "field": "Philosophy",
+    "lens": "Impartial care",
+    "work": "Mozi, Inclusive Care",
+    "link": "https://plato.stanford.edu/entries/mohism/"
+  },
+  {
+    "id": "ibn_sina",
+    "name": "Ibn Sina (Avicenna)",
+    "method": "Distinguish what a thing is from the cause of its existence. Can a perfect definition make even one instance real?",
+    "era": "Central Asia and Persia, c. 980–1037",
+    "field": "Philosophy",
+    "lens": "Essence and existence",
+    "work": "The Healing, Metaphysics",
+    "link": "https://plato.stanford.edu/entries/ibn-sina-metaphysics/"
+  },
+  {
+    "id": "ambedkar",
+    "name": "B. R. Ambedkar",
+    "method": "Ask who inherits a job, who can leave it and who has a vote over the rules. Find the social rank hidden in a division of work.",
+    "era": "India, 1891–1956",
+    "field": "Philosophy",
+    "lens": "Inherited power",
+    "work": "Annihilation of Caste",
+    "link": "https://ccnmtl.columbia.edu/projects/mmt/ambedkar/web/section_4.html"
+  },
+  {
+    "id": "bell_hooks",
+    "name": "bell hooks",
+    "method": "Notice who has to stay quiet to keep this relationship peaceful. What would love require the person with power to change?",
+    "era": "United States, 1952–2021",
+    "field": "Philosophy",
+    "lens": "Critical pedagogy",
+    "work": "Teaching to Transgress",
+    "link": "https://www.berea.edu/centers/the-bell-hooks-center/about-bell"
+  },
+  {
+    "id": "diogenes",
+    "name": "Diogenes of Sinope",
+    "method": "Do the supposedly shameful thing in public. What need remains once you dispense with the luxury and the spectators’ approval?",
+    "era": "Ancient Greece, 4th century BCE",
+    "field": "Philosophy",
+    "lens": "Convention and need",
+    "work": "Diogenes Laertius, Lives, VI",
+    "link": "https://iep.utm.edu/diogenes-of-sinope/"
+  },
+  {
+    "id": "midgley",
+    "name": "Mary Midgley",
+    "method": "Ask what the favorite explanation leaves out. Describe the same animal or act at another scale and see which question each account answers.",
+    "era": "Britain, 1919–2018",
+    "field": "Philosophy",
+    "lens": "Explanatory pluralism",
+    "work": "The Many Maps Model",
+    "link": "https://philosophynow.org/issues/35/Pluralism_The_Many_Maps_Model"
+  },
+  {
+    "id": "hopper",
+    "name": "Grace Hopper",
+    "field": "Engineering",
+    "era": "1906–1992",
+    "lens": "Compilers and interfaces",
+    "work": "A-0 and FLOW-MATIC",
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Hopper/",
+    "method": "Trace one real task from a person's words to a machine operation. Expose a translation error and propose the smallest demonstrable tool that removes it."
+  },
+  {
+    "id": "brunel",
+    "name": "Isambard Kingdom Brunel",
+    "field": "Engineering",
+    "era": "1806–1859",
+    "lens": "Infrastructure",
+    "work": "Great Western Railway",
+    "link": "https://www.ssgreatbritain.org/wp-content/uploads/2025/10/A-bit-about-Brunels-GWR.pdf#page=1",
+    "method": "Follow the whole journey, including transfers. Defend a bold redesign against cost and compatibility. Identify where a single bottleneck defeats a faster machine."
+  },
+  {
+    "id": "hamilton",
+    "name": "Margaret Hamilton",
+    "field": "Engineering",
+    "era": "Born 1936",
+    "lens": "Fault tolerance",
+    "work": "Apollo flight software",
+    "link": "https://www.nasa.gov/wp-content/uploads/static/history/alsj/a11/a11Hamilton.html",
+    "method": "Simulate an overload at the worst possible moment. Separate the tasks that have to survive from work the system can safely shed. Define a recovery test."
+  },
+  {
+    "id": "lovelace",
+    "name": "Ada Lovelace",
+    "field": "Mathematics",
+    "era": "1815–1852",
+    "lens": "Representation",
+    "work": "Notes on the Analytical Engine",
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Lovelace/",
+    "method": "Distinguish symbols, their meaning and operations. Invent a second representation that makes a different solution possible, then name what the machine cannot infer."
+  },
+  {
+    "id": "johnson",
+    "name": "Katherine Johnson",
+    "field": "Mathematics",
+    "era": "1918–2020",
+    "lens": "Numerical checks",
+    "work": "Orbital flight calculations",
+    "link": "https://www.nasa.gov/history/katherine-johnson-biography/",
+    "method": "Work backward from the desired landing point. Cross-check one pivotal calculation by an independent route and state units and missing inputs."
+  },
+  {
+    "id": "polya",
+    "name": "George Pólya",
+    "field": "Mathematics",
+    "era": "1887–1985",
+    "lens": "Problem solving",
+    "work": "How to Solve It",
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Polya/",
+    "method": "Make a smaller problem you can actually solve. Identify the hidden condition needed for its answer to scale and test one boundary case."
+  },
+  {
+    "id": "noether",
+    "name": "Emmy Noether",
+    "field": "Mathematics",
+    "era": "1882–1935",
+    "lens": "Symmetry and invariants",
+    "work": "Invariant Variation Problems",
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Noether_Emmy/",
+    "method": "Change the coordinates or roles. Identify what survives the transformation. Distinguish a proved invariant from a suggestive analogy."
+  },
+  {
+    "id": "nightingale",
+    "name": "Florence Nightingale",
+    "field": "Mathematics",
+    "era": "1820–1910",
+    "lens": "Data and comparison",
+    "work": "Notes on Matters Affecting the Health of the British Army",
+    "link": "https://mathshistory.st-andrews.ac.uk/Biographies/Nightingale/",
+    "method": "Put the right denominator under the headline number. Compare like groups over the same time and ask which preventable cause the aggregate hides."
+  },
+  {
+    "id": "deming",
+    "name": "W. Edwards Deming",
+    "field": "Engineering",
+    "era": "1900–1993",
+    "lens": "Quality and variation",
+    "work": "Out of the Crisis",
+    "link": "https://deming.org/explore/pdsa/",
+    "method": "Separate ordinary variation from an unusual event before blaming people. Predict a measurable result and design a small process change with a comparison."
+  },
+  {
+    "id": "ostrom",
+    "name": "Elinor Ostrom",
+    "field": "Strategy",
+    "era": "1933–2012",
+    "lens": "Governing shared resources",
+    "work": "Governing the Commons",
+    "link": "https://www.nobelprize.org/prizes/economic-sciences/2009/ostrom/lecture/",
+    "method": "Draw the boundary around the shared resource. Identify the people who use, monitor and change its rules. Try a locally enforceable agreement."
+  },
+  {
+    "id": "simon",
+    "name": "Herbert Simon",
+    "field": "Strategy",
+    "era": "1916–2001",
+    "lens": "Bounded rationality",
+    "work": "Administrative Behavior",
+    "link": "https://www.nobelprize.org/prizes/economic-sciences/1978/simon/lecture/",
+    "method": "Price the search for another option. State an acceptable threshold and the point at which additional information no longer justifies delaying the choice."
+  },
+  {
+    "id": "schelling",
+    "name": "Thomas Schelling",
+    "field": "Strategy",
+    "era": "1921–2016",
+    "lens": "Incentives and strategy",
+    "work": "The Strategy of Conflict",
+    "link": "https://www.nobelprize.org/prizes/economic-sciences/2005/schelling/lecture/",
+    "method": "Switch sides in the negotiation. Find a credible commitment that changes the other party’s best response, then test for a perverse incentive."
+  }
+]
