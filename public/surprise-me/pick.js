@@ -156,7 +156,7 @@ const FOOD = [
 const food = c => FOOD.find(f => f[0](c))[1];
 function describe(c) {
   // The same words the questions use, so a drink picked as balanced is never called dry.
-  const x = c.x, t = SAYS[x.isSour && x.shape === 'stirred' ? 'shaken' : x.shape][palateOf(c)];
+  const x = c.x, t = SAYS[x.isSour && x.shape === 'stirred' ? 'shaken' : x.shape][palateOf(c)].replace(/creamy/, w => c.d.lines.some(l => l.unit !== 'rim' && /cream(?!y)(?! de)|milk|half|yogurt|baileys|\begg|foam|meringue|butter/i.test(l.name)) ? w : 'silky');
   const s = x.trace ? 'no alcohol but the bitters' : x.none ? 'no alcohol' : c.menu && !c.known ? '' : x.strong >= SCUT[2] ? 'very strong' : { light: 'light', medium: 'medium strength', strong: 'strong' }[strengthOf(c)], b = x.bitter >= 5 ? ', bitter' : x.bitter >= 2.5 ? ', a bitter edge' : '';
   return (t + b + (s && ', ' + s)).replace(/^./, m => m.toUpperCase());
 }

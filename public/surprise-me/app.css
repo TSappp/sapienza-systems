@@ -244,3 +244,10 @@ dialog [data-act=buy]{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 
 #liq.full,.big #liq{border-top-color:transparent}
 @media(max-width:340px){html:not(.big) .btns .seg button{font-size:.88rem;padding-left:4px;padding-right:4px}}
 .big .paper .pours li{grid-template-columns:auto minmax(0,1fr);gap:.6em}.big .paper .pours span{min-width:0;overflow-wrap:anywhere}
+
+/* Cream panels are light, so the phone's own checkboxes and boxes must be too. */
+dialog,.paper,.taste{color-scheme:light}dialog .chk input{accent-color:#b8325a}
+/* In the iPhone app the strip behind the clock belongs to the app itself, which never slips while scrolling. */
+.native body::before{display:none}
+@media(max-width:760px){.door.guest{padding-top:max(26px,calc(env(safe-area-inset-top) + 12px))}}
+.btns .fromcard{width:100%}.nothing .btns{display:grid;gap:12px;margin-top:20px}

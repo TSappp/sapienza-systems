@@ -186,6 +186,7 @@ function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), 
     }
     if (dead) continue;
     for (const p of paths) {
+      const odd = q => q.i.name; if (acid && !wants.some(w => w === 'coffee' || w === 'chocolate') && !a.groups.includes('coffee') && !a.groups.includes('nut') && !(a.fines || []).length && p.some(q => /coffee|espresso|cacao|chocolate/i.test(odd(q))) || p.some(q => /blue cura/i.test(odd(q))) && (dark(s) || p.some(q => !/blue cura/i.test(odd(q)) && (q.i.bitter > .2 || q.i.shelf === 'wine' || /cassis|chambord|cherry|coffee|pomegranate|grenadine|cranberry|m[uû]re/i.test(odd(q)))))) continue; // coffee and citrus fight, and blue over red pours brown
       const all = [...new Set(p.flatMap(q => q.i.notes))], w = inWant(all.concat(s === 'mezcal' ? ['smoke'] : [], !all.length && acid ? ['lemonlime'] : []), a);
       let v = p.reduce((t, q) => t + q.v, 0) / Math.max(1, p.length) * 1.1; let pairs = 0, k = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { pairs += lib.pair(all[i], all[j]); k++; if (PRIOR[pk(all[i], all[j])] < 0) v -= 3; }
       if (k) v += pairs / k * 1.4; v -= Math.max(0, all.length - 3) * 1.1 + Math.max(0, p.length - 3) * .5; if (!all.length) v -= 1.2;
