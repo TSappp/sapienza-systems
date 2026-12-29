@@ -95,3 +95,14 @@ test('sweet, dry and sour read the way a bartender would say them', () => {
   for (const [n, w] of Object.entries({ Daiquiri: 'mid', 'Tom Collins': 'mid', Mojito: 'mid', 'Dry Martini': 'dry', Manhattan: 'mid', Grasshopper: 'sweet', 'White Russian': 'sweet', 'Shirley Temple': 'sweet' })) A.equal(P.palateOf(get(n)), w, n);
   const lv = (n, k) => get(n).x.level[k]; A.equal(lv('Rob Roy', 'smoke'), 1); A.equal(lv('Mezcal Negroni', 'smoke'), 3); A.ok(lv('Hugo Spritz', 'floral') >= 2);
 });
+
+test('a menu picture becomes a list: every drink, its title and what is in it', () => {
+  const { O } = S, read = t => [...O.readMenu(t)].map(d => d.name + ': ' + d.all.join(', ')); // copied out, since the app runs in its own world
+  A.deepEqual(read('Signature Cocktails\nHarbor Light | 15\ntoki whisky / grapefruit\noil / moonbeam elixir\n\nLOW & SLOW | 16\nlight rum / mint / lime'), ['Harbor Light: Toki whisky, Grapefruit oil, Moonbeam elixir', 'Low & Slow: Light rum, Mint, Lime']);
+  A.deepEqual(read('Alaskan Black Cod 42\nmiso, ginger, greens\nTiramisu 12\nespresso, cream, cocoa'), []);
+  A.deepEqual([...O.readMenu('Melon Patch\nMocktail\n$8\nwatermelon, basil, mint\nHouse Mojito\n$12\nrum, mint, soda')].map(d => d.zero), [true, false]);
+});
+test('ticked bottles limit what is offered', () => {
+  const { K } = S, have = new Set(['gin']), aisles = new Set(['spirits']), pour = n => K.pours(get(n).d, have, aisles);
+  A.ok(pour('Gimlet')); for (const n of ['Negroni', 'Margarita', 'Moscow Mule']) A.ok(!pour(n), n); A.ok(!K.pours(get('Gimlet').d, have, new Set(['spirits', 'juices'])));
+});

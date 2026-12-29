@@ -79,6 +79,17 @@ function shelves(cs) {
 // A bar most places could open with.
 const STANDARD = ['Vodka', 'Gin', 'White Rum', 'Dark Rum', 'Tequila', 'Reposado Tequila', 'Mezcal', 'Bourbon', 'Rye', 'Scotch', 'Irish Whiskey', 'Cognac', 'Cointreau', 'Campari', 'Aperol', 'Maraschino Liqueur', 'Elderflower Liqueur', 'Coffee Liqueur', 'Amaretto', 'Amaro', 'Sweet Vermouth', 'Dry Vermouth', 'Angostura Bitters', 'Orange Bitters', "Peychaud's Bitters", 'Simple Syrup', 'Agave Syrup', 'Honey Syrup', 'Demerara Syrup', 'Grenadine', 'Lemon Juice', 'Lime Juice', 'Orange Juice', 'Pineapple Juice', 'Grapefruit Juice', 'Cranberry Juice', 'Soda Water', 'Ginger Beer', 'Tonic Water', 'Prosecco', 'Mint', 'Basil', 'Cucumber', 'Egg White', 'Heavy Cream', 'Espresso'];
 
+// What a drink still needs from a bar. A missing bottle (spirit, liqueur, wine) rules the drink out. Juice, syrup, bubbles, bitters and fresh things
+// are a shop run away, so the common ones are only named, until something in that aisle is ticked: from then on that aisle counts like the bottles.
+const KEPT = new Set(['spirits', 'liqueurs', 'wine']), COMMON = new Set(STANDARD.map(n => item(n).id));
+function lack(d, have, aisles = new Set()) {
+  const hard = [], soft = [], seen = new Set();
+  for (const l of d.lines) { const k = need(l); if (!k || have.has(k) || seen.has(k)) continue; seen.add(k); (KEPT.has(l.shelf) || l.shelf !== 'bitters' && F.proof(l) > 0 || aisles.has(l.shelf) || !COMMON.has(k) ? hard : soft).push(kindOf(l)); }
+  return { hard, soft };
+}
+const pours = (d, have, aisles) => { const m = lack(d, have, aisles); return !m.hard.length && m.soft.length <= 3; };
+const shelfHas = (i, have, aisles) => have.has(i.id) || !KEPT.has(i.shelf) && !(i.shelf !== 'bitters' && i.proof > 0) && !aisles.has(i.shelf) && COMMON.has(i.id);
+
 // ---- what the library teaches ----
 const CLASSIC = 'mint-cucumber honey-ginger coffee-chocolate coffee-nut orchard-warm orchard-honey stone-honey stone-tea berry-floral berry-herb tropical-hot tropical-nut citrus-herb chocolate-nut smoke-citrus smoke-tropical amaro-citrus amaro-coffee citrus-floral cucumber-floral pomegranate-warm vanilla-orchard vanilla-coffee honey-tea floral-orchard berry-chocolate hot-cucumber ginger-orchard ginger-mint orangebitter-citrus orangebitter-stone orangebitter-berry amaro-orchard amaro-stone warm-citrus nut-stone cream-coffee cream-chocolate cream-nut mint-berry savory-hot savory-citrus tropical-mint tropical-warm hot-stone tea-citrus smoke-honey amaro-honey'.split(' ');
 const CLASH = 'cream-cucumber cream-orangebitter cream-hot coffee-cucumber coffee-floral coffee-mint savory-chocolate savory-vanilla cucumber-chocolate cucumber-warm cream-amaro savory-cream mint-smoke tea-coffee floral-hot floral-chocolate cucumber-nut coffee-tropical coffee-hot floral-smoke'.split(' ');
@@ -240,6 +251,6 @@ function tweak(c, way) {
 }
 // The bottle that would open the most drinks.
 function nextBottle(cs, have) { const n = {}; for (const c of cs) { const m = missing(c.d, have); if (m.length === 1) (n[m[0]] ||= []).push(c.d.name); } return Object.entries(n).sort((p, q) => q[1].length - p[1].length || p[0].localeCompare(q[0])).slice(0, 3); }
-const api = { SPIRITS, SP, spiritOf, spiritsOf, kindOf, need, missing, item, stocked, shelves, STANDARD, learn, invent, tweak, nextBottle, BUILDS };
+const api = { SPIRITS, SP, spiritOf, spiritsOf, kindOf, need, missing, item, stocked, shelves, STANDARD, COMMON, lack, pours, shelfHas, learn, invent, tweak, nextBottle, BUILDS };
 if (typeof module !== 'undefined') module.exports = api; else root.MAKE = api;
 })(typeof window !== 'undefined' ? window : globalThis);
