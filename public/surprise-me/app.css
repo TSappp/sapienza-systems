@@ -226,7 +226,12 @@ dialog h3{font:400 1.2rem/1.2 var(--disp);margin:18px 0 0}dialog .trades{margin:
 @media(max-width:760px){html:not(.big) .one:is(.pick,.card) .tell::before{content:"";float:right;width:112px;height:150px;shape-outside:inset(0)}html:not(.big) .one.card .tell::before{width:96px;height:124px}html:not(.big) .one:is(.pick,.card) .tell :is(h1,.line,.lack){margin-right:0;min-height:0}html:not(.big) .one:is(.pick,.card) .tell>:is(.ans,.spec,.order,.nudge,.acts,.rows,.kinds,h2,details){clear:both}}
 
 /* Home: one drink a day shows what each choice means, and the glass takes the room there is. */
-.door .from p span{display:block}@media(min-width:360px) and (max-width:760px) and (min-height:760px){.door.guest .hero{height:clamp(190px,27vh,260px)}.door.guest .hero .pic{height:clamp(176px,25vh,240px)}.door.guest{grid-template-columns:minmax(0,1fr) 138px;row-gap:14px}.door.guest .btns{gap:10px}}
+.door .from p span{display:block}@media(min-width:360px) and (max-width:760px) and (min-height:760px){.door.guest .hero{height:clamp(150px,20vh,220px)}.door.guest .hero .pic{height:clamp(138px,18.5vh,205px)}.door.guest{grid-template-columns:minmax(0,1fr) 138px;row-gap:14px}.door.guest .btns{gap:10px}}
 .paper .mk{margin-top:.8rem;font-size:1rem;color:#7a4553}
 @media(min-width:761px) and (min-height:481px) and (max-height:960px){.hero,.shelf{height:28vh;min-height:150px;flex:none}.hero .pic{height:26vh}.door{gap:20px}.door h1,.door h2{font-size:clamp(2.2rem,4vw,3.4rem)}.door p{margin:.4rem 0 .8rem}}
 .set .wide{margin-right:.3em}.paper .pours li{grid-template-columns:minmax(6.2em,auto) minmax(0,1fr)}.paper .pours b{white-space:nowrap}
+/* the bottles on the home screen: small, quick to tick, any number of them */
+.pour{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:6px}.pour button{border:0;border-radius:999px;background:#2c091718;color:var(--ink);font-weight:600;padding:.3rem .85rem;min-height:44px;white-space:nowrap}.pour [aria-pressed=true]{background:var(--ink);color:var(--foam)}
+.door.guest .btns>.chip{background:#2c091718;color:var(--ink)}.door.guest .btns>.chip[aria-pressed=true]{background:var(--ink);color:var(--foam)}
+@media(hover:hover){.pour button:not([aria-pressed=true]):hover{background:#2c091730}}
+@media(max-width:760px){.pour{gap:5px}.pour button{flex:1 1 auto;padding:.2rem .55rem;font-size:.97rem}}
