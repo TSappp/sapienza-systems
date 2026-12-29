@@ -6,8 +6,8 @@ const STYLES = [['shaken', 'Bright and fresh', 'Shaken citrus, like a Daiquiri']
 const PALATE = [['dry', 'Dry'], ['mid', 'Balanced'], ['sweet', 'Sweet']], CUTS = { sour: [.85, 1.5], plain: [.06, .15], creamy: [.12, .16], custard: [.9, 1.7] }; // Balanced is where the best recipes sit: about seven in ten of the famous classics and award winners fall inside each range (test/learn.js). Below it citrus or spirit leads, above it sugar does
 const TASTE = {
   shaken: { ask: 'How tart?', dry: ['Tart', 'Citrus leads, makes your mouth water'], mid: ['Balanced', 'Sweet and sour in step'], sweet: ['Juicy', 'Fruit first, a softer edge'] },
-  tall: { ask: 'How dry?', dry: ['Crisp', 'Dry, snappy, very cold'], mid: ['Balanced', 'Just enough sugar'], sweet: ['Fruity', 'Easy and a little sweet'] },
-  stirred: { ask: 'How dry?', dry: ['Bone dry', 'Mostly the spirit'], mid: ['Balanced', 'A round edge, not sweet'], sweet: ['Velvety', 'Rich, a long sweet finish'] },
+  tall: { ask: 'How sweet?', dry: ['Crisp', 'Hardly any sugar, very cold'], mid: ['Balanced', 'Just enough sugar'], sweet: ['Fruity', 'Easy and a little sweet'] },
+  stirred: { ask: 'How sweet?', dry: ['Bone dry', 'Mostly the spirit'], mid: ['Balanced', 'A round edge, not sweet'], sweet: ['Velvety', 'Rich, a long sweet finish'] },
   bitter: { ask: 'How bitter should it finish?', dry: ['Bracing', 'Bitter and dry to the end'], mid: ['Balanced', 'Bitter and sweet in step'], sweet: ['Softened', 'Bitter, rounded with sweetness'] },
   creamy: { ask: 'How much dessert?', dry: ['Barely sweet', 'Coffee or cream, little sugar'], mid: ['Balanced', 'Sweet, but you could have two'], sweet: ['Full dessert', 'Skip the cake'] },
   '': { ask: 'How sweet?', dry: ['Dry or tart', 'Little sugar'], mid: ['Balanced', 'Nothing sticks out'], sweet: ['On the sweet side', 'Fruitier, rounder'] },

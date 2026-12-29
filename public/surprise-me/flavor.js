@@ -28,7 +28,7 @@ const NOTES = [
   ['chocolate', 'Chocolate', 'coffee', /chocolate(?! bitters)|cacao|godiva/i],
   ['nut', 'Almond, walnut and pistachio', 'nut', /orgeat|amaretto|frangelico|pistachio|pecan|almond|walnut|hazelnut|sesame|peanut|chestnut/i],
   ['vanilla', 'Vanilla and caramel', 'nut', /vanilla|licor 43|caramel|galliano/i],
-  ['honey', 'Honey and maple', 'nut', /honey|maple|drambuie/i],
+  ['honey', 'Honey and maple', 'nut', /honey(?!dew)|maple|drambuie/i],
   ['cream', 'Creamy', 'nut', /cream(?!y)(?! de)(?! sherry)|baileys|yogurt|coconut milk|almond milk|half & half|half and half|milk$|^butter$|\begg yolk/i],
   ['orangebitter', 'Aperol and Campari', 'bitter', /aperol|campari|peychaud's aperitivo|bitter bianco|fluere bitter|flu[eè]re bitter|aperiti[fv]|foro|sarti|gran classico/i],
   ['amaro', 'Amaro', 'bitter', /amaro|nonino|montenegro|cynar|meletti|suze|bonal|fernet|averna|nardini|picon|punt e mes|ramazzotti(?! rosato)|braulio|lucano|branca|sfumato|gentian|j[aä]germeister|unicum|cardamaro/i],
@@ -45,7 +45,7 @@ const FINE = {
   smoke: [['mezcal', 'Mezcal, earthy', 'smoke', /mezcal|siete misterios|del maguey|smoked agave/i], ['smoke', 'Peaty Scotch, like a campfire', 'smoke', /laphroaig|bowmore|peated|islay|lagavulin|ardbeg/i], ['malt', 'Any Scotch, a gentle smoke', 'smoke', /scotch|glenfiddich|dewar/i], ['leaf', 'Smoked tea or salt', 'smoke', /lapsang|smoked (sea|salt)/i, 'unasked']],
   savory: [['salt', 'Salt and olive', 'savory', /saline|\bsalt\b|nori\b|(?<!three )olive|taj[ií]n/i], ['tomato', 'Tomato and pepper', 'savory', /bloody|tomato|clamato|peppercorn|black pepper|gochujang/i], ['sherry', 'Sherry', 'savory', /(?<!xim[eé]nez )sherry/i]],
   coffee: [['coffee', 'Coffee', 'coffee', /espresso|coffee(?! grain)|kahl|mr\.? black|ristretto/i], ['chocolate', 'Chocolate', 'chocolate', /chocolate(?! bitters)|cacao|godiva/i]],
-  nut: [['almond', 'Almond, walnut and hazelnut', 'nut', /orgeat|amaretto|frangelico|pistachio|pecan|almond|walnut|hazelnut/i], ['vanilla', 'Vanilla and caramel', 'vanilla', /vanilla|licor 43|caramel|galliano/i], ['honey', 'Honey and maple', 'honey', /honey|maple|drambuie/i], ['cream', 'Cream', 'cream', /cream(?!y)(?! de)(?! sherry)|baileys|yogurt|half (&|and) half|coconut milk|almond milk/i]],
+  nut: [['almond', 'Almond, walnut and hazelnut', 'nut', /orgeat|amaretto|frangelico|pistachio|pecan|almond|walnut|hazelnut/i], ['vanilla', 'Vanilla and caramel', 'vanilla', /vanilla|licor 43|caramel|galliano/i], ['honey', 'Honey and maple', 'honey', /honey(?!dew)|maple|drambuie/i], ['cream', 'Cream', 'cream', /cream(?!y)(?! de)(?! sherry)|baileys|yogurt|half (&|and) half|coconut milk|almond milk/i]],
   bitter: [['redbitter', 'Bitter orange, like Campari', 'orangebitter', /aperol|campari|bitter bianco|flu[eè]re bitter|aperiti[fv]|foro|sarti/i], ['amaro', 'Dark amaro', 'amaro', /amaro|nonino|montenegro|cynar|meletti|fernet|averna|picon|punt e mes|ramazzotti(?! rosato)|braulio|lucano|branca|sfumato/i], ['gentian', 'Gentian, dry and earthy', 'amaro', /suze|salers/i]],
 };
 const FINES = Object.fromEntries(Object.entries(FINE).flatMap(([g, xs]) => xs.map(f => [f[0], { k: f[0], name: f[1], note: f[2], re: f[3], group: g }])));

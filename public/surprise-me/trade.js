@@ -24,6 +24,172 @@ function study(cs) {
   // More often together than chance would put them, softened so one odd recipe is no proof.
   return { N, stock, both, n: a => n[a] || 0, fit: (a, b) => Math.log2((both(a, b) + 1) / ((n[a] || 0) * (n[b] || 0) / N + 1)), named: cs.filter(c => !c.made && c.measured && !c.d.win).map(c => [c, [...new Set(c.d.lines.filter(l => l.unit !== 'rim').map(id))].sort().join('|')]) };
 }
+// What a bartender grabs without thinking when a bottle runs out, closest first. These always come before anything worked out below.
+const CLOSE = `
+Bourbon|Rye, Irish whiskey, Japanese whisky
+Rye|Bourbon, Irish whiskey, Cognac
+Irish whiskey|Japanese whisky, Bourbon, Scotch
+Japanese whisky|Irish whiskey, Scotch, Bourbon
+Scotch|Japanese whisky, Irish whiskey, Peated Scotch
+Peated Scotch|Scotch, Mezcal
+Gin|Vodka, Aquavit, Tequila
+Aquavit|Gin, Vodka
+Vodka|Gin, Light rum, Pisco
+Citrus Vodka|Vodka, Gin
+Vanilla Vodka|Vodka, Light rum
+Light rum|Aged rum, Vodka, Pisco
+Aged rum|Spiced Rum, Light rum, Bourbon
+Spiced Rum|Aged rum, Bourbon
+Coconut Rum|Light rum, Coconut Liqueur
+Tequila|Reposado tequila, Mezcal, Pisco
+Reposado tequila|Tequila, Mezcal, Bourbon
+Mezcal|Tequila, Reposado tequila, Peated Scotch
+Cognac|Apple and pear brandy, Aged rum, Bourbon
+Apple and pear brandy|Cognac, Bourbon, Rye
+Pisco|Tequila, Light rum, Gin
+Lime Juice|Lemon Juice, Yuzu Juice
+Lemon Juice|Lime Juice, Yuzu Juice
+Yuzu Juice|Lemon Juice, Lime Juice
+Grapefruit Juice|Orange Juice, Lemonade
+Orange Juice|Mandarin Juice, Grapefruit Juice, Pineapple Juice
+Cranberry Juice|Cherry Juice, Grape Juice, Grapefruit Juice
+Pineapple Juice|Orange Juice, Apple Juice, Mango Purée
+Apple Juice|Apple Cider, Pear Juice
+Apple Cider|Apple Juice, Pear Juice
+Pear Juice|Apple Juice
+Tomato Juice|Clamato Juice, Carrot Juice
+Cucumber Juice|Celery Juice, Honeydew Juice
+Celery Juice|Cucumber Juice
+Kiwi Juice|Honeydew Juice, Apple Juice
+Honeydew Juice|Cucumber Juice, Kiwi Juice
+Coconut Water|Apple Juice, Pineapple Juice
+Lemonade|Lemon-Lime Soda, Orange Juice
+Simple Syrup|Agave Syrup, Honey Syrup, Demerara Syrup
+Demerara Syrup|Simple Syrup, Maple Syrup, Honey Syrup
+Agave Syrup|Honey Syrup, Simple Syrup
+Honey Syrup|Agave Syrup, Maple Syrup, Simple Syrup
+Honey|Honey Syrup, Agave Syrup, Maple Syrup
+Maple Syrup|Demerara Syrup, Honey Syrup
+Orgeat|Amaretto, Honey Syrup, Simple Syrup
+Grenadine|Raspberry Syrup, Crème de Cassis, Raspberry Liqueur
+Raspberry Syrup|Grenadine, Raspberry Liqueur, Strawberry Purée
+Strawberry Purée|Raspberry Syrup, Peach Purée, Grenadine
+Passion Fruit Syrup|Passion Fruit Purée, Mango Purée, Pineapple Syrup
+Passion Fruit Purée|Passion Fruit Syrup, Mango Purée
+Passion Fruit Liqueur|Passion Fruit Syrup, Peach Liqueur
+Peach Purée|Peach Liqueur, Mango Purée, Peach Schnapps
+Mango Purée|Peach Purée, Passion Fruit Purée
+Blood Orange Purée|Orange Juice, Grenadine
+Ginger Syrup|Honey Ginger Syrup, Ginger Liqueur, Honey Syrup
+Ginger Liqueur|Ginger Syrup, Honey Ginger Syrup
+Cinnamon Syrup|Allspice Liqueur, Demerara Syrup, Maple Syrup
+Vanilla Syrup|Licor 43, Demerara Syrup, Simple Syrup
+Hibiscus Syrup|Grenadine, Raspberry Syrup
+Rhubarb Syrup|Strawberry Purée, Aperol, Grenadine
+Elderflower Cordial|Elderflower Liqueur, Honey Syrup
+Elderflower Liqueur|Elderflower Cordial, Lychee Liqueur, Pear Liqueur
+Lychee Liqueur|Elderflower Liqueur
+Cointreau|Triple Sec, Dry Curaçao, Grand Marnier
+Grand Marnier|Cointreau
+Blue Curaçao|Cointreau
+Maraschino Liqueur|Cherry Liqueur, Kirsch
+Cherry Liqueur|Crème de Cassis, Maraschino Liqueur, Raspberry Liqueur
+Crème de Cassis|Crème de Mûre, Raspberry Liqueur, Cherry Liqueur
+Crème de Mûre|Crème de Cassis, Raspberry Liqueur
+Raspberry Liqueur|Crème de Cassis, Crème de Mûre, Raspberry Syrup
+Sloe Gin|Crème de Cassis, Cherry Liqueur
+Crème de Violette|Elderflower Liqueur, Lavender Syrup
+Crème de Cacao|Coffee Liqueur, Irish Cream, Hazelnut Liqueur
+Crème de Menthe|Fernet-Branca
+Coffee Liqueur|Cold Brew Coffee, Espresso, Crème de Cacao
+Cold Brew Coffee|Espresso, Coffee Liqueur
+Espresso|Cold Brew Coffee, Coffee Liqueur
+Irish Cream|Heavy Cream, Coffee Liqueur
+Amaretto|Orgeat, Hazelnut Liqueur, Licor 43
+Hazelnut Liqueur|Amaretto, Walnut Liqueur, Crème de Cacao
+Walnut Liqueur|Hazelnut Liqueur, Amaretto
+Licor 43|Galliano, Vanilla Syrup, Amaretto
+Galliano|Licor 43, Strega
+Apricot Liqueur|Peach Liqueur, Peach Schnapps
+Peach Liqueur|Peach Schnapps, Apricot Liqueur, Peach Purée
+Peach Schnapps|Peach Liqueur, Apricot Liqueur, Peach Purée
+Pear Liqueur|Elderflower Liqueur, Apple Schnapps
+Apple Schnapps|Pear Liqueur, Apple Cider
+Banana Liqueur|Licor 43, Crème de Cacao
+Melon Liqueur|Honeydew Juice, Lychee Liqueur
+Coconut Liqueur|Coconut Rum, Coconut Cream
+Pineapple Liqueur|Pineapple Syrup, Pineapple Juice
+Campari|Aperol, Bitter Bianco, Cynar
+Aperol|Campari, Aperitivo, Strawberry Aperitif
+Aperitivo|Aperol, Campari
+Bitter Bianco|Suze, Campari
+Suze|Bitter Bianco, Cocchi Americano
+Cynar|Averna, Campari, Cardamaro
+Averna|Cynar, Montenegro, Ramazzotti
+Amaro Nonino|Montenegro, Averna, Ramazzotti
+Montenegro|Amaro Nonino, Averna, Aperol
+Ramazzotti|Averna, Montenegro
+Amer Picon|Averna, Amaro Nonino, Ramazzotti
+Fernet-Branca|Averna, Crème de Menthe, Cynar
+Green Chartreuse|Génépy, Yellow Chartreuse, Strega
+Yellow Chartreuse|Strega, Benedictine, Green Chartreuse
+Génépy|Green Chartreuse, Yellow Chartreuse
+Strega|Yellow Chartreuse, Galliano
+Benedictine|Drambuie, Yellow Chartreuse, Honey Syrup
+Drambuie|Benedictine, Honey Syrup
+Falernum|Orgeat, Ginger Syrup, Allspice Liqueur
+Allspice Liqueur|Cinnamon Syrup, Falernum, Clove Syrup
+Absinthe|Anisette, Ouzo, Green Chartreuse
+Ancho Chile Liqueur|Chile Liqueur, Cinnamon Syrup
+Chile Liqueur|Ancho Chile Liqueur
+Limoncello|Cointreau, Elderflower Liqueur
+Italicus|Limoncello, Elderflower Liqueur
+Swedish Punsch|Falernum, Drambuie
+Sweet Vermouth|Punt e Mes, Dubonnet, Ruby Port
+Punt e Mes|Sweet Vermouth, Byrrh
+Dry Vermouth|Lillet Blanc, Fino Sherry, Bianco Vermouth
+Bianco Vermouth|Lillet Blanc, Cocchi Americano, Dry Vermouth
+Lillet Blanc|Cocchi Americano, Bianco Vermouth, Dry Vermouth
+Cocchi Americano|Lillet Blanc, Bianco Vermouth, Dry Vermouth
+Dubonnet|Sweet Vermouth, Byrrh, Ruby Port
+Byrrh|Dubonnet, Sweet Vermouth, Ruby Port
+Fino Sherry|Manzanilla Sherry, Dry Vermouth, Amontillado Sherry
+Manzanilla Sherry|Fino Sherry, Dry Vermouth
+Amontillado Sherry|Fino Sherry, Tawny Port
+Sherry|Amontillado Sherry, Fino Sherry
+Pedro Ximénez Sherry|Tawny Port, Demerara Syrup
+Ruby Port|Tawny Port, Sweet Vermouth, Red Wine
+Tawny Port|Ruby Port, Sweet Vermouth
+White Wine|Dry Vermouth, Lillet Blanc, Sake
+Red Wine|Ruby Port, Sweet Vermouth
+Plum Wine|Ruby Port, Sake, Sweet Vermouth
+Angostura Bitters|Orange Bitters, Peychaud's Bitters, Chocolate Bitters
+Orange Bitters|Angostura Bitters, Lemon Bitters, Grapefruit Bitters
+Peychaud's Bitters|Angostura Bitters, Orange Bitters
+Chocolate Bitters|Angostura Bitters, Orange Bitters
+Grapefruit Bitters|Orange Bitters, Lemon Bitters
+Celery Bitters|Orange Bitters
+Soda Water|Tonic Water, Lemon-Lime Soda
+Tonic Water|Soda Water, Lemon-Lime Soda
+Ginger Beer|Ginger Ale, Lemon-Lime Soda
+Ginger Ale|Ginger Beer, Lemon-Lime Soda
+Grapefruit Soda|Lemon-Lime Soda, Tonic Water, Soda Water
+Lemon-Lime Soda|Ginger Ale, Tonic Water, Soda Water
+Cola|Ginger Ale, Ginger Beer
+Prosecco|Hard Cider, Soda Water
+Lager|Wheat Beer, Hard Cider
+Mint|Basil, Cucumber
+Basil|Mint, Thai Basil, Thyme
+Thyme|Basil, Mint
+Cucumber|Mint, Basil
+Jalapeño|Ginger, Red Chili
+Heavy Cream|Coconut Cream, Milk, Irish Cream
+Milk|Heavy Cream, Coconut Cream
+Coconut Cream|Heavy Cream, Coconut Syrup
+Iced Tea|Green Tea, Lapsang Souchong Tea
+Green Tea|Iced Tea
+`.trim().split('\n').map(r => r.split('|')).map(([k, v]) => [k, v.split(', ')]);
+const nameId = n => K.need({ name: n, shelf: E.shelfOf(n) }) || E.strip(n), CLOSER = new Map(); for (const [k, v] of CLOSE) { const to = v.map(nameId), i = nameId(k); CLOSER.set('=' + E.strip(k), to); if (!CLOSER.has(i)) CLOSER.set(i, to); } // by its own name first: a sloe gin is filed with the gins and is nothing like one
 const LOUDEST = /violette|menthe|fernet/i; // a little goes a long way
 const quarter = v => Math.max(.25, Math.round(v * 4) / 4);
 // How much of the new one to pour. Sweet things trade by their sugar, everything else measure for measure.
@@ -36,20 +202,21 @@ function amount(old, i) {
 const W = { fit: .9, known: .35, taste: 1.1, near: 1.6, bal: .8, named: 1.5 }, REACH = 3.2; // nothing far behind the best one is worth showing
 // opts: a: the guest's answers, so a limit or a leave-out holds here too.
 function trades(c, at, S, { a = P.EMPTY(), n = 6, w = W } = {}) {
-  const old = c.d.lines[at], j = old && job(old); if (!j || j === 'rim') return []; const dry = c.x.none || P.limitOf(a) === 'zero', rest = c.d.lines.filter((l, i) => i !== at && l.unit !== 'rim'), have = new Set(c.d.lines.map(id)), mine = soul(old.name), measured = c.measured && !(c.d.win && !c.measured), out = [];
+  const old = c.d.lines[at], j = old && job(old); if (!j || j === 'rim') return []; const dry = c.x.none || P.limitOf(a) === 'zero', rest = c.d.lines.filter((l, i) => i !== at && l.unit !== 'rim'), have = new Set(c.d.lines.map(id)), mine = soul(old.name), measured = c.measured, out = [], best = CLOSER.get('=' + E.strip(old.name)) || CLOSER.get(id(old)) || [];
   const others = rest.filter(l => !BASIC.test(l.name)).map(id);
   for (const i of S.stock) {
-    const ji = job({ ...i, unit: 'oz', amount: 1 }); if (ji !== j && !(NEAR[j] || []).includes(ji) || have.has(i.id) || i.id === id(old)) continue; if (old.unit === 'top' && !['soda', 'sparkling', 'beer'].includes(ji)) continue; if (['dash', 'rinse', 'barspoon'].includes(old.unit) && ji !== j) continue;
+    const near = best.indexOf(i.id), ji = job({ ...i, unit: 'oz', amount: 1 }); if (near < 0 && (S.n(i.id) < 3 || ji !== j && !(NEAR[j] || []).includes(ji)) || have.has(i.id) || i.id === id(old)) continue; if (old.unit === 'top' && !['soda', 'sparkling', 'beer'].includes(ji)) continue; if (near < 0 && ['dash', 'rinse', 'barspoon'].includes(old.unit) && ji !== j) continue;
     if (dry && !F.soft(i)) continue; if (j === 'cream' && /^(heavy cream|cream|half)/i.test(i.name) && /^(heavy cream|cream|half)/i.test(old.name)) continue; if (/irish cream|baileys|caramel cream|^milk|cream$/i.test(i.name) && c.d.lines.some(l => F.acid(l) === 1)) continue; // cream splits in citrus
     const line = { ...old, name: i.name, shelf: i.shelf, note: '', ...(measured ? amount(old, i) : {}) }; if (line.max === undefined) delete line.max; const d = { ...c.d, garnish: c.d.garnish, zero: c.d.zero && (F.soft(i) || c.x.trace), lines: c.d.lines.map((l, k) => k === at ? line : l) }; let x = null;
     if (measured) { x = F.score({ ...d, fix: undefined, name: 'trade' }); const t = { ...c, d, x, pal: undefined, spirits: K.spiritsOf(d) }; if (!P.allowed(t, a) || P.misses(t, a).includes('avoid')) continue; if (c.x.low && P.limitOf(a) === 'light' && !x.low) continue; }
     else { if (P.limitOf(a) === 'light' && F.proof(i) > F.proof(old)) continue; if (a.avoid.some(k => F.has(d, { notes: i.notes, bitter: F.bitterOf(one(i)) * 5, bubbly: i.shelf === 'bubbles', level: null }, k) && !F.has(c.d, c.x, k))) continue; }
     const was = measured ? F.score({ ...c.d, fix: undefined, name: 'trade' }) : null, fits = others.map(o => S.fit(i.id, o)), m = fits.length ? fits.reduce((s, v) => s + v, 0) / fits.length * .5 + Math.min(...fits) * .5 : 0; // one thing it never goes with counts as much as the rest
     const lean = x && was ? Math.abs(Math.log2(x.bal / was.bal)) : Math.abs(F.sugar(one(i)) - F.sugar(one(old))) * 1.5, key = [...new Set(d.lines.filter(l => l.unit !== 'rim').map(id))].sort().join('|'), known = S.named.find(r => r[1] === key);
-    const v = m * w.fit + Math.log2(1 + S.n(i.id)) * w.known + share(mine, soul(i.name)) * w.taste - (ji === j ? 0 : w.near) - (LOUDEST.test(i.name) && !share(mine, soul(i.name)) ? 1.5 : 0) - Math.min(2, lean) * w.bal + (known ? w.named : 0);
-    out.push({ name: i.name, id: i.id, line, d, x, was, v, known: known && known[0], how: change(old, i, x, was, rest), has: F.flags({ lines: [line], garnish: '' }).filter(f => !F.flags(c.d).includes(f)) });
+    const v = m * w.fit + Math.log2(1 + S.n(i.id)) * w.known + share(mine, soul(i.name)) * w.taste - (ji === j ? 0 : w.near) - (LOUDEST.test(i.name) && !share(mine, soul(i.name)) ? near < 0 ? 9 : 1.5 : 0) - Math.min(2, lean) * w.bal + (known ? w.named : 0) + (near < 0 ? 0 : 100 - near * 10);
+    out.push({ near: near >= 0, name: i.name, id: i.id, line, d, x, was, v, known: known && known[0], how: change(old, i, x, was, rest), has: F.flags({ lines: [line], garnish: '' }).filter(f => !F.flags(c.d).includes(f)) });
   }
-  out.sort((p, q) => q.v - p.v || p.name.localeCompare(q.name)); const pick = []; for (const o of out) if (pick.length < n && o.v > out[0].v - REACH && pick.filter(p => p.how === o.how).length < (o.how ? 2 : 3)) pick.push(o); return pick;
+  out.sort((p, q) => q.v - p.v || p.name.localeCompare(q.name)); const pick = out.filter(o => o.near).slice(0, 3), rest2 = out.filter(o => !o.near), far = [...rest2.filter(o => o.known && o.known.d.name.includes(c.d.name)) /* a Mezcal Negroni explains itself */, ...rest2.filter(o => o.known && !o.known.d.name.includes(c.d.name)), ...rest2.filter(o => !o.known)] /* a swap that lands on a drink people already know goes first */, top = rest2.length ? rest2[0].v : 0, kin = o => o.name.split(' ').pop();
+  for (const o of far) if (pick.length < n && pick.filter(p => !p.near).length < 3 && (o.known || o.v > top - REACH) && !pick.some(p => kin(p) === kin(o) && /^(Scotch|Rum)$/i.test(kin(o))) && pick.filter(p => !p.near && p.how === o.how).length < (o.how ? 2 : 3)) pick.push(o); return pick;
 }
 const AX = [['sweet', 'sweeter', 'less sweet', .7], ['sour', 'more sour', 'softer, less sour', .7], ['bitter', 'more bitter', 'less bitter', .8], ['strong', 'stronger', 'lighter', .8]];
 // The difference in plain words, biggest first. Without amounts it compares the two ingredients and nothing else.
@@ -66,5 +233,41 @@ function put(c, at, t) {
   const w = t.was, fix = {}; for (const k of ['sweet', 'sour', 'bitter', 'strong']) if (Math.abs(c.x[k] - w[k]) > .3) fix[k] = Math.round(Math.max(0, Math.min(10, c.x[k] + t.x[k] - w[k])) * 10) / 10; if (c.x.bal !== w.bal) fix.bal = Math.round(c.x.bal * t.x.bal / w.bal * 1000) / 1000; if (c.x.shape !== w.shape) fix.shape = c.x.shape; if (Object.keys(fix).length) d.fix = fix; const x = F.score(d);
   return { d, x, spirits: K.spiritsOf(d), measured: true, k: 'new ' + E.strip(name), list: 'New drinks', lists: ['New drinks'], year: 9999, key: 'trade ' + E.strip(name), made: { build: 'trade', why: [`It’s ${/^[aeiou]/i.test(c.d.name) ? 'an' : 'a'} ${c.d.name} with ${t.name} in place of ${old.name}.`, t.how ? `Next to the original it is ${t.how}.` : 'It stays about as sweet and as strong as the original.', T.wordsOf(t.name) ? `${t.name} brings ${T.wordsOf(t.name).split(', ').slice(0, 3).join(', ').replace(/, ([^,]*)$/, ' and $1')}.` : ''].filter(Boolean) } };
 }
-const api = { put,  job, study, trades, W, id }; if (typeof module !== 'undefined') module.exports = api; else root.TRADE = api;
+// Things that do a small job of their own: what a bartender reaches for when it isn't there. Kitchen knowledge, not worked out from the recipes. "out" says what happens without it.
+const PLAIN = [
+  [/egg white|foam/i, [['Aquafaba', '¾ oz of the water from canned chickpeas. Shake it hard; it foams the same'], ['A dash of pineapple juice', 'Shaken hard, it gives a lighter foam']], 'It tastes the same, just without the foam on top'],
+  [/whole egg|egg yolk/i, [['Heavy cream', 'Rich in the same way, less custardy']], 'Thinner, and closer to a sour than a dessert'],
+  [/^(sea |black |pink |kosher |smoked )?salt$|celery salt|taj/i, [['Sugar', 'For a sweeter first sip'], ['Chili salt', 'If they have it for margaritas'], ['A pinch of salt in the drink', 'All the salt, none of the rim']], 'A little sweeter without it'],
+  [/^(vanilla )?sugar$|cinnamon sugar|sugar$/i, [['Simple syrup', 'Half an ounce does the work of a spoon of sugar'], ['Honey', 'Rounder, a little floral']], 'Sharper without it'],
+  [/saline/i, [['A pinch of salt', 'Same thing, less exact'], ['A few drops of olive brine', 'Salty, with a little olive']], 'Flatter. Salt works here like it does in food'],
+  [/hot sauce|red chili/i, [['A slice of jalapeño', 'Muddled, fresher heat'], ['A pinch of cayenne', 'Dry heat, no vinegar']], 'No heat, and everything else stays'],
+  [/worcestershire/i, [['Soy sauce', 'Two drops. Salty and savory'], ['Olive brine', 'Salty, lighter']], 'Less savory'],
+  [/orange flower water|orange blossom/i, [['Orange bitters', 'Orange, without the perfume'], ['An orange twist', 'Squeezed over the top']], 'Less perfume on the nose'],
+  [/rose water/i, [['Orange flower water', 'A different flower, just as strong'], ['A few drops of elderflower liqueur', 'Softer']], 'Less perfume on the nose'],
+  [/lime (wedges|wheels)/i, [['Lemon wedges', 'Muddled the same way, rounder'], ['¾ oz lime juice and a lime peel', 'Muddle only the peel']], ''],
+  [/lemon (wedges|wheels)/i, [['Lime wedges', 'Muddled the same way, sharper'], ['¾ oz lemon juice and a lemon peel', 'Muddle only the peel']], ''],
+  [/^(hot )?water$|^ice$/i, [['Tea', 'Any mild tea, if you want more flavor']], 'Stronger, and hotter on the way down'],
+  [/olive brine/i, [['Caper brine', 'Saltier, sharper'], ['A pinch of salt and an olive', 'Close enough'], ['Pickle brine', 'Brings dill along']], 'Clean instead of dirty'],
+  [/pineapple chunks|pineapple$/i, [['1 oz pineapple juice', 'Same fruit, less texture'], ['Peach slices', 'Softer, less tart']], 'Less fruit'],
+  [/orange slices|orange wheels/i, [['½ oz orange juice', 'Same fruit, no muddling'], ['Lemon slices', 'Brighter, less sweet']], 'Less fruit'],
+  [/grapes/i, [['1 oz grape juice', 'Same fruit, sweeter'], ['Sliced green apple', 'Crisper']], 'Less fruit'],
+  [/clove/i, [['Allspice liqueur', 'One barspoon, warm in the same way'], ['Angostura bitters', 'Two dashes carry clove already']], 'Less spice'],
+  [/butter/i, [['Heavy cream', 'Rich, without the butter taste']], 'Lighter, a plain hot toddy'],
+  [/sesame oil/i, [['A pinch of toasted sesame seeds', 'Shaken in, strained out'], ['A dash of walnut bitters', 'Nutty another way']], 'Still a good drink, without the nutty finish'],
+  [/olive oil|coconut oil/i, [['Egg white', 'Gives the silkiness, not the taste']], 'Thinner on the tongue'],
+  [/yogurt/i, [['Heavy cream and a little extra lemon', 'Rich and tangy, but add the cream last'], ['Coconut cream', 'Sweeter, no tang']], 'A straight sour, without the silk'],
+  [/tomato water|^tomato$/i, [['Tomato juice', 'Half as much, it is stronger'], ['Cucumber', 'Muddled. Fresh and savory another way']], 'Less savory'],
+  [/tomatillo/i, [['Cucumber', 'Muddled, milder'], ['Green apple', 'Tart in the same way']], 'Less green'],
+  [/^(heavy )?cream$|half/i, [['Half-and-half', 'Lighter, same taste'], ['Oat milk', 'Use a little more. It shakes up well']], ''],
+  [/^milk$/i, [['Half-and-half', 'Richer'], ['Oat milk', 'A little sweeter, nobody will mind']], ''],
+  [/^(fresh )?grapefruit juice$/i, [['Orange juice and a squeeze of lime', 'Closest you can get from the well'], ['Grapefruit soda', 'Sweeter, and skip some of the bubbles']], ''],
+  [/^cranberry juice$/i, [['Pomegranate juice', 'Tart and red in the same way']], ''],
+  [/^orange juice$/i, [['Clementine or tangerine juice', 'A little sweeter']], ''],
+  [/balsamic/i, [['A dash of coffee liqueur', 'Dark and bitter, less sharp']], 'Cleaner, less dark'],
+];
+// Always an answer: worked out from the recipes where they know, from the list above where they don't.
+// The same limits hold here as everywhere: nothing with alcohol on an alcohol-free ask, and nothing they said to leave out.
+const plainOk = (name, a) => !(P.limitOf(a) === 'zero' && /liqueur|bitters|vermouth/i.test(name)) && !(a.avoid || []).some(k => F.has({ lines: [{ name, amount: 1, unit: 'oz', shelf: 'extras' }], garnish: '' }, { notes: F.notesIn(name), bitter: 0, bubbly: false, level: null }, k));
+const plainly = (l, a = P.EMPTY()) => { const hit = PLAIN.find(p => p[0].test(l.name)); return hit ? { list: hit[1].filter(([name]) => plainOk(name, a)).map(([name, how]) => ({ name, how })), out: hit[2] } : { list: [], out: l.shelf === 'bitters' ? 'Leave them out if you must. The drink will taste a little unfinished' : l.unit === 'rinse' ? 'Skip it, and you lose only the smell' : job(l) === 'fresh' ? 'Leave it out and it is a simpler drink, still a good one' : '' }; };
+const api = { plainly, put,  job, study, trades, W, id }; if (typeof module !== 'undefined') module.exports = api; else root.TRADE = api;
 })(typeof window !== 'undefined' ? window : globalThis);
