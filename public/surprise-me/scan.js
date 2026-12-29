@@ -22,13 +22,20 @@ const script = src => new Promise((ok, no) => { const s = document.createElement
 let eye = null, tell = () => {};
 async function read(file, say) {
   let b; try { b = await createImageBitmap(file, { imageOrientation: 'from-image' }); } catch { throw new Error('This phone can’t open that photo. Try a screenshot of it.'); }
-  const k = Math.min(1, 3000 / Math.max(b.width, b.height)), c = canvas(b.width * k, b.height * k); c.getContext('2d').drawImage(b, 0, 0, c.width, c.height); const pic = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92));
+  // A screenshot of a whole web page is far taller than it is wide. Read in one go its words are too small, so it is read a screenful at a time.
+  const W = b.width, tall = b.height > W * 2.4, high = tall ? W * 1.5 : b.height, lap = W * .125, cuts = []; for (let y = 0; y < b.height; y += high) cuts.push([y, Math.min(b.height, y + high)]); if (cuts.length > 24) cuts.length = 24;
+  const part = async ([y0, y1]) => { const a = tall ? Math.max(0, y0 - lap) : 0, z = tall ? Math.min(b.height, y1 + lap) : b.height, k = tall ? Math.min(3, Math.max(1, 1300 / W)) : Math.min(1, 3000 / Math.max(W, b.height)), c = canvas(W * k, (z - a) * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(b, 0, a, W, z - a, 0, 0, c.width, c.height); return { a, k, pic: await new Promise(ok => c.toBlob(ok, 'image/jpeg', .92)) }; };
   if (!window.Tesseract) await script(LIB + 'tesseract.min.js'); const at = new URL(LIB, document.baseURI).href;
   if (!eye) eye = await Tesseract.createWorker('eng', 1, { workerPath: at + 'worker.min.js', corePath: at + 'tesseract-core-simd-lstm.wasm.js', langPath: at.replace(/\/$/, ''), workerBlobURL: false, logger: m => m.status === 'recognizing text' && tell(m.progress), errorHandler: () => {} }).catch(() => { throw new Error('The photo reader didn’t load. Check your signal, or type a few names.'); });
-  tell = f => say(`Reading the menu: ${Math.round(f * 100)}%`); await eye.setParameters({ tessedit_pageseg_mode: '3' });
-  const { data } = await eye.recognize(await flat(pic), { rotateAuto: true }, { blocks: true, text: true }), out = [];
-  for (const q of (data.blocks || []).flatMap(x => x.paragraphs)) { for (const l of q.lines) { const t = l.words.filter(w => w.confidence > 35).map(w => w.text).join(' ').replace(/[|]/g, ','); if (t.trim()) out.push(t); } out.push(''); }
-  return out.join('\n');
+  let at0 = 0; tell = f => say(`Reading the menu: ${Math.round((at0 + f) / cuts.length * 100)}%`); await eye.setParameters({ tessedit_pageseg_mode: '3' });
+  const out = [], boxes = [], say1 = l => l.words.filter(w => w.confidence > 35).map(w => w.text).join(' ').trim();
+  for (const cut of cuts) {
+    const { a, k, pic } = await part(cut), f = await flat(pic), s = f.width / (W * k), { data } = await eye.recognize(f, { rotateAuto: !tall }, { blocks: true, text: true });
+    for (const q of (data.blocks || []).flatMap(x => x.paragraphs)) { for (const l of q.lines) { const t = say1(l), o = l.bbox; if (!t) continue; if (!tall) { out.push({ t, h: o.y1 - o.y0 }); continue; }
+      const y = a + o.y0 / s / k, h = (o.y1 - o.y0) / s / k; if (y + h / 2 >= cut[0] && y + h / 2 < cut[1]) boxes.push({ t, x: o.x0 / s / k, y, w: (o.x1 - o.x0) / s / k, h }); } out.push({ t: '' }); }
+    at0++;
+  }
+  return tall ? window.ORDER.laid(boxes) : out;
 }
 window.SCAN = { read };
 })();
