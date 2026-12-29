@@ -112,3 +112,9 @@ test('invented drinks do not feel like the same drink twice', () => {
   const kinds = new Set(made.map(c => c.made.build)), most = f => { const n = {}; made.forEach(c => { n[f(c)] = (n[f(c)] || 0) + 1; }); return Math.max(...Object.values(n)); };
   A.equal(made.length, 30); A.ok(kinds.size >= 9, `${kinds.size} kinds of drink in 30`); A.ok(most(c => c.made.build) <= 6, 'one kind comes up too often'); A.ok(made.every((c, i) => !i || c.made.build !== made[i - 1].made.build), 'the same kind twice in a row');
 });
+test('every bottle on the home screen has a real choice behind it', () => {
+  const pool = (id, from) => iphone.filter(c => O.poursAny(c, [id]) && O.canFrom(c, from, 'good')).length;
+  for (const id of ['vodka', 'gin', 'rum', 'tequila', 'mezcal', 'bourbon', 'scotch', 'amaro']) { A.ok(pool(id, 'new') >= 25, `${id}: ${pool(id, 'new')} new`); A.ok(pool(id, 'win') >= 4, `${id}: ${pool(id, 'win')} winners`); }
+  for (const o of made3()) A.ok(!(o.x.isSour && o.d.lines.some(l => /coffee|espresso/i.test(l.name))), show(o));
+});
+function made3() { const lib = K.learn(iphone); return Array.from({ length: 25 }, (_, i) => P.invent(iphone, P.EMPTY(), { lib, seed: 400 + i, n: 1 })[0]).filter(Boolean); } // coffee and citrus fight, so nobody gets them together unless they ask
