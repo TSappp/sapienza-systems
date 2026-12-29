@@ -86,8 +86,7 @@
 .council input::placeholder {
   color: #6a7771;
 }
-.council .cap,
-.council .forum-hero {
+.council .cap {
   background: var(--green);
   color: #fff9ea;
 }
@@ -150,46 +149,6 @@
   font-size: 19px;
   line-height: 1;
 }
-.council .forum-hero {
-  text-align: center;
-  position: relative;
-  padding: 40px 16px 148px;
-  isolation: isolate;
-  overflow: hidden;
-  background: radial-gradient(ellipse at 50% 38%, #25544a 0, transparent 58%), var(--green);
-}
-.council .orbits {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-  mask-image: linear-gradient(#0002, #000 20%, #0004 76%, transparent);
-}
-.council .orbits div {
-  position: absolute;
-  left: 50%;
-  top: 52%;
-  width: 1250px;
-  height: 380px;
-  border: 1px solid #e3ce9440;
-  border-radius: 100%;
-  transform: translate(-50%, -50%) rotate(-12deg);
-}
-.council .orbits div:nth-child(2) {
-  transform: translate(-50%, -50%) rotate(12deg);
-}
-.council .orbits div:nth-child(3) {
-  transform: translate(-50%, -50%) rotate(0);
-  width: 1560px;
-  height: 550px;
-}
-.council .arc {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin: 0 auto 26px;
-  isolation: isolate;
-}
 .council .face {
   display: inline-grid;
   place-items: center;
@@ -200,55 +159,6 @@
   background: #12382f center/cover;
   color: var(--gold);
   box-shadow: inset 0 0 0 1px #17342c22;
-}
-.council .arc button {
-  position: relative;
-  display: flex;
-  margin: 0 -0.45vw;
-  border-radius: 50%;
-  box-shadow:
-    0 0 0 3px var(--green),
-    0 8px 28px #001b1855;
-}
-.council .arc .face {
-  width: clamp(56px, 8vw, 98px);
-  border: 1px solid #dcaf78;
-}
-.council .arc button:is(:first-child, :last-child) {
-  transform: translateY(18px) scale(0.77);
-}
-.council .arc button:is(:nth-child(2), :nth-child(6)) {
-  z-index: 1;
-  transform: translateY(5px) scale(0.89);
-}
-.council .arc button:is(:nth-child(3), :nth-child(5)) {
-  z-index: 2;
-}
-.council .arc button:nth-child(4) {
-  z-index: 3;
-  transform: translateY(-4px) scale(1.12);
-}
-.council .arc button:hover {
-  z-index: 5;
-  outline: 3px solid var(--gold);
-  outline-offset: 2px;
-}
-.council .forum-hero h1 {
-  font-size: clamp(49px, 6vw, 84px);
-  line-height: 1;
-  letter-spacing: -0.04em;
-}
-.council .forum-hero h1 em {
-  color: var(--gold);
-  font-weight: 400;
-}
-.council .forum-hero p {
-  margin: 14px auto 0;
-  font-size: 18px;
-  line-height: 1.48;
-  color: #d6e2d8;
-  max-width: 575px;
-  text-wrap: balance;
 }
 .council .page {
   margin: auto;
@@ -392,12 +302,6 @@
 .council .examples i {
   font-style: normal;
   color: var(--rust);
-}
-.council .meet {
-  display: block;
-  margin: 32px auto;
-  font-size: 15px;
-  font-weight: 600;
 }
 .council dialog {
   width: min(650px, 96vw);
@@ -566,20 +470,6 @@ body:has(.council dialog[open]) {
   padding: 15px;
   border-radius: 12px;
 }
-.council .progress svg {
-  color: var(--gold);
-  flex: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  .council .progress svg {
-    animation: orbit 20s linear infinite;
-  }
-}
-@keyframes orbit {
-  to {
-    transform: rotate(360deg);
-  }
-}
 .council .finding,
 .council .follow,
 .council .message,
@@ -685,23 +575,6 @@ body:has(.council dialog[open]) {
     padding: 7px 13px;
     gap: 6px;
   }
-  .council .forum-hero {
-    padding: 36px 12px 135px;
-  }
-  .council .arc .face {
-    width: 13vw;
-    max-width: 76px;
-  }
-  .council .arc button {
-    margin: 0 -0.45vw;
-  }
-  .council .forum-hero h1 {
-    font-size: clamp(39px, 9vw, 57px);
-  }
-  .council .forum-hero p {
-    font-size: 16px;
-    max-width: 450px;
-  }
   .council .desk {
     padding: 14px 16px;
     margin-top: -106px;
@@ -788,20 +661,8 @@ body:has(.council dialog[open]) {
     justify-content: space-between;
     gap: 4px;
   }
-  .council .forum-hero h1 {
-    font-size: 10.1vw;
-  }
-  .council .forum-hero p {
-    font-size: 15px;
-  }
   .council .desk textarea {
     min-height: 82px;
-  }
-  .council .forum-hero p {
-    max-width: 340px;
-  }
-  .council .arc button {
-    margin: 0 -0.75vw;
   }
 }
 .council .provisional {

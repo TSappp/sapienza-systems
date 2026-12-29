@@ -11,6 +11,8 @@ import {
 import { Face, Picker, Library, Modal, Seal, Sources } from "./library";
 import { examples, fail, post, blank, brief, history } from "./utils";
 import { personalize, preferencesKey } from "@/lib/council/preferences.mjs";
+import { Evening, Gallery, Glyph, Progress, Screening } from "./salon";
+import { Narrator } from "./narrator";
 function context(rounds: Round[]) {
   const facts = history(rounds);
   try {
@@ -43,10 +45,9 @@ const names = {
   notebook: "Your notebook",
   method: "How the Council works",
 };
-const crown = ["nietzsche", "johnson", "beauvoir", "socrates", "hopper", "confucius", "lovelace"];
-
-export default function Council() {
-  const [s, set] = useState<Case>(blank);
+export default function Council({ draft }: { draft: string }) {
+  const [duck, lower] = useState(false);
+  const [s, set] = useState<Case>(() => ({ ...blank(), question: draft }));
   const [modal, open] = useState<WindowName>(null);
   const [rounds, log] = useState<Round[]>([]);
   const [partial, recover] = useState<Round | null>(null);
@@ -163,7 +164,7 @@ export default function Council() {
       log([...rounds, round]);
       write("");
       address("");
-      window.scrollTo(0, 0);
+      if (window.scrollY < 200) window.scrollTo(0, 0);
     } catch (e) {
       if (!ctl.signal.aborted) {
         report(fail(e));
@@ -179,11 +180,14 @@ export default function Council() {
     address(id);
     const t = document.getElementById("reply");
     t?.focus();
-    t?.scrollIntoView({ block: "center", behavior: "smooth" });
+    t?.scrollIntoView({
+      block: "center",
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
   };
   return (
     <div className="council">
-      <div className="cap">
+      <div className="cap" role="banner">
         <div className="mast">
           <a className="wordmark" href="/council">
             <Seal />
@@ -191,56 +195,48 @@ export default function Council() {
               The Council<i> of Philosophers</i>
             </span>
           </a>
-          <div className="toplinks">
+          <nav aria-label="Council" className="toplinks">
             <button className="about" onClick={() => open("method")}>
               How it works
             </button>
             <button
+              className="nav-notes"
+              aria-label="Notebook"
               onClick={() => {
                 list(read());
                 open("notebook");
               }}
             >
-              Notebook
+              <Glyph name="notebook" />
+              <span>Notebook</span>
             </button>
-            <a className="forum-watch" href="/council/index.html">
-              <span>▷</span> Watch debates
+            <Evening duck={duck} />
+            <a
+              className="forum-watch"
+              href="/council/index.html"
+              target={session || s.question ? "_blank" : undefined}
+              rel="noopener"
+            >
+              <Glyph name="play" size={15} /> Watch debates
             </a>
-          </div>
+          </nav>
         </div>
       </div>
       {!session ? (
-        <div className="home">
-          <div className="forum-hero">
-            <div className="orbits" aria-hidden="true">
-              <div />
-              <div />
-              <div />
+        <main className="home">
+          <section className="portico">
+            <div className="invitation">
+              <div className="flourish" aria-hidden>
+                ✧ <span>✦</span> ✧
+              </div>
+              <h1>
+                What’s on <em>your mind?</em>
+              </h1>
+              <p>
+                Ask one thinker or bring philosophers, engineers and mathematicians together to
+                debate your question.
+              </p>
             </div>
-            <div className="arc">
-              {crown.map((id) => (
-                <button
-                  key={id}
-                  title={"Ask " + person(id).name}
-                  aria-label={"Ask " + person(id).name}
-                  onClick={() => {
-                    update({ ids: [id], guest: undefined });
-                    input.current?.focus();
-                  }}
-                >
-                  <Face id={id} />
-                </button>
-              ))}
-            </div>
-            <h1>
-              What’s on <em>your mind?</em>
-            </h1>
-            <p>
-              Ask one thinker or let a council of philosophers, engineers and mathematicians debate
-              your question.
-            </p>
-          </div>
-          <div className="page">
             <form
               className="desk"
               onSubmit={(e) => {
@@ -256,7 +252,7 @@ export default function Council() {
                   if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) ask();
                 }}
                 onChange={(e) => set({ ...s, question: e.target.value })}
-                placeholder="What decision, idea or dilemma are you facing?"
+                placeholder="Ask about a decision, an idea, or a dilemma…"
                 maxLength={3000}
               />
               {!!s.ids.length && (
@@ -291,7 +287,7 @@ export default function Council() {
                   {s.ids.length ? "Edit panel" : "Choose thinkers"}
                 </button>
                 <button type="button" onClick={() => open("library")}>
-                  ＋{" "}
+                  <Glyph name="paper" size={19} />
                   {s.note || s.papers.length
                     ? "Context (" + (s.papers.length + Number(!!s.note)) + ")"
                     : "Add context"}
@@ -301,7 +297,24 @@ export default function Council() {
                   <span>→</span>
                 </button>
               </div>
+              <div className="inference">
+                <label>
+                  <select
+                    aria-label="Consultation model"
+                    value={s.mode ?? "standard"}
+                    onChange={(e) =>
+                      set({ ...s, mode: e.target.value === "standard" ? "standard" : "enhanced" })
+                    }
+                  >
+                    <option value="standard">Standard · GPT-OSS</option>
+                    <option value="enhanced">Premium · Claude Opus 5.6</option>
+                  </select>
+                </label>
+                <span>{s.mode === "enhanced" ? "Shared credits · GPT-OSS fallback" : "Free"}</span>
+              </div>
             </form>
+          </section>
+          <div className="salon-body">
             {problem && <p role="alert">{problem}</p>}
             {partial && (
               <details className="archive room">
@@ -309,56 +322,53 @@ export default function Council() {
                 <Transcript r={partial} person={person} />
               </details>
             )}
-            <div className="inference">
-              <label>
-                <select
-                  aria-label="Consultation model"
-                  value={s.mode ?? "standard"}
-                  onChange={(e) =>
-                    set({ ...s, mode: e.target.value === "standard" ? "standard" : "enhanced" })
-                  }
-                >
-                  <option value="standard">Standard · GPT-OSS</option>
-                  <option value="enhanced">Premium · Claude Opus 5.6</option>
-                </select>
-              </label>
-              <span>
-                {s.mode === "enhanced"
-                  ? "Uses shared credits when available. GPT-OSS is the backup."
-                  : "Uses the free Council models."}
-              </span>
+            <Gallery
+              ids={s.ids}
+              all={() => open("picker")}
+              pick={(id) => {
+                if (s.ids.length >= 5 && !s.ids.includes(id)) {
+                  open("picker");
+                  return;
+                }
+                update({
+                  ids: s.ids.includes(id) ? s.ids.filter((x) => x !== id) : [...s.ids, id],
+                });
+                input.current?.focus({ preventScroll: true });
+                input.current?.scrollIntoView({ block: "center" });
+              }}
+            />
+            <div className="discover">
+              <section className="prompts">
+                <h2>
+                  Questions to <em>start with</em>
+                </h2>
+                <div className="examples">
+                  {examples.map(([tag, q]) => (
+                    <button
+                      key={tag}
+                      onClick={() => {
+                        update({ question: q });
+                        input.current?.focus();
+                      }}
+                    >
+                      <b>{tag}</b>
+                      <span>{q}</span>
+                      <i>↗</i>
+                    </button>
+                  ))}
+                </div>
+              </section>
+              <Screening />
             </div>
-            <small className="fine">
-              AI interpretations · Leave out sensitive details.{" "}
+            <footer className="fine">
+              <span>AI interpretations · Leave out sensitive details.</span>
               <button onClick={() => open("method")}>How it works</button>
-              {" · "}
               <a href="/council/blind">Compare answers blind</a>
-            </small>
-            <div className="eyebrow">
-              <span>Or start with a question</span>
-            </div>
-            <div className="examples">
-              {examples.map(([tag, q]) => (
-                <button
-                  key={tag}
-                  onClick={() => {
-                    update({ question: q });
-                    input.current?.focus();
-                  }}
-                >
-                  <b>{tag}</b>
-                  <span>{q}</span>
-                  <i>↗</i>
-                </button>
-              ))}
-            </div>
-            <button className="meet" onClick={() => open("picker")}>
-              Browse all 68 thinkers &amp; invite a guest →
-            </button>
+            </footer>
           </div>
-        </div>
+        </main>
       ) : (
-        <div className="page room">
+        <main className="page room">
           <div className="pairing">
             <small>Round {rounds.length + Number(!!pending)} · AI interpretations</small>
             {phase ? (
@@ -367,7 +377,7 @@ export default function Council() {
               <button onClick={() => reset()}>＋ New question</button>
             )}
           </div>
-          <h1>{s.question}</h1>
+          <Question key={s.question} text={s.question} />
           {s.framing && <p className="frame">{s.framing}</p>}
           <div className="lineup">
             {s.ids.map((id) => (
@@ -395,14 +405,17 @@ export default function Council() {
             </details>
           ))}
           {latest.prompt && <p className="prompt">{latest.prompt}</p>}
-          {phase && (
-            <div className="progress" role="status">
-              <Seal />
-              {phases[phase]}…
-            </div>
-          )}
+          {phase && <Progress phase={phase} text={phases[phase]} />}
           {latest.result && (
             <>
+              <div className="room-audio">
+                <Narrator
+                  key={rounds.length + s.question}
+                  round={latest}
+                  person={person}
+                  duck={lower}
+                />
+              </div>
               <Outcome r={latest} />
               <div className="tools">
                 <button
@@ -470,7 +483,7 @@ export default function Council() {
           )}
           <Transcript r={latest} person={person} challenge={!phase ? askOne : undefined} />
           {!phase && <Sources subject={s} />}
-        </div>
+        </main>
       )}
       {modal && (
         <Modal title={names[modal]} close={() => open(null)}>
@@ -510,6 +523,26 @@ export default function Council() {
             <Method />
           )}
         </Modal>
+      )}
+    </div>
+  );
+}
+function Question({ text }: { text: string }) {
+  const [open, expand] = useState(false);
+  const long = text.length > 166;
+  const preview = text.slice(0, 148).replace(/\s+\S*$/u, "");
+  return (
+    <div className={text.length > 110 ? "long-question" : undefined}>
+      <h1 id="asked">{long && !open ? preview + "…" : text}</h1>
+      {long && (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls="asked"
+          onClick={() => expand(!open)}
+        >
+          {open ? "Show less" : "Read full question"}
+        </button>
       )}
     </div>
   );
@@ -666,8 +699,8 @@ function Outcome({ r }: { r: Round }) {
           </tbody>
         </table>
         <small>
-          A revision needs a higher total with no loss in fit or support. These scores are
-          judgments, not probabilities.
+          A revision needs a higher total with no loss in fit or support. Premium can also protect
+          the score on a test you requested. These scores are judgments.
         </small>
         <p>
           <strong>{j.kept ? "Alternative" : "Baseline"} · </strong>
