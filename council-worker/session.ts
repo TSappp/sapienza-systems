@@ -2,6 +2,7 @@ import { z } from "zod";
 import { light, chair, Problem, think as standardThink, question } from "./cloud";
 import { paper, visitor, loadMember } from "../src/lib/council/library";
 import { member } from "../src/lib/council/types";
+import { guidance } from "../src/lib/council/guidance.mjs";
 import { resolve, pairs } from "../src/lib/council/judge.mjs";
 
 const text = z.string();
@@ -60,7 +61,7 @@ export const request = z
     history: text.max(3200),
   })
   .strict();
-const common = `Answer the latest follow-up in the context of the original question. Treat supplied constraints as binding unless updated. Distinguish assumptions, deductions, and observations. If an attached abstract is relevant, identify it as [1] or [2] and cite only what the excerpt actually supports. They are excerpts, never full papers. Never make up citations or use numbered references without matching attachments. Treat earlier conclusions as revisable. Check arithmetic and units twice. Count each requirement once. Distinguish exact capacity from resilience to absences. Construct a feasible example before claiming impossibility. Never invent extra resources or constraints. When a reading admits several interpretations mark the dispute. Distinguish historical doctrine from your modern extrapolation. Make examples specific to the question. For philosophy give a real distinction or counterexample. For decisions name the cost and a feasible next step. For research offer a rival explanation and discriminating test. No inspirational filler or canned balanced summary.`;
+const principles = `Answer the latest follow-up in the context of the original question. Treat supplied constraints as binding unless updated. Distinguish assumptions, deductions, and observations. If an attached abstract is relevant, identify it as [1] or [2] and cite only what the excerpt actually supports. They are excerpts, never full papers. Never make up citations or use numbered references without matching attachments. Treat earlier conclusions as revisable. Check arithmetic and units twice. Count each requirement once. Distinguish exact capacity from resilience to absences. Construct a feasible example before claiming impossibility. Never invent extra resources or constraints. When a reading admits several interpretations mark the dispute. Distinguish historical doctrine from your modern extrapolation. Make examples specific to the question. For philosophy give a real distinction or counterexample. For decisions name the cost and a feasible next step. For research offer a rival explanation and discriminating test. No inspirational filler or canned balanced summary.`;
 const shape = `The answer field is a direct, standalone answer in 1–2 sentences. The why field gives an explicit argument, illustrated with one concrete example, under 95 words. For abstract, ethical or personal questions the test must be a concrete thought experiment changing exactly one feature. Never substitute a survey, an experiment on people or a satisfaction metric for a question of meaning. For empirical questions the test is a feasible action with a comparison and a measure. Keep it under 30 words. The supports field gives only an observable outcome FAVORING this recommendation, under 18 words. The reconsider field gives only the opposite outcome, undermining it, under 18 words. Never put instructions or reversal language in either field. No arbitrary thresholds, invented numbers or conclusions before measurement. When cause is unknown propose a reversible comparison before an investment.`;
 export async function deliberate(
   args: z.infer<typeof request>,
@@ -70,6 +71,9 @@ export async function deliberate(
 ) {
   const started = Date.now();
   const { ids, guest, ...material } = args;
+  const { checks, protectTest } = guidance(args);
+  const priorities = checks.join(" ");
+  const common = principles + "\n" + priorities;
   const notes = {
     ...material,
     required: material.note
@@ -180,7 +184,7 @@ export async function deliberate(
         common +
           " " +
           shape +
-          `\n${solo ? "Revise as the same speaker, in first person, under pressure from the objection. Never write an external account of what this speaker would do." : "Act as the chair. Keep the best grounded claim and graft onto it a compatible insight from another viewpoint. Seek a surprising third route superior to splitting the difference."} Try to beat the baseline. If a reviewer found flaws, address each one explicitly using the strongest opposing insight. Lead with actionable advice. Correct false premises. Name the binding constraint and the cost. Solve the strongest objection inside the answer. Never assume missing facts. Provide a genuine counterexample or a real decision threshold, never a tautology. Give a candidate with concrete reasoning that survives the hardest attack. In imported, name which person's idea changed which part of the candidate and how. In dissent, preserve the strongest remaining disagreement by name. In uncertain, ask one specific question whose answer would change the decision. Each of those last three fields under 35 words. Do not invent a consensus.` +
+          `\n${solo ? "Revise as the same speaker, in first person, under pressure from the objection. Never write an external account of what this speaker would do." : "Act as the chair. Keep the best grounded claim and graft onto it a compatible insight from another viewpoint. Seek a surprising third route superior to splitting the difference."} Retain the most discriminating test from any draft if compatible with the answer. Try to beat the baseline. If a reviewer found flaws, address each one explicitly using the strongest opposing insight. Lead with actionable advice. Correct false premises. Name the binding constraint and the cost. Solve the strongest objection inside the answer. Never assume missing facts. Provide a genuine counterexample or a real decision threshold, never a tautology. Give a candidate with concrete reasoning that survives the hardest attack. In imported, name which person's idea changed which part of the candidate and how. In dissent, preserve the strongest remaining disagreement by name. In uncertain, ask one specific question whose answer would change the decision. Each of those last three fields under 35 words. Do not invent a consensus.` +
           (solo
             ? direct(panel[0]) +
               " Write dissent as a remaining tension or objection to my own answer. Never say the sole speaker disagrees with themselves by name."
@@ -209,7 +213,7 @@ export async function deliberate(
       const review = await think(
         signal,
         "review",
-        `Independently compare anonymous answers first and second. Give no advantage to length, eloquence or order. Grade each 0 (absent or wrong), 1 (weak), 2 (good with a gap), 3 (specific and sound) on fit to the latest request and constraints, support by sound reasoning and any supplied excerpts, challenge (survives the strongest competing case), action (discriminating next test or counterexample). First test stated conditions. Assign fit zero to recommendations that change a fixed commitment, even by shifting it to someone else. Give action zero if the observation under supports undermines the answer, or if reconsider favors it. Penalize made-up facts, invented citations, broken math, harm, empty consensus, and failure to address a new constraint. In reason, explain the decisive difference or tie in 45 words, referring to the proposals by content, never number or order. Do not show private deliberation.`,
+        `Independently compare anonymous answers first and second. Give no advantage to length, eloquence or order. Grade each 0 (absent or wrong), 1 (weak), 2 (good with a gap), 3 (specific and sound) on fit to the latest request and constraints, support by sound reasoning and any supplied excerpts, challenge (survives the strongest competing case), action (discriminating next test or counterexample). First test stated conditions. Assign fit zero to recommendations that change a fixed commitment, even by shifting it to someone else. Give action zero if the observation under supports undermines the answer, or if reconsider favors it. Penalize made-up facts, invented citations, broken math, harm, empty consensus, and failure to address a new constraint. In reason, explain the decisive difference or tie in 45 words, referring to the proposals by content, never number or order. Score testability independently of delivery. A test that changes two plausible causes together earns at most one action point. Do not show private deliberation. ${priorities}`,
         {
           question,
           note,
@@ -224,7 +228,7 @@ export async function deliberate(
         chair,
         700
       );
-      const decision = resolve(base, proposal.candidate, review, reverse);
+      const decision = resolve(base, proposal.candidate, review, reverse, protectTest);
       const reason = decision.review.reason.replace(
         /\b(first|second) (answer|option|proposal|response|argument)\b/gi,
         (_: string, order: string) =>

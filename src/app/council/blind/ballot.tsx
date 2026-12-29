@@ -1,12 +1,37 @@
 "use client";
 import { useEffect, useState } from "react";
 import { learn, preferencesKey, priorities } from "@/lib/council/preferences.mjs";
+import { balancedFlips, verdict } from "@/lib/council/reading.mjs";
+import { member } from "@/lib/council/types";
 import cases from "./cases.json";
 
 const key = "sapienza.council.reading.v1";
-const options = ["A", "B", "Tie", "Neither"] as const;
+const options = ["A", "B", "Tie", "Split", "Neither", "Unsure"] as const;
 type PickName = (typeof options)[number];
-type Vote = { pick: PickName; reason: string };
+const ratings = ["A", "B", "Tie", "Unsure"] as const;
+type Marks = Record<string, (typeof ratings)[number]>;
+type Vote = { pick: PickName; reason: string; marks?: Marks };
+const extra: Record<string, (keyof typeof priorities)[]> = {
+  promise: ["Objections", "Thought experiment"],
+  print: ["Storytelling", "Precision", "Practicality"],
+  audition: ["Confounders", "Precision", "Practicality"],
+  studio: ["Precision", "Practicality", "Originality"],
+  gift: ["Humor", "Thought experiment", "Storytelling"],
+  work: ["Objections", "Thought experiment", "Practicality"],
+};
+function valid(v: Vote) {
+  return (
+    options.includes(v?.pick) &&
+    typeof v.reason === "string" &&
+    (v.reason === "" || Object.hasOwn(priorities, v.reason)) &&
+    (v.marks === undefined ||
+      (!!v.marks &&
+        typeof v.marks === "object" &&
+        Object.entries(v.marks).every(
+          ([k, x]) => Object.hasOwn(priorities, k) && ratings.includes(x)
+        )))
+  );
+}
 type Card = (typeof cases)[number]["pair"][number];
 type State = { flips: number[]; votes: Vote[] };
 function load(): State {
@@ -18,11 +43,11 @@ function load(): State {
       d.flips.every((x: number) => x === 0 || x === 1) &&
       Array.isArray(d.votes) &&
       d.votes.length <= cases.length &&
-      d.votes.every((v: Vote) => options.includes(v?.pick) && Object.hasOwn(priorities, v.reason))
+      d.votes.every(valid)
     )
       return d;
   } catch {}
-  return { flips: cases.map(() => (Math.random() < 0.5 ? 0 : 1)), votes: [] };
+  return { flips: balancedFlips(cases), votes: [] };
 }
 function reading(p: Card, label: string, reveal = false) {
   const a = p.position;
@@ -59,16 +84,24 @@ function ordered(i: number, flips: number[]) {
 function result(i: number, d: State) {
   const [a, b] = ordered(i, d.flips);
   const v = d.votes[i];
-  const reviewer = a.total === b.total ? "Tie" : a.total > b.total ? "A" : "B";
+  const { reviewer, agree } = verdict(v.pick, a.total, b.total);
   const label = (pick: string) =>
     pick === "A" ? "A · " + a.model : pick === "B" ? "B · " + b.model : pick;
-  return { reviewer: label(reviewer), mine: label(v.pick), agree: v.pick === reviewer };
+  return {
+    reviewer: label(reviewer),
+    mine: label(v.pick),
+    agree,
+    qualities: Object.entries(v.marks || {}).map(([k, pick]) => k + " · " + label(pick)),
+    scores: [a, b].map((p, j) => (j ? "B" : "A") + " · " + p.model + " · " + p.total + "/12"),
+  };
 }
 
 export default function Ballot() {
   const [d, set] = useState<State | null>(null);
   const [choice, choose] = useState<PickName | null>(null);
   const [reason, why] = useState("");
+  const [marks, mark] = useState<Marks>({});
+  const [rating, expand] = useState(false);
   const [error, warn] = useState("");
   const [used, applied] = useState(false);
   useEffect(() => {
@@ -87,11 +120,18 @@ export default function Ballot() {
   const i = d?.votes.length || 0;
   const current = cases[i];
   const selected = d ? learn(d.votes) : [];
+  const comparable = d ? d.votes.map((_, n) => result(n, d).agree).filter((x) => x !== null) : [];
+  const decisive = choice === "A" || choice === "B";
   function record() {
-    if (!d || !choice || !reason) return;
-    const next = { ...d, votes: [...d.votes, { pick: choice, reason }] };
+    if (!d || !choice) return;
+    const next = {
+      ...d,
+      votes: [...d.votes, { pick: choice, reason: decisive ? reason : "", marks }],
+    };
     set(next);
     choose(null);
+    mark({});
+    expand(false);
     why("");
     try {
       localStorage.setItem(key, JSON.stringify(next));
@@ -116,7 +156,9 @@ export default function Ballot() {
       [
         c.title,
         "Your choice · " + result(n, d).mine,
-        "Reason · " + d.votes[n].reason,
+        ...result(n, d).scores,
+        ...(d.votes[n].reason ? ["Reason · " + d.votes[n].reason] : []),
+        ...result(n, d).qualities,
         "Codex · " + result(n, d).reviewer,
         "Check · " + c.check,
       ].join("\n")
@@ -167,10 +209,28 @@ export default function Ballot() {
               Which answer would you <em>keep?</em>
             </h1>
             <p className="caption">
-              Six real AI comparisons. Some answers contain mistakes. Names and Codex’s grades stay
-              hidden until you finish.
+              Six real AI comparisons. Some answers contain mistakes. Model names and grades stay
+              hidden until the sixth vote. Judge what you feel qualified to assess.
             </p>
             <section className="question">
+              <details key={current.id} className="advisers">
+                <summary>
+                  {current.ids.map((id) => member(id)?.name).join(" & ")} · About the method
+                </summary>
+                {current.ids.map((id) => {
+                  const person = member(id);
+                  return (
+                    person && (
+                      <div key={id}>
+                        <b>{person.lens}</b> · {person.method}{" "}
+                        <a href={person.link} target="_blank" rel="noopener noreferrer">
+                          Read about {person.name} ↗
+                        </a>
+                      </div>
+                    )
+                  );
+                })}
+              </details>
               <p>{current.question}</p>
               <span>{current.note}</span>
             </section>
@@ -181,21 +241,86 @@ export default function Ballot() {
               <h2>Your verdict</h2>
               <div className="choices" role="group" aria-label="Your verdict">
                 {options.map((p) => (
-                  <button key={p} aria-pressed={p === choice} onClick={() => choose(p)}>
+                  <button
+                    key={p}
+                    aria-pressed={p === choice}
+                    onClick={() => {
+                      choose(p);
+                      if (p === "Split") expand(true);
+                    }}
+                  >
                     {p}
                   </button>
                 ))}
               </div>
-              <p>What mattered most?</p>
-              <div className="choices reasons" role="group" aria-label="Your reason">
-                {Object.keys(priorities).map((r) => (
-                  <button key={r} aria-pressed={reason === r} onClick={() => why(r)}>
-                    {r}
-                  </button>
-                ))}
+              {decisive && (
+                <>
+                  <p>What mattered most? (optional)</p>
+                  <div className="choices reasons" role="group" aria-label="Your reason">
+                    {[
+                      ...new Set([
+                        "Precision",
+                        "Voice",
+                        "Clarity",
+                        "Objections",
+                        "Originality",
+                        "Practicality",
+                        ...extra[current.id],
+                      ]),
+                    ].map((r) => (
+                      <button
+                        key={r}
+                        aria-pressed={reason === r}
+                        onClick={() => why(reason === r ? "" : r)}
+                      >
+                        {r}
+                      </button>
+                    ))}
+                  </div>
+                </>
+              )}
+              <div className="qualities">
+                <button
+                  className="show-marks"
+                  aria-expanded={rating}
+                  onClick={() => expand(!rating)}
+                >
+                  {rating ? "Hide individual ratings −" : "Rate individual qualities +"}
+                </button>
+                {rating && (
+                  <>
+                    <p>
+                      Which answer did each part better? Skip any row. Choose Unsure if you don’t
+                      know the adviser’s work.
+                    </p>
+                    {["Clarity", "Voice", ...extra[current.id]].map((name) => (
+                      <div key={name} className="quality">
+                        <b>{name}</b>
+                        <div className="choices" role="group" aria-label={name}>
+                          {ratings.map((side) => (
+                            <button
+                              key={side}
+                              aria-label={name + " · " + side}
+                              aria-pressed={marks[name] === side}
+                              onClick={() => {
+                                const next = { ...marks };
+                                if (next[name] === side) delete next[name];
+                                else next[name] = side;
+                                mark(next);
+                              }}
+                            >
+                              {side}
+                            </button>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
+                  </>
+                )}
               </div>
-              <button disabled={!choice || !reason} onClick={record} className="forum-go">
-                {i === cases.length - 1 ? "Reveal the results" : "Save & continue"} <span aria-hidden>→</span>
+              <button disabled={!choice} onClick={record} className="forum-go">
+                {i === cases.length - 1 ? "Reveal the results" : "Save & continue"}{" "}
+                <span aria-hidden>→</span>
               </button>
               <small>Votes stay in this browser. No new AI calls or credit use.</small>
             </section>
@@ -209,24 +334,23 @@ export default function Ballot() {
               Where we <em>agree.</em>
             </h1>
             <p className="caption">
-              You and Codex picked the same verdict in{" "}
-              {cases.filter((_, n) => result(n, d).agree).length} of {cases.length} comparisons.
-              Codex graded fit, evidence, objections and testability from 0 to 3 before the models
-              were revealed.
+              {comparable.length
+                ? `You and Codex agreed on ${comparable.filter(Boolean).length} of ${comparable.length} cases where you both chose a winner.`
+                : "No cases with two decisive votes."}{" "}
+              Only A and B count toward agreement. Codex graded fit, support, objections and
+              testability from 0 to 3 before the models were revealed. Voice and humor have no
+              separate points.
             </p>
             <section className="vote summary">
               <h2>Your priorities</h2>
               {selected.length ? (
                 <p>
-                  You picked {selected.join(" and ").toLowerCase()} at least twice in decisive
-                  votes. Apply these preferences to add short guidance to future Council questions
-                  on this browser.
+                  You highlighted {selected.join(" and ").toLowerCase()} in at least two cases
+                  through your reasons or individual ratings. Apply these preferences to add short
+                  guidance to future Council questions on this browser.
                 </p>
               ) : (
-                <p>
-                  No priority repeated in two decisive votes. Your consultation settings are
-                  unchanged.
-                </p>
+                <p>No quality stood out in two cases. Your consultation settings are unchanged.</p>
               )}
               <div className="choices">
                 {(used || selected.length > 0) && (
@@ -250,15 +374,33 @@ export default function Ballot() {
                     <b>
                       {n + 1}. {c.title}
                     </b>
-                    <span>{r.agree ? "Same vote" : "Different votes"} ＋</span>
+                    <span>
+                      {r.agree === null
+                        ? d.votes[n].pick
+                        : r.agree
+                          ? "Same vote"
+                          : "Different votes"}{" "}
+                      ＋
+                    </span>
                   </summary>
                   <p>
-                    <b>You</b> · {r.mine} · {d.votes[n].reason}
+                    <b>You</b> · {r.mine}
+                    {d.votes[n].reason && " · " + d.votes[n].reason}
                     <br />
                     <b>Codex</b> · {r.reviewer}
                   </p>
+                  {r.qualities.length > 0 && (
+                    <ul>
+                      {r.qualities.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
                   <p>{c.check}</p>
-                  <p>{c.reason}</p>
+                  <p>
+                    <b>Original review{c.ranking.length > 2 ? " of all three submissions" : ""}</b>{" "}
+                    · {c.reason}
+                  </p>
                   <small>
                     All grades · {c.ranking.map((x) => x.model + " " + x.score + "/12").join(" · ")}
                   </small>
@@ -273,9 +415,9 @@ export default function Ballot() {
               );
             })}
             <p className="caption">
-              Four cases compare the standard and premium Council. The last two compare premium
-              models. Each used one run per model. The samples show the submitted result fields,
-              even when the original reviewer recommended caution.
+              The first four pairs compare GPT-OSS with Claude Opus. I also graded Astra on those
+              questions. The last two pairs compare Astra with Opus. Each model ran once per case.
+              You can read the submitted answers even when the original reviewer advised caution.
             </p>
           </>
         )}

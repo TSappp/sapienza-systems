@@ -1,13 +1,23 @@
 // Both options get the same rubric in a fresh request. Model scores are judgments, not probabilities.
-export function resolve(before, after, review, reverse) {
+export function resolve(before, after, review, reverse, protectTest = false) {
   const a = reverse ? review.second : review.first;
   const b = reverse ? review.first : review.second;
   const total = (x) => x.fit + x.support + x.challenge + x.action;
+  // When a discriminating test is part of the request, a stronger summary cannot buy a worse test.
+  const weakerTest = protectTest && a.fit > 0 && a.support > 0 && b.action < a.action;
   const kept =
-    total(b) <= total(a) || b.fit < a.fit || b.support < a.support || !b.fit || !b.support;
+    weakerTest ||
+    total(b) <= total(a) ||
+    b.fit < a.fit ||
+    b.support < a.support ||
+    !b.fit ||
+    !b.support;
+  const reason = weakerTest
+    ? "The revision scored lower on the requested test. " + review.reason
+    : review.reason;
   return {
     result: kept ? before : after,
-    review: { kept, before: a, after: b, reason: review.reason },
+    review: { kept, before: a, after: b, reason },
   };
 }
 export function pairs(ids) {
