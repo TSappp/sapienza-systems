@@ -61,7 +61,7 @@ Day-O' Fashioned|Coupe|n|m|Orange slice, black cherry|op:https://punchdrink.com/
 Debbie, Don't|Coupe|n|s||op:https://tuxedono2.com/debbie-don-t-cocktail-recipe|1 oz Reposado Tequila; 1 oz Averna; 0.75 oz Lemon Juice; 0.5 oz Maple Syrup|Zachary Gelnaw-Rubin, Dutch Kills, New York
 Division Bell|Coupe|n|s||op:https://punchdrink.com/recipes/division-bell/|1 oz Mezcal; 0.75 oz Aperol; 0.5 oz Maraschino Liqueur; 0.75 oz Lime Juice|Phil Ward, Mayahuel, New York
 Don Lockwood|Rocks|c|t||op:https://stevethebartender.com.au/don-lockwood-cocktail-recipe/|1 oz Bourbon; 1 oz Peated Scotch; 0.25 oz Maple Syrup; 2 dashes Chocolate Bitters; 1 dash Angostura Bitters|Abraham Hawkins, Dutch Kills, New York
-Eastside|Coupe|n|s|Remaining cucumber slice and mint sprig|op:https://sipsfromscripts.com/eastside-cocktail-recipe/|2 oz Gin; 1 oz Lime Juice; 0.75 oz Simple Syrup; add Cucumber; 8 leaves Mint|George Delgado, New York
+Eastside|Coupe|n|s|Cucumber slice and mint sprig|op:https://sipsfromscripts.com/eastside-cocktail-recipe/|2 oz Gin; 1 oz Lime Juice; 0.75 oz Simple Syrup; add Cucumber; 8 leaves Mint|George Delgado, New York
 Eeyore's Requiem|Coupe|n|t|Orange twist|op:https://punchdrink.com/recipes/eeyores-requiem/|1.5 oz Campari; 1 oz Bianco Vermouth; 0.5 oz Gin; 0.25 oz Cynar; 0.25 oz Fernet-Branca; 2 dashes Orange Bitters|Toby Maloney, The Violet Hour, Chicago
 English Garden|Collins|c|s|Cucumber|op:https://stevethebartender.com.au/english-garden-cocktail-recipe/|1.5 oz Gin; 1 oz Elderflower Liqueur; 1.75 oz Apple Juice; 0.25 oz Lime Juice|
 Enzoni|Rocks|n|s|Grapes on a pick|op:https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/enzoni|1 oz Gin; 1 oz Campari; 0.75 oz Lemon Juice; 0.5 oz Simple Syrup; add Grapes|Vincenzo Errico, Milk & Honey, New York

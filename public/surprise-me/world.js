@@ -402,6 +402,22 @@ Smoky Iced Tea (zero proof)|Collins|c|m|Lemon wheel|std|5 oz Lapsang Souchong Te
 Smoky Arnold Palmer (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 3 oz Lemonade
 Smoky Tea Fizz (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 0.5 oz Lemon Juice; 0.25 oz Honey Syrup; top Soda Water
 Smoky Grapefruit Cooler (zero proof)|Collins|c|b|Grapefruit slice|std|3 oz Lapsang Souchong Tea; 2 oz Grapefruit Juice; 0.5 oz Honey Syrup; top Soda Water
+Coffee Old Fashioned (zero proof)|Rocks|c|t|Orange twist|std|3 oz Cold Brew Coffee; 0.25 oz Maple Syrup; 2 dashes Angostura Bitters
+Tea Old Fashioned (zero proof)|Rocks|c|t|Orange twist|std|3.5 oz Black Tea; 1 barspoon Demerara Syrup; 2 dashes Angostura Bitters
+Cherry Tea Manhattan (zero proof)|Coupe|n|t|Cherry|std|2.5 oz Black Tea; 1 oz Cherry Juice; 0.25 oz Honey Syrup; 2 dashes Angostura Bitters
+Jasmine Orchard (zero proof)|Coupe|n|t|Apple slice|std|2.5 oz Jasmine Tea; 1.5 oz Apple Juice; 0.25 oz Honey Syrup
+Egg Cream (zero proof)|Collins|n|b||std|2 oz Milk; 1.5 oz Chocolate Syrup; top Soda Water
+Mango Lassi (zero proof)|Collins|c|z||std|3 oz Yogurt; 2.5 oz Mango Purée; 0.5 oz Honey Syrup
+London Fog (zero proof)|Mug|n|b||std|4 oz Earl Grey Tea; 3 oz Milk; 0.5 oz Vanilla Syrup
+Italian Cream Soda (zero proof)|Collins|c|b||std|1 oz Raspberry Syrup; 1 oz Heavy Cream; top Soda Water
+Orgeat Iced Coffee (zero proof)|Rocks|c|s||std|3 oz Cold Brew Coffee; 0.75 oz Orgeat; 0.75 oz Heavy Cream
+Grapefruit Tonic (zero proof)|Collins|c|b|Grapefruit slice|std|3 oz Grapefruit Juice; top Tonic Water
+Cranberry Tonic (zero proof)|Collins|c|b|Lime wedge|std|2 oz Cranberry Juice; 0.25 oz Lime Juice; top Tonic Water
+Garden Tonic (zero proof)|Collins|c|b|Cucumber slice|std|4 slices Cucumber; 6 leaves Basil; 0.5 oz Lime Juice; top Tonic Water
+Pineapple Basil Smash (zero proof)|Rocks|c|s|Basil leaf|std|2.5 oz Pineapple Juice; 6 leaves Basil; 0.5 oz Lime Juice; 0.25 oz Simple Syrup
+Raspberry Tea Sour (zero proof)|Coupe|n|s|Lemon twist|std|2 oz Black Tea; 0.75 oz Raspberry Syrup; 0.75 oz Lemon Juice; 0.75 oz Egg White
+Pear Mule (zero proof)|Mug|c|b|Pear slice|std|2 oz Pear Juice; 0.5 oz Lime Juice; top Ginger Beer
+Elderflower Fizz (zero proof)|Collins|c|b|Lemon wheel|std|0.75 oz Elderflower Syrup; 0.75 oz Lemon Juice; top Soda Water
 Mezcal Hibiscus Cooler|Collins|c|b|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Hibiscus Syrup; 0.75 oz Lime Juice; top Soda Water
 Mezcal Hibiscus Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Hibiscus Syrup; 0.75 oz Lime Juice; 0.25 oz Triple Sec
 `;
@@ -525,6 +541,11 @@ Mezcal Negroni|||A Negroni with smoke where the gin was
 Pete’s Word|||A Last Word with smoky Scotch in place of the gin
 Whiskey Smash|||A Julep with lemon. Dale DeGroff brought it back in New York
 Canchánchara|Trinidad, Cuba||Older than the Daiquiri, and drunk by the fighters in Cuba’s wars of independence
+Egg Cream|New York||A soda fountain classic with no egg and no cream in it
+Mango Lassi|Northern India||Yogurt, fruit and a little honey, thick enough to stand in for dessert
+London Fog|Vancouver, Canada||An Earl Grey latte. In spite of the name, it isn’t from London
+Italian Cream Soda|San Francisco||Italian syrups and American soda, with cream sinking through it
+Virgin Mary|||A Bloody Mary without the vodka. The spice does the work
 `.trim().split('\n').map(r => r.split('|')), tale = Object.fromEntries(TALE.map(([n, by, year, t]) => [n, { by, year: +year || 0, tale: t }]));
 const api = { text, from, tale, SHELF, drinks: E => E.parseMenu(text).drinks.map(d => ({ ...d, lines: d.lines.map(l => SHELF[l.name] ? { ...l, shelf: SHELF[l.name] } : l) })) };
 if (typeof module !== 'undefined') module.exports = api; else root.WORLD = api;
