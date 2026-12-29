@@ -110,7 +110,7 @@ function score(d) {
   // How sweet against how sour, or how much sugar an ounce holds when nothing is sour. pick.js holds the ranges the best recipes keep to.
   const ratio = x.sour >= CUT.sour ? (S + .25 * pure - .3 * B) / Math.max(.1, A) : (S - .25 * B) / V; x.bal = f && f.bal || Math.round(Math.max(.01, ratio) * 1000) / 1000;
   x.isSweet = x.sweet >= CUT.sweet; x.isSour = x.sour >= CUT.sour;
-  x.shape = d.zero && !x.bubbly && !x.creamy ? (/stir/i.test(d.method) && !x.isSour ? 'stirred' : 'shaken') : x.creamy && !(x.isSour && !L.some(l => /cream(?!y)|milk|half|espresso|baileys/i.test(l.name))) ? 'creamy' : x.bubbly ? 'tall' : x.isSour || /shake/i.test(d.method) && x.strong < 7.2 ? 'shaken' : 'stirred';
+  x.shape = d.zero && !x.bubbly && !x.creamy ? (/stir/i.test(d.method) && !x.isSour ? 'stirred' : 'shaken') : x.creamy && !(x.isSour && !L.some(l => /cream(?!y)|milk|half|yogurt|espresso|baileys/i.test(l.name))) ? 'creamy' : x.bubbly ? 'tall' : x.isSour || /shake/i.test(d.method) && x.strong < 7.2 ? 'shaken' : 'stirred';
   if (f && f.shape) x.shape = f.shape;
   x.none = !!d.zero && noAlcohol(d); x.trace = x.none && trace(d); x.sure = al.sure; x.low = !x.none && al.sure && !d.lines.some(l => l.unit === 'top' && proof(l)) && under(x.strong, al.drinks);
   return x;
