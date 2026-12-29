@@ -1,6 +1,6 @@
 // For the person at the bar: which drinks they can really get there, the words to order one with, what they liked before, and the bar's own menu.
 (function (root) {
-const E = root.BT || require('./engine.js'), F = root.FLAVOR || require('./flavor.js'), P = root.PICK || require('./pick.js');
+const E = root.BT || require('./engine.js'), F = root.FLAVOR || require('./flavor.js'), P = root.PICK || require('./pick.js'), W = root.WORLD || require('./world.js');
 const PLACES = [['any', 'Any bar', 'Pubs, dives, weddings, airports'], ['good', 'Restaurant', 'A bar with a cocktail list'], ['craft', 'Cocktail bar', 'They love an odd request']];
 
 // ---- can this bar make it? ----
@@ -15,11 +15,30 @@ const MOST = names("Sidecar|Mezcal Mojito|Mezcal Cucumber Gimlet|Mezcal Julep|Me
 const fame = c => EVERY.has(c.k) ? 3 : MOST.has(c.k) ? 2 : 1;
 const canGet = (c, place) => c.menu || c.measured && !c.made && !c.year && (place === 'any' ? fame(c) === 3 && tier(c.d) === 1 : place === 'good' ? fame(c) >= 2 && tier(c.d) <= 2 : true);
 
+// ---- where the surprise comes from ----
+// Three kinds of drink, the guest's own choice. A sure thing: what every bar pours and most people have heard of. Something new: made by a named bartender, or a classic few people order. A prize winner: it won a competition, and the recipe is on the screen.
+const HOUSEHOLD = names("Sidecar|French 75|Bellini|Kir Royale|Hugo Spritz|Boulevardier|Sazerac|Americano|Mai Tai|Caipirinha|French Martini|Porn Star Martini|Brandy Alexander|Alexander|Grasshopper|Champagne Cocktail|Singapore Sling|Rusty Nail|Negroni Sbagliato|Limoncello Spritz|Hurricane|Zombie|Blue Hawaii|Blue Hawaiian|Blue Lagoon|Bahama Mama|Strawberry Daiquiri|Frozen Daiquiri|Banana Daiquiri|Caipiroska|Tommy's Margarita|Midori Sour|Alabama Slammer|Washington Apple|Lychee Martini|Pimm's Cup|Sloe Gin Fizz|Cucumber Gimlet|Bloody Caesar|Gibson|Vesper|Pink Lady|Planter's Punch|Eggnog|Mulled Wine|Hot Buttered Rum|Toasted Almond|Maple Old Fashioned|Virgin Piña Colada|Virgin Paloma|Virgin Strawberry Daiquiri|Virgin Cosmopolitan|Virgin White Russian|Virgin Cucumber Gimlet");
+const FROM = [['new', 'Something new to me', 'Drinks you probably haven’t tried'], ['sure', 'A sure thing', 'The ones every bar knows how to make'], ['win', 'A prize winner', 'From competition finals, with the whole recipe']];
+const fromOf = c => c.d.win ? 'win' : EVERY.has(c.k) || HOUSEHOLD.has(c.k) ? 'sure' : 'new';
+// A new drink with a maker and a story is worth more than one out of a hundred-year-old book that nobody asks for, or one we built to fill a corner.
+const OLD = new Set(['sb', 'en', 'ar']), stale = c => { if (c.menu || fromOf(c) !== 'new') return 0; const w = { ...W.from[c.d.name] }, t = W.tale[c.d.name]; if (t) { w.by = w.by || t.by; w.tale = w.tale || t.tale; } return w.modern ? (w.tale || w.by ? 0 : .3) : fame(c) === 2 ? .1 : OLD.has(w.src) ? 2.4 : w.src === 'std' ? w.by || w.tale ? .3 : 2.8 : w.by ? .3 : .7; };
+// How much of the shelf this drink needs. Outside a cocktail bar each uncommon bottle is a reason the answer could be no.
+const NEEDS = { any: [.3, 1.1, 3.4], good: [.05, .5, 1.6], craft: [0, 0, 0] }, rareIn = d => d.lines.filter(l => !ONE.test(l.name) && !TWO.test(l.name)), needs = (c, place) => { const [two, three, cap] = NEEDS[place] || NEEDS.good; return (fromOf(c) === 'win' ? .2 : 1) * Math.min(cap, c.d.lines.filter(l => TWO.test(l.name) && !ONE.test(l.name)).length * two + rareIn(c.d).length * three); };
+const where = c => { const t = tier(c.d); return c.menu ? '' : fame(c) === 3 && t === 1 ? 'Any bar can make this' : rareIn(c.d).length > 1 ? 'Best at a cocktail bar' : t === 3 ? 'Most cocktail bars can make this' : t === 2 ? 'Any bar with a cocktail list can make this' : 'Most bars have what it takes'; };
+// Who to thank for it, and the story to tell across the bar. The books only wrote most of theirs down, so those are credited as books.
+const BOOK = { sb: 'From Jacques Straub’s bar book, Chicago, 1913', en: 'From Hugo Ensslin’s bar book, New York, 1917', ar: 'From The Savoy Cocktail Book, London, 1930' };
+function credit(c) {
+  if (c.made || c.menu && !c.known) return null; const w = c.d.win, f = W.from[c.d.name] || {}, t = W.tale[c.d.name] || {}, stop = s => s && !/[.!?”]$/.test(s) ? s + '.' : s || '';
+  if (w) return { by: w.by, award: w.award, tale: stop(w.tale), url: w.url, at: w.at }; const by = t.by || f.by && !(BOOK[f.src] && /19\d\d$/.test(f.by)) && f.by || '', year = t.year || f.year || 0;
+  const who = by ? by + (year && !by.includes(year) ? ', ' + year : '') : BOOK[f.src] || (f.src === 'az' ? 'A Haus Alpenz recipe' : f.src === 'ir' ? 'A Drinks Ireland recipe' : f.src === 'std' && fromOf(c) === 'new' && !t.tale ? 'Our own twist on a classic' : f.modern && f.name && f.name !== 'Bar Assistant' ? 'First printed by ' + f.name : ''); return who || t.tale || f.tale ? { by: who, tale: stop(t.tale || f.tale), url: f.url || '', at: f.name || '' } : null;
+}
+const canFrom = (c, from, place) => !from || c.menu ? canGet(c, place) : fromOf(c) === from && c.measured && !c.made && !c.year;
+
 // ---- the best match, never a dead end ----
 // Every answer a drink misses costs it something. The alcohol limit and what they left out are never bent: such a drink is out before anything is scored.
 const COST = { styles: 3, palate: 1.8, flavor: 2.6, pair: .7, spirits: 2.6, bottle: 10.5, base: 3, strength: 1.6 };
 // Where the shelf is deep enough to have the flavor, the flavor wins: missing it costs more than a style, a spirit family and a dryness together. One bottle asked for by name still costs more.
-const FLAVOR = { good: 9.5, craft: 9.5 };
+const FLAVOR = { good: 9.5, craft: 9.5, free: 9.5 }; // free: no shelf in the way, so nothing excuses a miss
 // How plainly the drink tastes of what they asked for: 3 out in front, 2 easy to taste, 1 only a hint, 0 not there. A named flavor inside a family is met or it isn't.
 const levelIn = (c, g) => Math.max(0, ...c.x.notes.filter(n => GROUP[n] === g).map(n => (c.x.level || {})[n] || 2), g === 'bitter' && c.x.bitter >= 3.2 ? c.x.bitter >= 5 ? 3 : 2 : 0);
 const GROUP = Object.fromEntries(F.NOTES.map(n => [n[0], n[2]]));
@@ -45,11 +64,18 @@ function taste(c, log, get) {
 // Inside "it fits": the driest of the dry and the most bitter of the bitter come first. Strength never stands in for bitterness.
 const keen = (c, a) => (a.palate === 'dry' ? Math.max(0, c.x.sweet - 1) * .28 + (c.d.lines.some(l => l.shelf === 'syrups' || /^sugar$/i.test(l.name)) ? 1 : 0) : 0) + (a.groups.length === 1 && a.groups[0] === 'bitter' ? Math.max(0, 6 - c.x.bitter) * .4 : 0);
 function rank(cs, a, o = {}) {
-  const { place = 'good', log = [], get = () => null, skip = [] } = o; a = P.settled(a);
-  return cs.filter(c => P.allowed(c, a)).filter(c => canGet(c, place) && !skip.includes(c.k)).map(c => [cost(c, a, place), c]).filter(r => r[0] < Infinity).map(([n, c]) => ({ c, miss: n, n: n + keen(c, a) + FAINT[shows(c, a)] + uninvited(c, a) + taste(c, log, get) + (c.menu ? 0 : (3 - fame(c)) * .35 + Math.max(0, c.d.lines.length - 5) * .15) })).sort((p, q) => p.n - q.n || p.c.k.localeCompare(q.c.k));
+  const { place = 'good', log = [], get = () => null, skip = [], from = '' } = o, open = !!from; a = P.settled(a);
+  return cs.filter(c => P.allowed(c, a)).filter(c => canFrom(c, from, place) && !skip.includes(c.k)).map(c => [cost(c, a, open ? 'free' : place), c]).filter(r => r[0] < Infinity).map(([n, c]) => ({ c, miss: n, n: n + keen(c, a) + FAINT[shows(c, a)] + uninvited(c, a) + taste(c, log, get) + (c.menu ? 0 : (open ? needs(c, place) + stale(c) + (from === 'sure' ? (3 - fame(c)) * .35 : 0) : (3 - fame(c)) * .35) + Math.max(0, c.d.lines.length - 5) * .15) })).sort((p, q) => p.n - q.n || p.c.k.localeCompare(q.c.k));
+}
+// The group they chose, and when nothing in it has the flavor or the bottle they named, the next group that does. It comes back with the reason, so the screen can say so.
+const NEXT = { new: ['win', 'sure'], win: ['new', 'sure'], sure: ['new', 'win'] };
+const short = (r, a) => !r.length ? 9 : P.misses(r[0].c, a).reduce((n, k) => Math.max(n, k === 'flavor' || k === 'base' || k === 'spirits' && a.spirits.length === 1 ? 2 : k === 'spirits' ? 1 : 0), 0);
+function rankFrom(cs, a, o = {}) {
+  const from = o.from || 'new'; a = P.settled(a); let best = { from, list: rank(cs, a, { ...o, from }) }, off = short(best.list, a); if (off < 2) return best;
+  for (const f of NEXT[from]) { const list = rank(cs, a, { ...o, from: f }), n = short(list, a); if (n < off) { best = { from: f, list, instead: from }; off = n; } if (off < 2) break; } return best;
 }
 // A surprise, but not a lottery: every drink about as good as the best one is in the draw, and the ones people know come up more often.
-const known3 = c => c.menu ? 1 : [0, .35, .8, 1][fame(c)];
+const known3 = c => c.menu || fromOf(c) !== 'sure' ? 1 : [0, .35, .8, 1][fame(c)];
 function draw(xs, w, rnd) { let t = rnd() * xs.reduce((n, x) => n + w(x), 0); for (const x of xs) { t -= w(x); if (t <= 0) return x; } return xs[xs.length - 1]; }
 // One word, several meanings: spice is ginger, chile or cinnamon. Each meaning that fits about as well gets its turn, so the one with the most recipes doesn't speak for the word.
 const sense = (c, a) => { if (a.groups.length !== 1 || a.fines.length) return ''; const f = F.FINE[a.groups[0]].find(f => F.hasFine(c, f[0])); return f ? f[0] : 'other'; };
@@ -77,9 +103,9 @@ function kin(old, c) {
 }
 
 // ---- the words ----
-const PROPER = /campari|aperol|chartreuse|angostura|peychaud|cointreau|cognac|scotch|lillet|nonino|fernet|benedictine|drambuie|cynar|averna|suze|dubonnet|galliano|worcestershire|laphroaig|bowmore|irish|japanese|punt e mes|picon|nardini|montenegro|strega|bacardi|cruzan|marnier|pedro|prosecco|champagne|curaçao/i;
-const plain = n => n.replace(/\bFresh /i, '').split(' ').map(w => PROPER.test(w) ? w : w.toLowerCase()).join(' ').replace(/^grand Marnier/, 'Grand Marnier').replace(/^(canadian|jamaican|pimm|cocchi|clamato)/, x => x[0].toUpperCase() + x.slice(1)).replace('no. 1', 'No. 1').replace('Cocchi americano', 'Cocchi Americano').replace('Pimm\'s No. 1', "Pimm's").replace(/^lime wedges$/, 'lime').replace(/^lemon wedges$/, 'lemon').replace(/^(lemon|lime) juice$/, '$1').replace(/^blanco tequila$/, 'tequila').replace(/^heavy cream$/, 'cream').replace(/^soda water$/, 'soda').replace(/^tonic water$/, 'tonic').replace(/^simple syrup$/, 'sugar').replace(/^angostura bitters$/i, 'bitters').replace(/^olive brine$/, 'olive juice').replace(/^demerara syrup$/, 'sugar').replace(/^(top )?peychaud's bitters$/i, 'Peychaud’s bitters');
-const serve = d => /pint|beer|pilsner/i.test(d.glass) ? 'in a pint glass' : /flute/i.test(d.glass) ? 'in a flute' : /mug/i.test(d.glass) ? (/none/i.test(d.ice) ? 'served hot' : 'over ice') : /none/i.test(d.ice) ? /wine/i.test(d.glass) ? 'in a wine glass' : /collins/i.test(d.glass) ? 'in a tall glass' : 'served up, no ice' : /collins/i.test(d.glass) ? 'in a tall glass with ice' : 'over ice';
+const PROPER = /campari|aperol|chartreuse|angostura|peychaud|cointreau|cognac|scotch|lillet|nonino|fernet|benedictine|drambuie|cynar|averna|suze|dubonnet|galliano|worcestershire|laphroaig|bowmore|irish|japanese|punt e mes|picon|nardini|montenegro|strega|bacardi|cruzan|marnier|pedro|prosecco|champagne|curaçao|becherovka|byrrh|cardamaro|italicus|ramazzotti|ximénez/i;
+const plain = n => n.replace(/\bFresh /i, '').split(' ').map(w => PROPER.test(w) ? w : w.toLowerCase()).join(' ').replace(/^grand Marnier/, 'Grand Marnier').replace(/^(canadian|jamaican|pimm|cocchi|clamato)/, x => x[0].toUpperCase() + x.slice(1)).replace('no. 1', 'No. 1').replace(/punt e mes/i, 'Punt e Mes').replace('earl grey', 'Earl Grey').replace('lapsang souchong', 'Lapsang Souchong').replace('greek', 'Greek').replace('old tom', 'Old Tom').replace('thai', 'Thai').replace('amer Picon', 'Amer Picon').replace('Lillet blanc', 'Lillet Blanc').replace(/\bislay\b/, 'Islay').replace(/\b(irish|japanese|italian|angostura|peychaud's|jamaican|swedish|licor 43|benedictine|chartreuse|genever)\b(?! cream)/g, x => x[0].toUpperCase() + x.slice(1)).replace('Cocchi americano', 'Cocchi Americano').replace('Pimm\'s No. 1', "Pimm's").replace(/^lime wedges$/, 'lime').replace(/^lemon wedges$/, 'lemon').replace(/^(lemon|lime) juice$/, '$1').replace(/^blanco tequila$/, 'tequila').replace(/^heavy cream$/, 'cream').replace(/^soda water$/, 'soda').replace(/^tonic water$/, 'tonic').replace(/^simple syrup$/, 'sugar').replace(/^angostura bitters$/i, 'bitters').replace(/^olive brine$/, 'olive juice').replace(/^demerara syrup$/, 'sugar').replace(/^(top )?peychaud's bitters$/i, 'Peychaud’s bitters');
+const serve = d => /pint|beer|pilsner/i.test(d.glass) ? 'in a pint glass' : /flute/i.test(d.glass) ? 'in a flute' : /mug/i.test(d.glass) ? (/none/i.test(d.ice) ? /shake/i.test(d.method) ? 'in a mug' : 'served hot' : 'over ice') : /none/i.test(d.ice) ? /wine/i.test(d.glass) ? 'in a wine glass' : /collins/i.test(d.glass) ? 'in a tall glass' : 'served up, no ice' : /collins/i.test(d.glass) ? 'in a tall glass with ice' : 'over ice';
 const parts = d => P.listed([...new Set(d.lines.filter(l => l.unit !== 'rinse' && l.unit !== 'rim').map(l => plain(l.name)).concat(d.lines.filter(l => l.unit === 'rim').map(l => `${an(l.name)} ${l.name.toLowerCase().replace(/^(sea )?salt$/, 'salted')} rim`)).filter(Boolean))]);
 const an = n => /^(a|e|i|o|u(?!n))/i.test(n) && !/^(one|uni)/i.test(n) ? 'an' : 'a';
 const LOW = /^(gin and tonic|vodka soda|gin and soda|scotch and soda|vodka tonic|vodka cranberry|whiskey ginger|whiskey and coke|whiskey highball|tequila soda|cuba libre|soda and lime|salted lime soda|salted cream cold brew|apple lemon soda|honey lemon soda|lemon iced tea|sparkling iced tea|vanilla cream coffee|cranberry ginger fizz|cranberry and soda|white wine spritzer|campari and (soda|tonic)|aperol and soda|malibu and (coke|pineapple)|amaretto and coke|vodka pineapple|tequila pineapple|spiced rum and (coke|ginger)|whiskey and apple juice|bourbon sweet tea|virgin .*)$/i;
@@ -110,9 +136,11 @@ function describeOrder(d) {
   const head = same ? `equal parts ${listed(core.map(x => x.n))}` : listed([...lead.map(x => x.n), ...(fizz && fizz !== lead[0] ? [fizz.n] : [])]);
   return { text: head + (same ? rim.length ? ` with ${listed(rim)}` : '' : withs.length ? ` with ${listed(withs)}` : ''), end: fizz && lead.length === 1 && withs.length < 3 ? '' : how(d), cut, plain: !!fizz && withs.length < 3 };
 }
+// More than about ten words is not an order anybody says out loud. With the recipe on the screen, showing it is the order.
+const shown = c => { if (!nameless(c) || !c.measured || c.x.none) return false; const o = describeOrder(c.d); return o.cut || (o.text + o.end).length > 62; };
 const ask = c => {
   if (c.made) return 'Are you up for making something new? I have the recipe here.'; if (c.menu) return `Could I get the ${c.d.name}, please?`;
-  if (nameless(c)) { const o = describeOrder(c.d), dry = c.x.trace ? ', and no other alcohol' : c.x.none ? ', no alcohol' : ''; return (o.plain ? `Could I get ${o.text}${o.end}${dry}, please?` : `Could you do ${o.text}${o.end}${dry}?`) + (o.cut ? ' I have the recipe here.' : ''); }
+  if (nameless(c)) { const o = describeOrder(c.d); if (shown(c)) return `Could you make me ${an(c.d.name.replace(/^The /, ''))} ${c.d.name.replace(/^The /, '')}? I have the recipe right here.`; const dry = c.x.trace ? ', and no other alcohol' : c.x.none ? ', no alcohol' : ''; return (o.plain ? `Could I get ${o.text}${o.end}${dry}, please?` : `Could you do ${o.text}${o.end}${dry}?`) + (o.cut ? ' I have the recipe here.' : ''); }
   const t = orderOf(c.d).replace(/\s+,/g, ',').replace(/,,/g, ','); return `Could I get ${an(t)} ${t}, please?`; };
 const help = c => c.menu && !c.known ? '' : `It’s ${parts(c.d)}${c.d.glass ? ', ' + serve(c.d) : ''}.`;
 // How much alcohol, in the US standard drink (0.6 oz of pure alcohol). An estimate: bars pour by hand.
@@ -217,6 +245,6 @@ function fromMenu(m, byKey) {
 }
 // Close enough to the other answers that asking for this meaning would not lose them.
 const fits = (c, a) => P.misses(c, { ...a, fines: [], groups: [] }).length <= 1;
-const api = { fits, sense, pool, shows, PLACES, tier, fame, nameless, canGet, cost, rank, choose, backups, orderOf, lost, gives, kin, ask, help, parts, drinks, readMenu, lay, laid, an, fromMenu, alike, hits };
+const api = { shown, credit, canFrom, FROM, fromOf, rankFrom, where, rareIn, stale, fits, sense, pool, shows, PLACES, tier, fame, nameless, canGet, cost, rank, choose, backups, orderOf, lost, gives, kin, ask, help, parts, drinks, readMenu, lay, laid, an, fromMenu, alike, hits };
 if (typeof module !== 'undefined') module.exports = api; else root.ORDER = api;
 })(typeof window !== 'undefined' ? window : globalThis);

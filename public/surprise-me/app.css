@@ -211,3 +211,22 @@ dialog .likes{margin:14px 0 4px}dialog .likes .chip{background:#2c091718;color:v
 dialog .trades{list-style:none;margin:12px 0;padding:0}dialog .trades li{margin:0;border-bottom:1px solid #2c091726}.trades button,.trades div{display:block;width:100%;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:12px 0;min-height:44px}.trades button{cursor:pointer}.trades strong{display:block;font-size:1.12rem}.trades span{display:block;line-height:1.35}.trades small{display:block;margin-top:2px;font-size:.95rem;color:#7a4553}
 .means{margin:.9rem 0 .5rem}
 .kinds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 1.4rem}.kinds .chip{min-height:44px;padding:.35rem .95rem;font-size:1rem}.kinds .chip[aria-pressed=true]{background:var(--foam);color:var(--ink)}
+
+/* Where the surprise comes from: three choices, one always on. */
+.from{flex:1 1 100%;margin:0 0 4px}.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;background:#2c091718;border-radius:18px;padding:5px}.three button{border:0;background:none;color:var(--ink);border-radius:14px;padding:.55rem .4rem;min-height:64px;font-weight:600;line-height:1.15;text-wrap:balance}.three [aria-pressed=true]{background:var(--ink);color:var(--foam)}.door .from p{margin:.5rem 2px 0;font-size:1rem;max-width:none}
+.pair{flex:1 1 100%;display:flex;gap:8px}.pair .go{flex:1 1 0}.fromlist{flex:1 1 100%}.fromlist .chip{background:var(--ink);color:var(--foam)}
+/* Who made it, and the story. */
+.origin{margin:0 0 .9rem;font-size:1.08rem;line-height:1.4;max-width:60ch}.origin .medal{display:flex;gap:.5rem;align-items:flex-start;color:var(--lemon);font-weight:600;margin-bottom:.35rem}.origin .medal svg{flex:none;margin-top:.15em}.origin .tale{margin-top:.2rem}
+.pick .spec.main{padding:16px 22px 18px;margin:0 0 20px}.pick .spec.main h2{font:400 1.35rem/1.2 var(--disp);margin-bottom:4px}.pick .spec.main .spec{padding:0;background:none}.pick .spec.main .src{margin-top:10px}.order .away{margin-top:.6rem;color:#6b3947}
+dialog h3{font:400 1.2rem/1.2 var(--disp);margin:18px 0 0}dialog .trades{margin:4px 0 0}dialog .without strong{display:block;font-size:1.12rem}
+@media(hover:hover){.three button:not([aria-pressed=true]):hover{background:#2c091722}}
+@media(max-width:760px){.door.guest .btns .from{margin:0}.pair .go{font-size:1rem}.pair{gap:6px}.three button{font-size:1rem}.door.guest .pair .go{flex:1 1 0;min-height:50px;padding:.3rem .5rem;line-height:1.15}.pick .spec.main{padding:14px 16px 16px}.pick .origin{margin-right:0}}
+.big .three{grid-template-columns:1fr}.big .pair{flex-direction:column}
+/* On a phone the words run around the glass instead of under it. */
+@media(max-width:760px){html:not(.big) .one:is(.pick,.card) .tell::before{content:"";float:right;width:112px;height:150px;shape-outside:inset(0)}html:not(.big) .one.card .tell::before{width:96px;height:124px}html:not(.big) .one:is(.pick,.card) .tell :is(h1,.line,.lack){margin-right:0;min-height:0}html:not(.big) .one:is(.pick,.card) .tell>:is(.ans,.spec,.order,.nudge,.acts,.rows,.kinds,h2,details){clear:both}}
+
+/* Home: one drink a day shows what each choice means, and the glass takes the room there is. */
+.door .from p span{display:block}@media(min-width:360px) and (max-width:760px) and (min-height:760px){.door.guest .hero{height:clamp(190px,27vh,260px)}.door.guest .hero .pic{height:clamp(176px,25vh,240px)}.door.guest{grid-template-columns:minmax(0,1fr) 138px;row-gap:14px}.door.guest .btns{gap:10px}}
+.paper .mk{margin-top:.8rem;font-size:1rem;color:#7a4553}
+@media(min-width:761px) and (min-height:481px) and (max-height:960px){.hero,.shelf{height:28vh;min-height:150px;flex:none}.hero .pic{height:26vh}.door{gap:20px}.door h1,.door h2{font-size:clamp(2.2rem,4vw,3.4rem)}.door p{margin:.4rem 0 .8rem}}
+.set .wide{margin-right:.3em}.paper .pours li{grid-template-columns:minmax(6.2em,auto) minmax(0,1fr)}.paper .pours b{white-space:nowrap}

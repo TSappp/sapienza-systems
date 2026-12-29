@@ -9,7 +9,7 @@ const SRC = {
   kos: ['Kevin Kos', 'https://www.kevinkos.com/post/ten-modern-classic-cocktails'],
 };
 // A source with its own page: "liquor:gin-and-tonic" opens that recipe.
-const PAGE = { sb: ["Straub's Manual of Mixed Drinks, 1913", 'https://archive.org/details/corrected-ocr-1913-'], en: ['Recipes for Mixed Drinks by Hugo Ensslin, 1917', 'https://archive.org/details/corrected-ocr-1917-'], ar: ['The Savoy Cocktail Book, 1930', 'https://archive.org/details/'], az: ['Haus Alpenz', 'https://alpenz.com/'], lc: ["Laird's", 'https://www.lairdandcompany.com/'], sg: ['St-Germain', 'https://www.stgermainliqueur.com/'], ir: ['Drinks Ireland', 'https://www.ibec.ie/'], ac: ['enRoute', 'https://enroute.aircanada.com/'], mr: ['Mr Black', 'https://www.mrblack.co/'], ba: ["Bar Assistant open recipes", 'https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/'], wa: ["Whisky Advocate", 'https://whiskyadvocate.com/'], ch: ["Chowhound", 'https://www.chowhound.com/'], sv: ["Saveur", 'https://www.saveur.com/'], ly: ["Lyre's", 'https://lyres.com/products/'], su: ["Sunset", 'https://sunset.com/'], gm: ["Good Morning America", 'https://www.goodmorningamerica.com/'], dm: ["Dan Murphy's", 'https://www.danmurphys.com.au/'], fr: ["Food Republic", 'https://www.foodrepublic.com/'], tw: ["Twist Travel", 'https://twisttravelmag.com/'], sl: ["Sur La Table", 'https://www.surlatable.com/'], er: ["Edible Rhody", 'https://ediblerhody.ediblecommunities.com/'], bv: ["BevMo", 'https://bevmo.com/'], mm: ["Make Me a Cocktail", 'https://makemeacocktail.com/'], mx: ["The Mixer", 'https://www.themixer.com/'], yh: ["Yahoo Food", 'https://www.yahoo.com/'], dg: ["Difford's Guide", 'https://www.diffordsguide.com/'], to: ['Time Out', 'https://www.timeout.com/'], kp: ['Kanpai Navi', 'https://kanpai-navi.com/'], mj: ["Men's Journal", 'https://www.mensjournal.com/'], oc: ['Occasional Cocktails', 'https://occasionalcocktails.com/'], qb: ['Queen Bee Mixology', 'https://www.queenbeemixology.com/'], bs: ['Barsol Pisco', 'https://www.barsolpisco.com/'], pt: ['Patrón', 'https://www.patrontequila.com/'], cp: ['Copal', 'https://drinkcopal.com/'], mb: ['My Bartender', 'https://mybartender.com/'], bm: ['Bar Magazine', 'https://barmagazine.co.uk/'], ab: ['Australian Bartender', 'https://australianbartender.com.au/'], liquor: ['Liquor.com', 'https://www.liquor.com/recipes/'], liq2: ['Liquor.com', 'https://www.liquor.com/'], spruce: ['The Spruce Eats', 'https://www.thespruceeats.com/'], iba: ['IBA official list', 'https://iba-world.com/iba-cocktail/'], aod: ['Art of Drink', 'https://www.artofdrink.com/recipe/'], patron: ['Patrón', 'https://www.patrontequila.com/cocktails/patron-silver/'], recipes: ['Allrecipes', 'https://www.allrecipes.com/recipe/'], mess: ['A Beautiful Mess', 'https://abeautifulmess.com/'] };
+const PAGE = { sb: ["Straub's Manual of Mixed Drinks, 1913", 'https://archive.org/details/corrected-ocr-1913-'], en: ['Recipes for Mixed Drinks by Hugo Ensslin, 1917', 'https://archive.org/details/corrected-ocr-1917-'], ar: ['The Savoy Cocktail Book, 1930', 'https://archive.org/details/'], az: ['Haus Alpenz', 'https://alpenz.com/'], lc: ["Laird's", 'https://www.lairdandcompany.com/'], sg: ['St-Germain', 'https://www.stgermainliqueur.com/'], ir: ['Drinks Ireland', 'https://www.ibec.ie/'], ac: ['enRoute', 'https://enroute.aircanada.com/'], mr: ['Mr Black', 'https://www.mrblack.co/'], op: ['', ''], ba: ["Bar Assistant open recipes", 'https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/'], wa: ["Whisky Advocate", 'https://whiskyadvocate.com/'], ch: ["Chowhound", 'https://www.chowhound.com/'], sv: ["Saveur", 'https://www.saveur.com/'], ly: ["Lyre's", 'https://lyres.com/products/'], su: ["Sunset", 'https://sunset.com/'], gm: ["Good Morning America", 'https://www.goodmorningamerica.com/'], dm: ["Dan Murphy's", 'https://www.danmurphys.com.au/'], fr: ["Food Republic", 'https://www.foodrepublic.com/'], tw: ["Twist Travel", 'https://twisttravelmag.com/'], sl: ["Sur La Table", 'https://www.surlatable.com/'], er: ["Edible Rhody", 'https://ediblerhody.ediblecommunities.com/'], bv: ["BevMo", 'https://bevmo.com/'], mm: ["Make Me a Cocktail", 'https://makemeacocktail.com/'], mx: ["The Mixer", 'https://www.themixer.com/'], yh: ["Yahoo Food", 'https://www.yahoo.com/'], dg: ["Difford's Guide", 'https://www.diffordsguide.com/'], to: ['Time Out', 'https://www.timeout.com/'], kp: ['Kanpai Navi', 'https://kanpai-navi.com/'], mj: ["Men's Journal", 'https://www.mensjournal.com/'], oc: ['Occasional Cocktails', 'https://occasionalcocktails.com/'], qb: ['Queen Bee Mixology', 'https://www.queenbeemixology.com/'], bs: ['Barsol Pisco', 'https://www.barsolpisco.com/'], pt: ['Patrón', 'https://www.patrontequila.com/'], cp: ['Copal', 'https://drinkcopal.com/'], mb: ['My Bartender', 'https://mybartender.com/'], bm: ['Bar Magazine', 'https://barmagazine.co.uk/'], ab: ['Australian Bartender', 'https://australianbartender.com.au/'], liquor: ['Liquor.com', 'https://www.liquor.com/recipes/'], liq2: ['Liquor.com', 'https://www.liquor.com/'], spruce: ['The Spruce Eats', 'https://www.thespruceeats.com/'], iba: ['IBA official list', 'https://iba-world.com/iba-cocktail/'], aod: ['Art of Drink', 'https://www.artofdrink.com/recipe/'], patron: ['Patrón', 'https://www.patrontequila.com/cocktails/patron-silver/'], recipes: ['Allrecipes', 'https://www.allrecipes.com/recipe/'], mess: ['A Beautiful Mess', 'https://abeautifulmess.com/'] };
 const HOW = { s: 'Shake and strain', d: 'Shake and double strain', t: 'Stir and strain', m: 'Muddle, shake and double strain', b: 'Build in the glass', z: 'Blend with ice' }, ICE = { n: 'None', c: 'Cubes', r: 'Big rock', x: 'Crushed' };
 const LIST = `
 Gin and Tonic|Collins|c|b|Lime wheel|std|2 oz Gin; top Tonic Water
@@ -408,11 +408,124 @@ Mezcal Hibiscus Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Mezcal; 0.75 oz Hibisc
 const NOTE = { 'Vodka Cranberry': 'Also called a Cape Codder', 'Kir Royale': 'Listed under the Kir', 'The Slope': 'Julie Reiner, Clover Club, Brooklyn', Newark: 'John Deragon and Jim Meehan, PDT, New York', 'Caribbean Queen': 'Natasha Bermudez, Llama San, New York', 'Away Colors': 'Zack Gelnaw-Rubin, Lion Lion', "Day-O' Fashioned": 'Robin Berwick, Bird of Paradise, Houston', Bushwick: 'Phil Ward, Death & Co, New York', Bensonhurst: 'Chad Solomon, Pegu Club, New York', 'Perfect BQE': 'Ivy Mix, Clover Club, Brooklyn', "Widow's Kiss": 'George Kappeler, New York, 1895', Conference: 'Brian Miller, Death & Co, New York', 'Elder Fashion': 'Phil Ward, Death & Co, New York', 'Elderflower Manhattan': 'Simon Difford', 'Venceremos': 'Won the 2016 Bacardí Legacy global final. Gn Chan, Angel\'s Share, New York', 'Clarita': 'Won the 2017 Bacardí Legacy global final. Ran Van Ongevalle, The Pharmacy, Belgium', 'Mariel': 'Runner-up, 2017 Bacardí Legacy global final. Kentaro Satoh, Yokohama', 'Anything Else': 'Runner-up, 2016 Bacardí Legacy global final. Lizaveta Molyavka, Minsk', 'Penicillin': 'Sam Ross, Milk & Honey, New York', 'Old Cuban': 'Audrey Saunders, New York', 'Naked and Famous': 'Joaquín Simó, Death & Co, New York', 'Oaxaca Old Fashioned': 'Phil Ward, Death & Co, New York', 'White Negroni': 'Wayne Collins', 'Amen Corner': 'Nick Brown, New York', 'Apóstol': 'Runner-up, 2017 Bacardí Legacy global final. Grace Tsai, Tainan', 'Greenpoint': 'Michael McIlroy, Milk & Honey, New York', 'Red Hook': 'Enzo Errico, Milk & Honey, New York', 'Carroll Gardens': 'Joaquín Simó', 'Guillotine': 'Yanni Kehagiaras, San Francisco', 'Revolver': 'Jon Santer, San Francisco', 'Division Bell': 'Phil Ward, Mayahuel, New York', 'Namesake': 'Tommy Klus, Portland, Oregon', 'Fall Manhattan': 'Chris Goggins, Chicago', 'Porn Star Martini': 'Douglas Ankrah, London' };
 // The researched drinks live in bars.js, made by src/build.js; an eighth part says who made the drink and what it won.
 const BARS = typeof module !== 'undefined' ? (process.env.NOBARS ? null : require('./bars.js')) : root.BARS;
-const drinks = (LIST.trim() + HOUSE.trimEnd() + (BARS ? '\n' + BARS.text.trim() : '')).split('\n').map(r => r.split('|')).filter(r => r[6] !== 'x'), from = {};
-const text = drinks.map(([name, glass, ice, how, garnish, src, pours, who]) => { const [p, page] = src.split(/:(.*)/), S = page ? PAGE[p] : SRC[p]; from[name.replace(' (zero proof)', '')] = { by: who || NOTE[name] || '', name: S[0], url: S[1] + (page || '') }; return [`# ${name}`, 'Glass: ' + glass, 'Ice: ' + ICE[ice], 'Method: ' + HOW[how], ...pours.split('; '), garnish && 'Garnish: ' + garnish].filter(Boolean).join('\n'); }).join('\n\n');
+// Modern drinks by named bartenders, from modern.js, made by src/modern.js: each with its maker, year and a short story.
+const MODERN = typeof module !== 'undefined' ? (process.env.NOBARS ? null : require('./modern.js')) : root.MODERN;
+const drinks = (LIST.trim() + HOUSE.trimEnd() + (BARS ? '\n' + BARS.text.trim() : '') + (MODERN ? '\n' + MODERN.text.trim() : '')).split('\n').map(r => r.split('|')).filter(r => r[6] !== 'x'), from = {};
+const text = drinks.map(([name, glass, ice, how, garnish, src, pours, who]) => { const [p, page] = src.split(/:(.*)/), S = page ? PAGE[p] : SRC[p]; const nm = name.replace(' (zero proof)', ''), M = p === 'op' && MODERN.story[nm]; from[nm] = { by: who || NOTE[name] || '', name: M ? M.at : S[0], url: S[1] + (page || ''), src: p, ...(M ? { modern: true, year: M.year, tale: M.tale } : {}) }; return [`# ${name}`, 'Glass: ' + glass, 'Ice: ' + ICE[ice], 'Method: ' + HOW[how], ...pours.split('; '), garnish && 'Garnish: ' + garnish].filter(Boolean).join('\n'); }).join('\n\n');
 // The reader files these by guesswork, so say where they stand.
 const SHELF = { 'Irish Cream': 'liqueurs', 'Olive Brine': 'extras', 'Peach Schnapps': 'liqueurs', 'Apple Schnapps': 'liqueurs', Galliano: 'liqueurs', 'Iced Tea': 'extras', Lemonade: 'extras', 'Lime Wedges': 'extras', 'Tonic Water': 'bubbles', 'Ginger Ale': 'bubbles', Cola: 'bubbles', 'Sparkling Wine': 'bubbles', 'Fernet-Branca': 'liqueurs', Averna: 'liqueurs', Strega: 'liqueurs', 'Pineapple Liqueur': 'liqueurs', 'Cold Brew Coffee': 'extras', 'Rose Water': 'bitters', 'Dry Sherry': 'wine', 'Japanese Whisky': 'spirits', Montenegro: 'liqueurs', 'Yellow Chartreuse': 'liqueurs', 'Amer Picon': 'liqueurs', 'Amaro Nardini': 'liqueurs', 'Punt e Mes': 'wine', 'Bowmore Scotch': 'spirits', Applejack: 'spirits', 'Pedro Ximénez Sherry': 'wine', 'Grand Marnier': 'liqueurs', 'Ginger Syrup': 'syrups', Worcestershire: 'bitters', 'Hot Sauce': 'bitters', 'Sesame Oil': 'bitters', 'White Wine': 'wine', 'Red Chili': 'extras', 'Vanilla Sugar': 'extras', 'Egg Yolk': 'extras', 'Aged Rum': 'spirits', 'IPA Beer': 'bubbles', 'Coconut Water': 'juices', 'Cucumber Juice': 'juices', 'Clove': 'extras', "Melon Liqueur": 'liqueurs', "Blue Curaçao": 'liqueurs', "Lychee Liqueur": 'liqueurs', "Limoncello": 'liqueurs', "Becherovka": 'liqueurs', "Advocaat": 'liqueurs', "Pimm's No. 1": 'liqueurs', "Licor 43": 'liqueurs', "Sloe Gin": 'liqueurs', "Lager": 'bubbles', "Stout": 'bubbles', "Hard Cider": 'bubbles', "Clamato Juice": 'juices', "Grape Juice": 'juices', "Apple Juice": 'juices', "Mandarin Juice": 'juices', "Berry Soda": 'bubbles', "Lemon-Lime Soda": 'bubbles', "Grapefruit Soda": 'bubbles', "White Port": 'wine', "Butter": 'extras', "Hot Water": 'extras', "Whipped Cream": 'extras', "Strawberries": 'extras', "Jalapeño": 'extras', "Celery Salt": 'extras', "Canadian Whisky": 'spirits', "Orange Slices": 'extras', "Strawberry Purée": 'syrups', "Whole Egg": 'extras' };
-if (BARS) for (const n in BARS.shelf) SHELF[n] = SHELF[n] || BARS.shelf[n];
-const api = { text, from, SHELF, drinks: E => E.parseMenu(text).drinks.map(d => ({ ...d, lines: d.lines.map(l => SHELF[l.name] ? { ...l, shelf: SHELF[l.name] } : l) })) };
+for (const x of [BARS, MODERN]) if (x) for (const n in x.shelf) SHELF[n] = SHELF[n] || x.shelf[n];
+// Who made the drinks everybody knows, where, and the story that goes with them. In our own words; where the credit is disputed, it says so.
+const TALE = `
+Penicillin|Sam Ross, Milk & Honey, New York|2005|A Gold Rush with ginger, and a little smoky Scotch poured over the top so you smell it first
+Oaxaca Old Fashioned|Phil Ward, Death & Co, New York|2007|Tequila and mezcal in place of the whiskey. For a lot of people it was the first mezcal drink they loved
+Naked and Famous|Joaquín Simó, Death & Co, New York|2011|Simó calls it the child of a Last Word and a Paper Plane, conceived in Oaxaca
+Old Cuban|Audrey Saunders, New York||A Mojito dressed up for the evening: aged rum, and Champagne where the soda was
+Tommy's Margarita|Julio Bermejo, Tommy’s, San Francisco||No orange liqueur. Just tequila, lime and agave, so the tequila does the talking
+Red Hook|Enzo Errico, Milk & Honey, New York||The first of a family of Manhattans named for Brooklyn neighborhoods
+Bushwick|Phil Ward, Death & Co, New York||One of the Manhattans named for Brooklyn neighborhoods
+The Slope|Julie Reiner, Clover Club, Brooklyn||Named for Park Slope, and one of a family of Brooklyn Manhattans
+White Negroni|Wayne Collins, London||An English bartender in France, making a Negroni from French bottles
+Ramos Gin Fizz|Henry Ramos, New Orleans|1888|Ramos kept a line of shakers behind the bar, because each one takes minutes of shaking
+Pegu Club|||The house drink of a British officers’ club in Rangoon, Burma
+Piña Colada|San Juan, Puerto Rico||Two hotels and a restaurant in San Juan each say they made it first
+Queen's Park Swizzle|Queen’s Park Hotel, Trinidad||
+Bamboo|Louis Eppinger, Yokohama, Japan||From the 1890s, and an easy one: sherry and vermouth, no spirits
+Porn Star Martini|Douglas Ankrah, London||The Champagne comes on the side. Sip it between tastes
+Old Fashioned|||By the 1880s bars were adding so much to a whiskey cocktail that people asked for one the old-fashioned way
+Manhattan|New York||It was already a standard in the 1880s, and nobody can prove who made the first one
+Negroni|Florence, Italy|1919|The story goes that Count Camillo Negroni wanted his Americano stronger, so gin took the place of the soda
+Dry Martini|||It started sweet. Every decade since has made it drier
+Daiquiri|Near Santiago de Cuba||Named for a beach and an iron mine. The engineer Jennings Cox usually gets the credit
+Margarita|Mexico||At least half a dozen bartenders have claimed it. Nobody has won the argument
+Sidecar|Paris or London||Both cities claim it, from just after the First World War
+Cosmopolitan|Toby Cecchini, The Odeon, New York|1988|The version everybody knows started as a drink for the staff
+Mojito|Havana, Cuba||
+Espresso Martini|Dick Bradsell, London||From the 1980s. The bar’s coffee machine sat right beside the vodka
+Boulevardier|Harry McElhone’s bar, Paris|1927|Named for a magazine run by Erskine Gwynne, an American in Paris
+Sazerac|New Orleans||Louisiana named it New Orleans’ official cocktail in 2008
+Gimlet|||Lime cordial went to sea with the British navy, and the gin followed
+Tom Collins|||In 1874 New Yorkers sent each other looking for a loudmouth named Tom Collins, who didn’t exist
+French 75|Paris||Named for a French field gun, because of the kick
+Moscow Mule|Los Angeles|1941|One man couldn’t sell his vodka and another couldn’t sell his ginger beer
+Dark 'n' Stormy|Bermuda||
+Mai Tai|Victor Bergeron, Trader Vic’s, Oakland|1944|A guest from Tahiti took a sip and called it maita’i, meaning good
+Aperol Spritz|Northern Italy||
+Caipirinha|Brazil||It is Brazil’s national cocktail
+Long Island Iced Tea|Robert Butt, Long Island|1972|There is no tea in it
+Roy Rogers|||Named for the movie cowboy
+Shirley Temple|||Named for the child star, who said they never liked it
+Arnold Palmer|||The golfer ordered it so often that other people asked for one too
+Americano|Italy||Italian bars are said to have named it for the Americans who kept ordering it
+Bellini|Giuseppe Cipriani, Harry’s Bar, Venice||The pink reminded Cipriani of a painting by Giovanni Bellini
+Black Russian|Gustave Tops, Hotel Metropole, Brussels|1949|Made for the American ambassador to Luxembourg
+Bloody Mary|Fernand Petiot, Paris and New York||
+Cuba Libre|Cuba||The name means free Cuba
+Garibaldi|Italy||Red for Garibaldi’s shirts, orange for Sicily
+Grasshopper|New Orleans||Tujague’s in New Orleans says it started there
+Irish Coffee|Joe Sheridan, Foynes, Ireland||Made in the 1940s for passengers off the flying boats, cold and stuck for the night
+Kir|Dijon, France||Named for Félix Kir, the mayor who served it to every visitor
+Mint Julep|The American South||The drink of the Kentucky Derby
+Singapore Sling|Ngiam Tong Boon, Raffles Hotel, Singapore||
+Tequila Sunrise|The Trident, Sausalito||The Rolling Stones took it on their 1972 tour
+Vesper|Ian Fleming, in Casino Royale|1953|James Bond orders it and names it for Vesper Lynd
+Rob Roy|New York||Named for an operetta that opened on Broadway in 1894
+Gibson|||A Martini, except for the onion
+Paloma|Mexico||The name means dove
+Ranch Water|West Texas||
+White Russian|||The Big Lebowski brought it back
+Last Word|Detroit Athletic Club||Forgotten for half a century until Murray Stenson put it on in Seattle in the 2000s
+Paper Plane|Sam Ross, New York|2008|Made for the opening of The Violet Hour in Chicago, and named for an M.I.A. song
+Bramble|Dick Bradsell, London||From the 1980s, and named for picking blackberries as a child
+Aviation|Hugo Ensslin, New York|1917|The violet liqueur was so hard to find that most books left it out for decades
+Brandy Crusta|Joseph Santini, New Orleans||From the 1850s. The Sidecar and the Margarita both descend from it
+Clover Club|Philadelphia||Named for a men’s club that met at the Bellevue-Stratford Hotel
+Corpse Reviver No. 2|Harry Craddock, The Savoy, London|1930|Craddock warned that four in swift succession would unrevive the corpse
+Gin Basil Smash|Joerg Meyer, Le Lion, Hamburg|2008|
+Hanky Panky|Ada Coleman, The Savoy, London||Made for the actor Charles Hawtrey, who drained it and said “by Jove, that is the real hanky-panky”
+Hemingway Special|El Floridita, Havana||Hemingway wanted it with no sugar and twice the rum
+Horse's Neck|||The name is for the long curl of lemon peel
+Jungle Bird|Kuala Lumpur Hilton, Malaysia||From the 1970s, and one of the few tiki drinks with Campari
+Martinez|||From the 1880s, and usually called the Martini’s parent
+Mary Pickford|Havana, Cuba||From Prohibition, when bartenders and movie stars both went to Cuba
+New York Sour|||The red wine is floated on top, so you smell it before you taste the whiskey
+Pisco Punch|Duncan Nicol, Bank Exchange, San Francisco||Nicol never gave out the whole recipe
+Pisco Sour|Victor Morris, Lima||An American bartender’s answer to the Whiskey Sour, from the 1920s
+Remember the Maine|Charles H. Baker|1939|Baker drank it in Havana during the 1933 revolution, with gunfire outside
+Russian Spring Punch|Dick Bradsell, London||From the same bartender as the Espresso Martini
+Spicy Fifty|Salvatore Calabrese, London||
+Suffering Bastard|Joe Scialom, Shepheard’s Hotel, Cairo|1942|Made as a hangover cure in wartime Cairo
+Trinidad Sour|Giuseppe González, New York||It uses an ounce and a half of bitters where most drinks use two dashes
+Vieux Carré|Walter Bergeron, Hotel Monteleone, New Orleans||The name is French for the old square, the French Quarter
+White Lady|London||
+Gold Rush|T.J. Siegal, Milk & Honey, New York||A Whiskey Sour with honey for sugar, and now a classic of its own
+Kingston Negroni|Joaquín Simó, New York||Funky Jamaican rum where the gin would be
+Black Manhattan|Todd Smith, Bourbon & Branch, San Francisco||Amaro takes the place of the vermouth
+Bobby Burns|||Named for the Scottish poet
+Bijou|||The name is French for jewel: gin for diamond, vermouth for ruby, Chartreuse for emerald
+El Presidente|Havana, Cuba||Named for a Cuban president
+Kentucky Maid|Sam Ross, Milk & Honey, New York||From the bartender who made the Penicillin
+Scofflaw|Harry’s New York Bar, Paris|1924|The word was coined that year for people who ignored Prohibition
+Clara Bow|||Named for the star of silent films
+Blood and Sand|||Named for the 1922 film with Rudolph Valentino as a bullfighter
+Tuxedo|New York||Named for the club at Tuxedo Park, which also gave the jacket its name
+Bee's Knees|||A 1920s way to say the best there is
+Red Snapper|New York||A Bloody Mary with gin
+Three Dots and a Dash|Donn Beach||Three dots and a dash is Morse code for V, for victory
+20th Century|C. A. Tuck, London|1937|Named for the express train between New York and Chicago
+Brown Derby|Los Angeles||Named for a hat-shaped restaurant in Hollywood’s golden age
+Pendennis Club|Louisville, Kentucky||
+Hotel Nacional|Havana, Cuba||
+Lion's Tail|London|1937|It first showed up in the Café Royal’s book
+French Pearl|Audrey Saunders, Pegu Club, New York||
+Sherry Cobbler|||In the 1800s it did more than any other drink to make the straw popular
+Fernandito|Córdoba, Argentina||Fernet and cola, poured by the jug in Argentina
+Rabo de Galo|Brazil||The name is Portuguese for rooster’s tail
+Mezcal Negroni|||A Negroni with smoke where the gin was
+Pete’s Word|||A Last Word with smoky Scotch in place of the gin
+Whiskey Smash|||A Julep with lemon. Dale DeGroff brought it back in New York
+Canchánchara|Trinidad, Cuba||Older than the Daiquiri, and drunk by the fighters in Cuba’s wars of independence
+`.trim().split('\n').map(r => r.split('|')), tale = Object.fromEntries(TALE.map(([n, by, year, t]) => [n, { by, year: +year || 0, tale: t }]));
+const api = { text, from, tale, SHELF, drinks: E => E.parseMenu(text).drinks.map(d => ({ ...d, lines: d.lines.map(l => SHELF[l.name] ? { ...l, shelf: SHELF[l.name] } : l) })) };
 if (typeof module !== 'undefined') module.exports = api; else root.WORLD = api;
 })(typeof window !== 'undefined' ? window : globalThis);
