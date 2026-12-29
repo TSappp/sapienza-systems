@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { withInference } from "../../../../council-worker/cloud";
 import { deliberate, request } from "../../../../council-worker/session";
+import { standardContext } from "@/lib/council/guidance.mjs";
 import { gateway } from "@/lib/council/gateway.mjs";
 import { input, Problem, problem } from "@/lib/council/http";
 import { forward } from "@/lib/council/relay";
@@ -21,7 +22,7 @@ export async function POST(req: Request) {
     )
       throw new Problem(400, "input");
     const standard = async (reason: string) => {
-      const res = await forward("/", data, req.signal);
+      const res = await forward("/", standardContext(data), req.signal);
       res.headers.set("X-Council-Engine", "gpt-oss");
       res.headers.set("X-Council-Route", reason);
       return res;
@@ -80,7 +81,7 @@ export async function POST(req: Request) {
           } else if (!signal.aborted) {
             // Discard the partial round. Mixing models would corrupt attribution and comparisons.
             try {
-              const fallback = await forward("/", data, signal);
+              const fallback = await forward("/", standardContext(data), signal);
               if (!fallback.ok || !fallback.body) throw new Error();
               send({ restart: true, phase: "opening", engine: "gpt-oss" });
               const reader = fallback.body.getReader();

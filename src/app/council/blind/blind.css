@@ -207,3 +207,60 @@
     text-align: right;
   }
 }
+.readings .advisers {
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.readings .advisers summary,
+.readings .advisers a {
+  font-weight: 600;
+  color: var(--green);
+  cursor: pointer;
+}
+.readings .advisers div {
+  padding: 12px 0;
+  max-width: 760px;
+  color: var(--muted);
+}
+.readings .qualities {
+  max-width: 520px;
+  margin: 0 auto 10px;
+}
+.readings .show-marks {
+  background: transparent;
+  border: 0;
+  font-weight: 600;
+  color: var(--green);
+  padding: 12px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.readings .qualities p {
+  margin: 0 auto 16px;
+  font-size: 14px;
+}
+.readings .quality {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 0;
+  border-top: 1px solid #c6cbbd;
+}
+.readings .quality .choices {
+  margin: 0;
+  gap: 5px;
+}
+.readings .vote .quality button {
+  padding: 10px;
+  font-size: 14px;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 490px) {
+  .readings .quality {
+    flex-direction: column;
+    gap: 9px;
+  }
+}
