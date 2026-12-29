@@ -1662,8 +1662,7 @@ Ice: None
 Method: Shake and strain
 2 oz Vodka
 1 oz Apple Schnapps
-0.75 oz Lemon Juice
-0.25 oz Simple Syrup
+0.5 oz Lemon Juice
 Garnish: Apple Slice
 From: our own measures, not tasted yet
 
@@ -2522,11 +2521,10 @@ From: our own measures, not tasted yet
 Glass: Collins
 Ice: Cubes
 Method: Shake and strain
-1.25 oz Melon Liqueur
-0.75 oz Vodka
+1.5 oz Melon Liqueur
+1 oz Vodka
 0.5 oz Lemon Juice
 0.5 oz Lime Juice
-add Egg White
 top Soda Water
 Garnish: Lemon Wheel, Cherry
 From: our own measures, not tasted yet
@@ -2688,7 +2686,7 @@ Method: Shake and strain
 1.5 oz Gin
 0.5 oz Applejack
 0.75 oz Lemon Juice
-0.75 oz Grenadine
+0.5 oz Grenadine
 add Egg White
 Garnish: Cherry
 From: our own measures, not tasted yet
@@ -3098,7 +3096,7 @@ Glass: Rocks
 Ice: Cubes
 Method: Shake and strain
 2 oz Reposado Tequila
-0.75 oz Lime Juice
+1 oz Lime Juice
 0.5 oz Agave Syrup
 Garnish: Lime Wheel
 Remember: Made famous by Julio Bermejo, Tommy's, San Francisco.

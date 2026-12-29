@@ -21,7 +21,7 @@ Mexican Mule|Mug|c|b|Lime wedge|std|2 oz Blanco Tequila; 0.5 oz Lime Juice; top 
 Tequila Soda|Collins|c|b|Lime wheel|std|2 oz Blanco Tequila; top Soda Water
 Ranch Water|Collins|c|b|Lime wedge|std|2 oz Blanco Tequila; 0.75 oz Lime Juice; top Soda Water
 White Russian|Rocks|c|b||std|2 oz Vodka; 1 oz Coffee Liqueur; 1 oz Heavy Cream
-Dirty Martini|Martini|n|t|Olive|ba:dirty-martini|2 oz Gin; 0.75 oz Dry Vermouth; 0.5 oz Olive Brine
+Dirty Martini|Martini|n|t|Olive|std|2.5 oz Gin; 0.5 oz Dry Vermouth; 0.5 oz Olive Brine
 Vodka Martini|Martini|n|t|Lemon twist|std|2.5 oz Vodka; 0.5 oz Dry Vermouth
 Caipirinha|Rocks|x|b||iba:caipirinha|2 oz Cachaça; add Lime Wedges; 4 barspoons Sugar
 Long Island Iced Tea|Collins|c|b|Lemon slice|iba:long-island-iced-tea|0.5 oz Vodka; 0.5 oz Tequila; 0.5 oz White Rum; 0.5 oz Gin; 0.5 oz Cointreau; 0.75 oz Lemon Juice; 1 oz Simple Syrup; top Cola
@@ -36,22 +36,22 @@ Angel Face|Coupe|n|s||iba|1 oz Gin; 1 oz Apricot Liqueur; 1 oz Apple Brandy
 Bellini|Flute|n|b||iba|1.75 oz Peach Purée; 3.25 oz Prosecco
 Between the Sheets|Coupe|n|s||iba|1 oz White Rum; 1 oz Cognac; 1 oz Triple Sec; 0.75 oz Lemon Juice
 Black Russian|Rocks|c|t||iba|1.75 oz Vodka; 0.75 oz Coffee Liqueur
-Bloody Mary|Collins|c|t|Lemon wedge|iba|1.5 oz Vodka; 3 oz Tomato Juice; 0.5 oz Lemon Juice; 2 dashes Worcestershire; add Hot Sauce
+Bloody Mary|Collins|c|t|Lemon wedge|std|2 oz Vodka; 4 oz Tomato Juice; 0.5 oz Lemon Juice; 3 dashes Worcestershire; 3 dashes Hot Sauce
 Brandy Crusta|Coupe|n|t|Lemon twist|iba|1.75 oz Cognac; 0.25 oz Maraschino Liqueur; 1 barspoon Dry Curaçao; 0.5 oz Lemon Juice; 1 barspoon Simple Syrup; 2 dashes Angostura Bitters; rim Sugar
 Cardinale|Martini|n|t|Lemon twist|iba|1.25 oz Gin; 0.75 oz Dry Vermouth; 0.25 oz Campari
 Champagne Cocktail|Flute|n|b|Orange twist|iba|3 oz Champagne; 0.25 oz Cognac; 2 dashes Angostura Bitters; 1 barspoon Sugar
 Chartreuse Swizzle|Collins|x|b|Mint, Pineapple|iba|1.5 oz Green Chartreuse; 1 oz Pineapple Juice; 0.75 oz Lime Juice; 0.5 oz Falernum
-Clover Club|Coupe|n|d|Raspberries|iba|1.5 oz Gin; 0.5 oz Raspberry Syrup; 0.5 oz Lemon Juice; add Egg White
+Clover Club|Coupe|n|d|Raspberries|std|1.5 oz Gin; 0.5 oz Dry Vermouth; 0.5 oz Lemon Juice; 0.5 oz Raspberry Syrup; add Egg White
 Corpse Reviver No. 2|Coupe|n|s|Orange twist|iba|1 oz Gin; 1 oz Cointreau; 1 oz Lillet Blanc; 1 oz Lemon Juice; 1 dash Absinthe
 Cuba Libre|Collins|c|b|Lime wedge|iba|1.75 oz White Rum; 4 oz Cola; 0.25 oz Lime Juice
 Don's Special Daiquiri|Coupe|x|s||iba|1 oz Aged Rum; 0.5 oz White Rum; 0.5 oz Passion Fruit Syrup; 0.5 oz Lime Juice; 0.5 oz Honey Syrup
 French Connection|Rocks|c|b||iba|1.25 oz Cognac; 1.25 oz Amaretto
-French Martini|Martini|n|s|Lemon twist|iba|1.5 oz Vodka; 0.5 oz Raspberry Liqueur; 0.5 oz Pineapple Juice
+French Martini|Martini|n|s|Lemon twist|std|1.5 oz Vodka; 0.5 oz Raspberry Liqueur; 2 oz Pineapple Juice
 Garibaldi|Collins|c|b|Orange wedge|iba|1.5 oz Campari; 4 oz Orange Juice
 Gin Basil Smash|Rocks|c|m|Basil|iba|2 oz Gin; 0.75 oz Lemon Juice; 0.75 oz Simple Syrup; 10 leaves Basil
 Grasshopper|Coupe|n|s|Mint|iba|0.75 oz Crème de Cacao; 0.75 oz Crème de Menthe; 0.75 oz Heavy Cream
 Hanky Panky|Coupe|n|t|Orange twist|iba|1.5 oz Gin; 1.5 oz Sweet Vermouth; 0.25 oz Fernet-Branca
-Hemingway Special|Coupe|n|s|Lime wheel|iba|2 oz White Rum; 1.25 oz Grapefruit Juice; 0.5 oz Maraschino Liqueur; 0.5 oz Lime Juice
+Hemingway Special|Coupe|n|s|Lime wheel|std|2 oz White Rum; 0.75 oz Lime Juice; 0.5 oz Grapefruit Juice; 0.5 oz Maraschino Liqueur
 Horse's Neck|Collins|c|b|Lemon twist|iba|1.25 oz Cognac; 4 oz Ginger Ale; 1 dash Angostura Bitters
 Illegal|Rocks|c|s||iba|1 oz Mezcal; 0.5 oz White Rum; 0.5 oz Falernum; 1 barspoon Maraschino Liqueur; 0.75 oz Lime Juice; 0.5 oz Simple Syrup; add Egg White
 Irish Coffee|Mug|n|b||iba|1.75 oz Irish Whiskey; 4 oz Coffee; 1.75 oz Heavy Cream; 1 barspoon Sugar
@@ -68,15 +68,15 @@ Paradise|Coupe|n|s||iba|1 oz Gin; 0.75 oz Apricot Liqueur; 0.5 oz Orange Juice
 Penicillin|Rocks|r|m|Candied ginger|iba:penicillin|2 oz Scotch; 0.75 oz Lemon Juice; 0.75 oz Honey Syrup; 0.25 oz Islay Scotch; 3 slices Ginger
 Pisco Punch|Wine|c|d||iba|2 oz Pisco; 0.75 oz Pineapple Juice; 0.5 oz Simple Syrup; 0.5 oz Lemon Juice; 1 oz White Wine; add Clove
 Pisco Sour|Coupe|n|s||iba|2 oz Pisco; 1 oz Lemon Juice; 0.75 oz Simple Syrup; add Egg White
-Porn Star Martini|Coupe|n|d|Passion fruit|iba:porn-star-martini|1.75 oz Vanilla Vodka; 0.75 oz Passion Fruit Liqueur; 1.75 oz Passion Fruit Purée; 2 barspoons Vanilla Sugar; 1.75 oz Champagne
+Porn Star Martini|Coupe|n|d|Passion fruit|std|1.5 oz Vanilla Vodka; 0.5 oz Passion Fruit Liqueur; 1 oz Passion Fruit Purée; 0.5 oz Lime Juice; 0.5 oz Vanilla Syrup; 2 oz Champagne
 Porto Flip|Coupe|n|s|Nutmeg|iba|0.5 oz Cognac; 1.5 oz Tawny Port; add Egg Yolk
 Rabo de Galo|Rocks|c|b|Orange twist|iba|2 oz Cachaça; 0.75 oz Sweet Vermouth; 0.5 oz Cynar
 Remember the Maine|Coupe|n|t|Lemon twist|iba|2 oz Rye; 0.75 oz Sweet Vermouth; 0.5 oz Cherry Liqueur; rinse Absinthe
 Russian Spring Punch|Collins|c|s|Blackberries|iba|0.75 oz Vodka; 0.75 oz Lemon Juice; 0.5 oz Crème de Cassis; 0.25 oz Simple Syrup; top Sparkling Wine
 Rusty Nail|Rocks|r|b|Lemon twist|iba|1.5 oz Scotch; 0.75 oz Drambuie
-Sea Breeze|Collins|c|b|Orange twist|iba|1.25 oz Vodka; 4 oz Cranberry Juice; 1 oz Grapefruit Juice
+Sea Breeze|Collins|c|b|Orange twist|std|1.5 oz Vodka; 3 oz Cranberry Juice; 1.5 oz Grapefruit Juice
 Singapore Sling|Collins|c|s|Pineapple, Cherry|iba|1 oz Gin; 0.5 oz Cherry Liqueur; 0.25 oz Cointreau; 0.25 oz Benedictine; 4 oz Pineapple Juice; 0.5 oz Lime Juice; 0.25 oz Grenadine; 1 dash Angostura Bitters
-South Side|Coupe|n|d|Mint|iba|2 oz Gin; 1 oz Lemon Juice; 0.5 oz Simple Syrup; 6 leaves Mint
+South Side|Coupe|n|d|Mint|std|2 oz Gin; 0.75 oz Lime Juice; 0.75 oz Simple Syrup; 6 leaves Mint
 Spicy Fifty|Coupe|n|d||iba|1.75 oz Vanilla Vodka; 0.5 oz Elderflower Cordial; 0.5 oz Lime Juice; 0.25 oz Honey Syrup; 2 slices Red Chili
 Stinger|Martini|n|t|Mint|iba|1.75 oz Cognac; 0.75 oz Crème de Menthe
 Suffering Bastard|Collins|c|s|Mint|iba|1 oz Cognac; 1 oz Gin; 0.5 oz Lime Juice; 2 dashes Angostura Bitters; top Ginger Beer
@@ -85,11 +85,11 @@ Tipperary|Martini|n|t|Orange slice|iba|1.75 oz Irish Whiskey; 0.75 oz Sweet Verm
 Trinidad Sour|Coupe|n|s||iba|1.5 oz Angostura Bitters; 1 oz Orgeat; 0.75 oz Lemon Juice; 0.5 oz Rye
 Vesper|Martini|n|s|Lemon twist|iba|1.5 oz Gin; 0.5 oz Vodka; 0.25 oz Lillet Blanc
 Vieux Carré|Rocks|r|t|Orange twist|iba|1 oz Rye; 1 oz Cognac; 1 oz Sweet Vermouth; 1 barspoon Benedictine; 2 dashes Peychaud's Bitters
-White Lady|Coupe|n|s||iba|1.25 oz Gin; 1 oz Triple Sec; 0.75 oz Lemon Juice
+White Lady|Coupe|n|s||std|2 oz Gin; 0.75 oz Triple Sec; 0.75 oz Lemon Juice; 0.25 oz Simple Syrup
 Gold Rush|Rocks|r|d|Orange twist|gus|2 oz Bourbon; 0.75 oz Lemon Juice; 0.75 oz Honey Syrup
 Kingston Negroni|Rocks|r|t|Orange twist|void|0.75 oz Jamaican Rum; 0.75 oz Campari; 0.75 oz Sweet Vermouth
 Oaxaca Old Fashioned|Rocks|r|t|Orange twist|kos|1.5 oz Reposado Tequila; 0.5 oz Mezcal; 2 barspoons Agave Syrup; 2 dashes Angostura Bitters; 2 drops Saline
-Whiskey Smash|Rocks|c|m|Mint, Lemon wheel|gus|2 oz Bourbon; 0.5 oz Simple Syrup; 4 slices Lemon Wheels; 6 leaves Mint
+Whiskey Smash|Rocks|c|m|Mint, Lemon wheel|std|2 oz Bourbon; 0.75 oz Simple Syrup; 4 slices Lemon Wheels; 6 leaves Mint
 Black Manhattan|Coupe|n|t|Cherry|gus|2 oz Rye; 1 oz Averna; 2 dashes Angostura Bitters; 2 dashes Orange Bitters
 Bobby Burns|Coupe|n|t|Lemon twist|gus|2 oz Scotch; 1 oz Sweet Vermouth; 0.5 oz Drambuie
 Godfather|Rocks|r|t|Lemon twist|gus|2 oz Scotch; 0.25 oz Amaretto
@@ -98,7 +98,7 @@ Re-Animator|Rocks|r|t|Lemon twist|gus|1.5 oz Rye; 1.5 oz Amaro Nonino
 Rob Roy|Coupe|n|t|Cherry|gus|2 oz Scotch; 1 oz Sweet Vermouth; 2 dashes Angostura Bitters
 Sentimental Gentleman|Rocks|r|t|Lemon twist|gus|2 oz Scotch; 0.5 oz Benedictine; 0.5 oz Walnut Liqueur
 Toronto|Rocks|r|t|Orange twist|gus|2 oz Rye; 0.5 oz Fernet-Branca; 0.25 oz Maple Syrup; 2 dashes Angostura Bitters
-Bijou|Coupe|n|t|Cherry|gus|1.25 oz Gin; 0.75 oz Sweet Vermouth; 0.25 oz Green Chartreuse; 1 dash Orange Bitters
+Bijou|Coupe|n|t|Cherry|std|1.5 oz Gin; 1 oz Sweet Vermouth; 0.75 oz Green Chartreuse; 1 dash Orange Bitters
 Deep Blue Sea|Coupe|n|t|Lemon twist|gus|2 oz Gin; 0.75 oz Bianco Vermouth; 0.25 oz Crème de Violette; 1 dash Orange Bitters
 Misty Roses|Coupe|n|t|Lemon twist|gus|2 oz Mezcal; 1 oz Dry Vermouth; 2 dashes Peychaud's Bitters; rinse Absinthe; add Salt
 El Presidente|Coupe|n|t|Orange twist|gus|1.5 oz White Rum; 0.75 oz Bianco Vermouth; 0.25 oz Dry Curaçao; 1 barspoon Grenadine
@@ -111,7 +111,7 @@ See No Evil|Rocks|c|s||gus|1.5 oz Mezcal; 0.75 oz Orgeat; 0.75 oz Lime Juice; 3 
 Clara Bow|Coupe|n|m||gus|1.5 oz Bourbon; 0.75 oz Lemon Juice; 0.5 oz Grenadine; 0.5 oz Elderflower Liqueur; 6 leaves Mint
 Haystack|Rocks|c|s|Lemon twist|gus|1 oz Bourbon; 0.75 oz Suze; 0.75 oz Apricot Liqueur; 0.5 oz Lemon Juice
 Brandy Alexander|Coupe|n|s|Nutmeg|gus|2 oz Cognac; 1 oz Crème de Cacao; 1 oz Heavy Cream
-White Negroni|Rocks|r|t|Lemon twist|void|0.75 oz Gin; 0.75 oz Cocchi Americano; 0.75 oz Suze
+White Negroni|Rocks|r|t|Lemon twist|std|1.5 oz Gin; 1 oz Lillet Blanc; 0.5 oz Suze
 Brooklyn|Coupe|n|t|Lemon twist, Cherry|gus|2 oz Rye; 1 oz Dry Vermouth; 1 barspoon Maraschino Liqueur; 1 barspoon Amer Picon
 Boyfriend to the Couple|Rocks|r|t|Lemon twist|gus|2 oz Bourbon; 0.5 oz Averna; 4 dashes Angostura Bitters; 1 dash Orange Bitters
 King Cohen|Rocks|r|t|Lime wedge|gus|2 oz Scotch; 1 barspoon Fernet-Branca; 0.5 barspoon Simple Syrup
@@ -155,7 +155,7 @@ Whiskey Ginger|Collins|c|b|Lime wedge|std|2 oz Bourbon; top Ginger Ale
 Whiskey and Coke|Collins|c|b|Lime wedge|std|2 oz Bourbon; top Cola
 Mudslide|Rocks|c|s|Grated chocolate|std|1 oz Vodka; 1 oz Coffee Liqueur; 1 oz Irish Cream; 1 oz Heavy Cream
 Madras|Collins|c|b|Orange slice|std|2 oz Vodka; 3 oz Cranberry Juice; 1 oz Orange Juice
-Apple Martini|Martini|n|s|Apple slice|std|2 oz Vodka; 1 oz Apple Schnapps; 0.75 oz Lemon Juice; 0.25 oz Simple Syrup
+Apple Martini|Martini|n|s|Apple slice|std|2 oz Vodka; 1 oz Apple Schnapps; 0.5 oz Lemon Juice
 Arnold Palmer (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lemonade; 3 oz Iced Tea
 Virgin Mojito (zero proof)|Collins|c|b|Mint sprig, Lime wheel|std|1 oz Lime Juice; 1 oz Simple Syrup; 8 leaves Mint; top Soda Water
 Virgin Mary (zero proof)|Collins|c|b|Celery stalk, Lemon wedge|std|4 oz Tomato Juice; 0.5 oz Lemon Juice; 2 dashes Worcestershire; 2 dashes Hot Sauce
@@ -165,15 +165,15 @@ Gin Fizz|Collins|n|s|Lemon wheel|std|2 oz Gin; 0.75 oz Lemon Juice; 0.75 oz Simp
 Lemon Drop Martini|Martini|n|s|Lemon twist|std|2 oz Vodka; 0.5 oz Triple Sec; 0.75 oz Lemon Juice; 0.5 oz Simple Syrup; rim Sugar|Created in San Francisco, 1970s
 Gibson|Martini|n|t|Cocktail onion|std|2.5 oz Gin; 0.5 oz Dry Vermouth
 Hugo Spritz|Wine|c|b|Mint sprig, Lime wheel|std|1 oz Elderflower Liqueur; 0.25 oz Lime Juice; 3 oz Prosecco; 1 oz Soda Water|From South Tyrol, Italy
-Tommy's Margarita|Rocks|c|s|Lime wheel|std|2 oz Reposado Tequila; 0.75 oz Lime Juice; 0.5 oz Agave Syrup|Made famous by Julio Bermejo, Tommy's, San Francisco
+Tommy's Margarita|Rocks|c|s|Lime wheel|std|2 oz Reposado Tequila; 1 oz Lime Juice; 0.5 oz Agave Syrup|Made famous by Julio Bermejo, Tommy's, San Francisco
 Pegu Club|Coupe|n|s|Lime wheel|std|2 oz Gin; 0.75 oz Dry Curaçao; 0.75 oz Lime Juice; 0.25 oz Simple Syrup; 1 dash Angostura Bitters; 1 dash Orange Bitters|Named for a club in Rangoon, 1920s
-Pink Lady|Coupe|n|s|Cherry|std|1.5 oz Gin; 0.5 oz Applejack; 0.75 oz Lemon Juice; 0.75 oz Grenadine; add Egg White
+Pink Lady|Coupe|n|s|Cherry|std|1.5 oz Gin; 0.5 oz Applejack; 0.75 oz Lemon Juice; 0.5 oz Grenadine; add Egg White
 Planter's Punch|Collins|x|s|Mint sprig, Orange slice|std|2 oz Jamaican Rum; 0.75 oz Lime Juice; 0.75 oz Demerara Syrup; 2 dashes Angostura Bitters; top Soda Water|From Jamaica
 Monkey Gland|Coupe|n|s|Orange twist|std|2 oz Gin; 1 oz Orange Juice; 0.5 oz Lemon Juice; 0.5 oz Grenadine; 1 dash Absinthe|Harry MacElhone, Paris, 1920s
 Piña Colada|Wine|x|z|Pineapple, Cherry|std|2 oz White Rum; 1.5 oz Coconut Cream; 2 oz Pineapple Juice; 0.5 oz Lime Juice|From San Juan, Puerto Rico
 Spicy Margarita|Rocks|c|m|Jalapeño slice, Lime wheel|std|2 oz Blanco Tequila; 0.75 oz Lime Juice; 0.5 oz Cointreau; 0.5 oz Agave Syrup; 3 slices Jalapeño; rim Salt
 Mezcal Margarita|Rocks|c|s|Lime wheel|std|2 oz Mezcal; 0.75 oz Lime Juice; 0.75 oz Cointreau; 1 barspoon Agave Syrup; rim Salt
-Frozen Margarita|Coupe|x|z|Lime wheel|std|2 oz Blanco Tequila; 1 oz Lime Juice; 0.75 oz Triple Sec; 1 oz Simple Syrup; rim Salt
+Frozen Margarita|Coupe|x|z|Lime wheel|std|2 oz Blanco Tequila; 1 oz Lime Juice; 1 oz Triple Sec; 0.5 oz Simple Syrup; rim Salt
 Strawberry Margarita|Rocks|c|s|Strawberry|std|2 oz Blanco Tequila; 0.75 oz Lime Juice; 0.5 oz Triple Sec; 1 oz Strawberry Purée; 0.25 oz Agave Syrup; rim Salt
 Cadillac Margarita|Rocks|c|s|Lime wheel|std|2 oz Reposado Tequila; 0.75 oz Lime Juice; 0.75 oz Grand Marnier; 0.25 oz Agave Syrup; rim Salt
 Skinny Margarita|Rocks|c|s|Lime wheel|std|2 oz Blanco Tequila; 0.75 oz Lime Juice; 0.5 oz Orange Juice; 0.25 oz Agave Syrup; 1 oz Soda Water; rim Salt
@@ -212,7 +212,7 @@ Bloody Maria|Collins|c|b|Lime wedge, Celery stalk|std|2 oz Blanco Tequila; 4 oz 
 Bloody Caesar|Collins|c|b|Celery stalk, Lime wedge|std|1.5 oz Vodka; 4 oz Clamato Juice; 0.25 oz Lime Juice; 2 dashes Worcestershire; 2 dashes Hot Sauce; rim Celery Salt|Walter Chell, Calgary, 1969
 Red Snapper|Collins|c|b|Celery stalk, Lemon wedge|std|2 oz Gin; 4 oz Tomato Juice; 0.5 oz Lemon Juice; 3 dashes Worcestershire; 3 dashes Hot Sauce
 Michelada|Collins|c|b|Lime wedge|std|1 oz Lime Juice; 2 dashes Worcestershire; 2 dashes Hot Sauce; 1 oz Tomato Juice; top Lager; rim Salt|From Mexico
-Strawberry Daiquiri|Coupe|x|z|Strawberry|std|2 oz White Rum; 0.75 oz Lime Juice; 0.75 oz Simple Syrup; add Strawberries
+Strawberry Daiquiri|Coupe|x|z|Strawberry|std|2 oz White Rum; 1.5 oz Strawberry Purée; 0.75 oz Lime Juice; 0.5 oz Simple Syrup
 Frozen Daiquiri|Coupe|x|z|Lime wheel|std|2 oz White Rum; 1 oz Lime Juice; 1.25 oz Simple Syrup
 Banana Daiquiri|Coupe|n|s|Banana slice|std|1.5 oz Aged Rum; 0.75 oz Banana Liqueur; 0.75 oz Lime Juice; 0.25 oz Simple Syrup
 Blue Hawaii|Collins|x|s|Pineapple, Cherry|std|0.75 oz White Rum; 0.75 oz Vodka; 0.5 oz Blue Curaçao; 2 oz Pineapple Juice; 0.75 oz Lemon Juice; 0.5 oz Simple Syrup|Harry Yee, Waikiki, 1957
@@ -227,7 +227,7 @@ Ti' Punch|Rocks|n|b|Lime wedge|std|2 oz Rhum Agricole; 1 barspoon Simple Syrup; 
 Coquito|Rocks|n|s|Cinnamon stick, Nutmeg|std|1.5 oz White Rum; 1 oz Coconut Cream; 1.5 oz Milk; 1 barspoon Cinnamon Syrup|Puerto Rico's Christmas drink
 Navy Grog|Rocks|x|s|Mint sprig|std|1 oz White Rum; 1 oz Dark Rum; 0.75 oz Lime Juice; 0.75 oz Grapefruit Juice; 0.75 oz Honey Syrup; 1 oz Soda Water|After Don the Beachcomber's 1940s drink
 Washington Apple|Rocks|c|s|Apple slice|std|1.5 oz Canadian Whisky; 1 oz Apple Schnapps; 1.5 oz Cranberry Juice; 0.5 oz Lemon Juice
-Midori Sour|Collins|c|s|Lemon wheel, Cherry|std|1.25 oz Melon Liqueur; 0.75 oz Vodka; 0.5 oz Lemon Juice; 0.5 oz Lime Juice; add Egg White; top Soda Water
+Midori Sour|Collins|c|s|Lemon wheel, Cherry|std|1.5 oz Melon Liqueur; 1 oz Vodka; 0.5 oz Lemon Juice; 0.5 oz Lime Juice; top Soda Water
 Japanese Slipper|Coupe|n|s|Cherry|std|1 oz Melon Liqueur; 1 oz Cointreau; 0.75 oz Lemon Juice|Jean-Paul Bourguignon, Melbourne, 1984
 Hot Toddy|Mug|n|b|Lemon wheel, Cinnamon stick|std|1.5 oz Bourbon; 0.5 oz Lemon Juice; 0.75 oz Honey Syrup; 4 oz Hot Water
 Mulled Wine|Mug|n|b|Orange slice, Cinnamon stick|std|5 oz Red Wine; 0.5 oz Brandy; 0.75 oz Cinnamon Syrup; 0.5 oz Orange Juice|Warm it gently; never let it boil
@@ -304,7 +304,7 @@ Cucumber Cooler (zero proof)|Collins|c|m|Cucumber slice, Mint sprig|std|4 slices
 Espresso Tonic (zero proof)|Collins|c|b|Orange twist|std|1.5 oz Espresso; top Tonic Water|From Sweden
 Zombie|Collins|x|z|Mint|iba:zombie|1.5 oz Jamaican Rum; 1.5 oz Aged Rum; 1 oz Dark Rum; 0.75 oz Lime Juice; 0.5 oz Falernum; 0.25 oz Grapefruit Juice; 0.25 oz Cinnamon Syrup; 1 barspoon Grenadine; 1 dash Angostura Bitters; 1 dash Absinthe|After Don the Beachcomber, 1934
 Three Dots and a Dash|Collins|x|z|Cherries, Pineapple|iba:three-dots-and-a-dash|1.5 oz Rhum Agricole; 0.5 oz Aged Rum; 0.25 oz Falernum; 0.25 oz Allspice Liqueur; 0.5 oz Lime Juice; 0.5 oz Orange Juice; 0.5 oz Honey Syrup; 2 dashes Angostura Bitters
-Ramos Gin Fizz|Collins|n|s||iba:ramos-fizz|1.5 oz Gin; 0.5 oz Lime Juice; 0.5 oz Lemon Juice; 1 oz Simple Syrup; 2 oz Heavy Cream; 1 oz Egg White; 3 dashes Orange Flower Water; top Soda Water|Henry Ramos, New Orleans, 1888
+Ramos Gin Fizz|Collins|n|s||std|2 oz Gin; 0.5 oz Lime Juice; 0.5 oz Lemon Juice; 1 oz Simple Syrup; 1 oz Heavy Cream; 1 oz Egg White; 3 dashes Orange Flower Water; top Soda Water|Henry Ramos, New Orleans, 1888
 Grand Margarita|Rocks|c|s|Lime slice|iba:grand-margarita|1.5 oz Blanco Tequila; 1 oz Grand Marnier; 0.5 oz Lime Juice; rim Salt
 Soda and Lime (zero proof)|Collins|c|b|Lime wedge|std|0.5 oz Lime Juice; top Soda Water
 Cranberry and Soda (zero proof)|Collins|c|b|Lime wedge|std|4 oz Cranberry Juice; 0.25 oz Lime Juice; top Soda Water
@@ -315,7 +315,7 @@ Virgin Paloma (zero proof)|Collins|c|b|Grapefruit slice|std|0.5 oz Lime Juice; t
 Virgin Strawberry Daiquiri (zero proof)|Coupe|x|z|Strawberry|std|2 oz Strawberry Purée; 1 oz Lime Juice; 0.5 oz Simple Syrup
 Virgin Cosmopolitan (zero proof)|Martini|n|s|Lime wheel|std|2 oz Cranberry Juice; 1 oz Orange Juice; 0.5 oz Lime Juice; 0.25 oz Simple Syrup
 Virgin White Russian (zero proof)|Rocks|c|b||std|2 oz Cold Brew Coffee; 0.75 oz Vanilla Syrup; 1.5 oz Heavy Cream
-Virgin Cucumber Gimlet (zero proof)|Coupe|n|m|Cucumber slice|std|4 slices Cucumber; 0.75 oz Lime Juice; 0.5 oz Simple Syrup; 2 oz Water
+Virgin Cucumber Gimlet (zero proof)|Coupe|n|m|Cucumber slice|std|4 slices Cucumber; 0.75 oz Lime Juice; 0.75 oz Simple Syrup; 2 oz Water
 White Wine Spritzer|Wine|c|b|Lemon twist|std|3 oz White Wine; 3 oz Soda Water
 Campari and Soda|Collins|c|b|Orange slice|std|1.5 oz Campari; 4 oz Soda Water
 Apple Lemon Soda (zero proof)|Collins|c|b|Apple slice|std|2 oz Apple Juice; 0.5 oz Lemon Juice; top Soda Water
@@ -365,8 +365,8 @@ Hibiscus Spritz|Wine|c|b|Lemon twist|std|0.75 oz Hibiscus Syrup; 0.25 oz Lemon J
 Agua de Jamaica (zero proof)|Collins|c|b|Lime wheel|std|1 oz Hibiscus Syrup; 0.5 oz Lime Juice; 5 oz Water|Mexico’s hibiscus cooler
 Fig Old Fashioned|Rocks|r|t|Orange twist|std|2 oz Bourbon; 0.5 oz Fig Syrup; 2 dashes Angostura Bitters
 Fig Whiskey Sour|Rocks|c|s|Lemon wheel|std|2 oz Bourbon; 0.75 oz Lemon Juice; 0.75 oz Fig Syrup
-Smoky Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Blanco Tequila; 0.5 oz Mezcal; 1 oz Lime Juice; 0.5 oz Triple Sec; rim Salt
-Smoky Paloma|Collins|c|b|Grapefruit slice|std|1.5 oz Blanco Tequila; 0.5 oz Mezcal; 1 oz Grapefruit Juice; 0.5 oz Lime Juice; top Soda Water; rim Salt
+Smoky Margarita|Rocks|c|s|Lime wheel|std|1.5 oz Blanco Tequila; 0.5 oz Mezcal; 0.75 oz Lime Juice; 0.75 oz Triple Sec; 0.25 oz Agave Syrup; rim Salt
+Smoky Paloma|Collins|c|b|Grapefruit slice|std|1.5 oz Blanco Tequila; 0.5 oz Mezcal; 1 oz Grapefruit Juice; 0.5 oz Lime Juice; 0.5 oz Agave Syrup; top Soda Water; rim Salt
 Tea Toddy|Mug|n|b|Lemon wheel|std|1.5 oz Bourbon; 0.75 oz Honey Syrup; 0.5 oz Lemon Juice; 5 oz Hot Tea
 Rum Tea Punch|Collins|c|b|Lemon wheel|std|2 oz Aged Rum; 1.5 oz Pineapple Juice; 0.5 oz Lemon Juice; 0.5 oz Simple Syrup; 3 oz Iced Tea
 Cucumber Gin Iced Tea|Collins|c|m|Cucumber slice|std|1.5 oz Gin; 0.5 oz Lemon Juice; 0.5 oz Simple Syrup; 4 slices Cucumber; 3 oz Iced Tea
@@ -400,7 +400,7 @@ Smoky Rob Roy|Coupe|n|t|Cherry|std|1.75 oz Scotch; 0.25 oz Laphroaig; 1 oz Sweet
 Smoky Scotch Highball|Collins|c|b|Lemon twist|std|1.5 oz Scotch; 0.25 oz Laphroaig; top Soda Water
 Smoky Iced Tea (zero proof)|Collins|c|m|Lemon wheel|std|5 oz Lapsang Souchong Tea; 0.5 oz Lemon Juice; 0.5 oz Honey Syrup
 Smoky Arnold Palmer (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 3 oz Lemonade
-Smoky Tea Fizz (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 0.5 oz Lemon Juice; 0.25 oz Honey Syrup; top Soda Water
+Smoky Tea Fizz (zero proof)|Collins|c|b|Lemon wheel|std|3 oz Lapsang Souchong Tea; 0.5 oz Lemon Juice; 0.5 oz Honey Syrup; top Soda Water
 Smoky Grapefruit Cooler (zero proof)|Collins|c|b|Grapefruit slice|std|3 oz Lapsang Souchong Tea; 2 oz Grapefruit Juice; 0.5 oz Honey Syrup; top Soda Water
 Coffee Old Fashioned (zero proof)|Rocks|c|t|Orange twist|std|3 oz Cold Brew Coffee; 0.25 oz Maple Syrup; 2 dashes Angostura Bitters
 Tea Old Fashioned (zero proof)|Rocks|c|t|Orange twist|std|3.5 oz Black Tea; 1 barspoon Demerara Syrup; 2 dashes Angostura Bitters
@@ -455,7 +455,7 @@ Dry Martini|||It started sweet. Every decade since has made it drier
 Daiquiri|Near Santiago de Cuba||Named for a beach and an iron mine. The engineer Jennings Cox usually gets the credit
 Margarita|Mexico||At least half a dozen bartenders have claimed it. Nobody has won the argument
 Sidecar|Paris or London||Both cities claim it, from just after the First World War
-Cosmopolitan|Toby Cecchini, The Odeon, New York|1988|The version everybody knows started as a drink for the staff
+Cosmopolitan|Toby Cecchini, The Odeon, New York|1988|The version everybody knows started as a drink for the staff. For a paler pink, pour ½ oz of cranberry
 Mojito|Havana, Cuba||
 Espresso Martini|Dick Bradsell, London||From the 1980s. The bar’s coffee machine sat right beside the vodka
 Boulevardier|Harry McElhone’s bar, Paris|1927|Named for a magazine run by Erskine Gwynne, an American in Paris
