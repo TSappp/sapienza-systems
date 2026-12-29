@@ -50,8 +50,15 @@ test("Review retains ties and blocks a support or relevance regression despite h
     assert.deepEqual(compare(strong, reverse).review.before, base);
   }
 });
-test("The older screening room and all ten debate files are present", () => {
-  assert.ok(existsSync("public/council/index.html"));
+test("The active screening room has all ten recordings and its artwork", () => {
+  const root = "public/council/";
+  const html = readFileSync(root + "index.html", "utf8");
+  const js = readFileSync(root + html.match(/council-[a-f0-9]{12}\.js/)[0], "utf8");
+  const css = readFileSync(root + html.match(/council-[a-f0-9]{12}\.css/)[0], "utf8");
+  const portraits = css.match(/[\w-]+-[a-f0-9]{12}\.webp/g);
+  assert.equal(portraits.length, 12);
+  for (const file of [...portraits, "balcony.webp", "portico.webp", "evening.mp3"])
+    assert.ok(existsSync(root + file));
   for (const item of [
     "humility",
     "moon",
@@ -64,8 +71,10 @@ test("The older screening room and all ten debate files are present", () => {
     "lying",
     "ice",
   ]) {
-    const js = readFileSync("public/council/council-7f748a026aca.js", "utf8");
-    assert.ok(js.includes(item + "-"));
+    const filename = js.match(new RegExp(item + "-[a-f0-9]{12}\\.json"))[0];
+    const lines = JSON.parse(readFileSync(root + filename, "utf8"));
+    assert.equal(lines.length, 8);
+    assert.ok(lines.every((t) => t.hz === 24000 && t.pcm.length > 0 && t.phones.length > 0));
   }
 });
 import { discrepancies } from "../src/lib/council/judge.mjs";

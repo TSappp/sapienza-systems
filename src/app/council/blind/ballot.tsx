@@ -4,6 +4,7 @@ import { learn, preferencesKey, priorities } from "@/lib/council/preferences.mjs
 import { balancedFlips, verdict } from "@/lib/council/reading.mjs";
 import { member } from "@/lib/council/types";
 import cases from "./cases.json";
+import { Face, Seal } from "../library";
 
 const key = "sapienza.council.reading.v1";
 const options = ["A", "B", "Tie", "Split", "Neither", "Unsure"] as const;
@@ -53,13 +54,13 @@ function reading(p: Card, label: string, reveal = false) {
   const a = p.position;
   return (
     <article className="passage" key={label}>
-      <h3>
+      <h2>
         <span>{label}</span>
         {reveal ? p.model : "Answer " + label}
-      </h3>
+      </h2>
       <p className="first-line">{a.answer}</p>
       <p>{a.why}</p>
-      <div className="check">
+      <div className="reading-check">
         <b>Try this</b>
         <p>{a.test}</p>
         <p>
@@ -185,7 +186,10 @@ export default function Ballot() {
     <main className="council readings">
       <div className="cap">
         <div className="reading-width">
-          <a href="/council">← The Council</a>
+          <a href="/council">
+            <Seal />
+            The Council
+          </a>
           <span>Blind reading &nbsp; / &nbsp; 01</span>
         </div>
       </div>
@@ -215,6 +219,11 @@ export default function Ballot() {
             <section className="question">
               <details key={current.id} className="advisers">
                 <summary>
+                  <span className="method-faces" aria-hidden>
+                    {current.ids.map((id) => (
+                      <Face key={id} id={id} />
+                    ))}
+                  </span>
                   {current.ids.map((id) => member(id)?.name).join(" & ")} · About the method
                 </summary>
                 {current.ids.map((id) => {

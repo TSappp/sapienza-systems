@@ -1,0 +1,1132 @@
+/* The study */
+.council .cap {
+  background: #061f1e;
+}
+.council .mast {
+  width: 92%;
+  max-width: 1560px;
+  padding: 14px 0;
+  border: 0;
+}
+.council .toplinks {
+  gap: 26px;
+  font-weight: 550;
+}
+.council .nav-notes,
+.council .evening button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+.council .nav-notes svg {
+  color: #f8ce92;
+}
+.council .evening {
+  position: relative;
+}
+.council .evening button {
+  border-radius: 50%;
+  width: 42px;
+  justify-content: center;
+  color: #f3d2a6;
+  border: 1px solid #f0cd8e66;
+}
+.council .evening button[aria-pressed="true"] {
+  background: #ffdc9c;
+  color: #0a302b;
+}
+.council .evening small {
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background: #fbedd8;
+  color: var(--green);
+  border-radius: 6px;
+  padding: 8px;
+  width: 150px;
+  z-index: 3;
+}
+.council .forum-watch {
+  min-height: 42px;
+  color: #ffdb9c;
+  background: #fad89f0a;
+}
+.council .portico {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: min(40vw, 840px);
+  padding: clamp(36px, 4vw, 92px) 0 clamp(48px, 5vw, 100px);
+  background: #021c1d;
+  border-block: 1px solid #c29454;
+}
+.council .portico:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/council/portico.webp) center top/100% auto no-repeat;
+}
+.council .invitation {
+  color: #fff9e8;
+  text-align: center;
+  width: 51%;
+}
+.council .invitation h1 {
+  font: 400 min(5.68vw, 112px)/1 var(--serif);
+  white-space: nowrap;
+  letter-spacing: -0.042em;
+}
+.council .invitation em {
+  color: #ffcf87;
+}
+.council .invitation p {
+  margin: 14px auto 0;
+  max-width: min(42vw, 630px);
+  font-size: clamp(16px, 1.25vw, 22px);
+  line-height: 1.48;
+  color: #f6f3e8;
+  text-wrap: balance;
+}
+.council .flourish {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  margin-bottom: 18px;
+  color: #f5c77d;
+  font-size: 13px;
+}
+.council .flourish span {
+  font-size: 22px;
+}
+.council .flourish::before,
+.council .flourish::after {
+  content: "";
+  height: 1px;
+  width: 68px;
+  background: linear-gradient(to right, transparent, #d8b379);
+}
+.council .flourish::after {
+  transform: scaleX(-1);
+}
+.council .portico .desk {
+  width: min(50%, 940px);
+  margin: clamp(20px, 2.15vw, 48px) 0 0;
+  padding: 20px 22px 12px;
+  border-radius: 18px;
+  background: #fffdf6;
+  box-shadow:
+    0 12px 34px #01161466,
+    0 0 0 4px #ffe6b321;
+  border: 1px solid #efd5a4;
+}
+.council .portico .desk:focus-within {
+  box-shadow:
+    0 12px 42px #01161486,
+    0 0 0 3px #edbb70;
+}
+.council .portico textarea {
+  min-height: clamp(70px, 6vw, 130px);
+  padding: 0 1px;
+  font-size: clamp(22px, 1.8vw, 30px);
+}
+.council textarea::placeholder,
+.council input::placeholder {
+  color: #596961;
+  opacity: 1;
+}
+.council .deskbar {
+  margin-top: 5px;
+  padding-top: 12px;
+  gap: 20px;
+}
+.council .deskbar .forum-go {
+  margin-left: auto;
+  gap: 16px;
+}
+.council .inference {
+  margin: 8px 0 0;
+  justify-content: flex-start;
+  line-height: 1.25;
+  font-size: 12px;
+  color: #536962;
+}
+.council .inference select {
+  padding: 4px 1px;
+  border: 0;
+  background: none;
+  font-weight: 600;
+  color: #355348;
+}
+.council .inference span {
+  border-left: 1px solid #bdc9bf;
+  padding-left: 10px;
+}
+.council .salon-body {
+  width: min(89%, 1390px);
+  margin: auto;
+}
+.council .gallery {
+  padding: clamp(32px, 3.15vw, 60px) 0;
+}
+.council .rail-head,
+.council .rail-head > div,
+.council .rail-head button,
+.council .round,
+.council .fine {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.council .rail-head {
+  justify-content: space-between;
+  margin-bottom: 22px;
+}
+.council .salon-body h2 {
+  font-size: clamp(35px, 3.25vw, 54px);
+  letter-spacing: -0.036em;
+}
+.council .salon-body h2 em {
+  color: #955331;
+}
+.council .rail-head .see-all {
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 0;
+  margin-right: 14px;
+}
+.council .round {
+  min-height: 42px;
+  width: 42px;
+  justify-content: center;
+  border: 1px solid #bcbfae;
+  border-radius: 100%;
+}
+.council .round:hover {
+  background: #e9e6d7;
+  border-color: #a8aa96;
+}
+.council .portrait-strip {
+  --n: 8;
+  --gap: clamp(14px, 2.1vw, 37px);
+  display: grid;
+  position: relative;
+  align-items: start;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--n) - 1) * var(--gap)) / var(--n));
+  gap: var(--gap);
+  overflow: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px 0 12px;
+  scroll-padding: 0;
+}
+.council .portrait-strip button {
+  scroll-snap-align: start;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 5px;
+  color: var(--ink);
+  padding: 0 2px;
+  outline-offset: -1px;
+  border-radius: 5px;
+}
+.council .portrait-strip .painting {
+  display: block;
+  width: 100%;
+  position: relative;
+  margin: 0 0 9px;
+  isolation: isolate;
+}
+.council .portrait-strip .face {
+  width: 100%;
+  border-radius: 50% 50% 12px 12px;
+  display: block;
+  box-shadow:
+    0 0 0 1px #b48c56,
+    inset 0 0 0 2px #0b302c,
+    0 6px 12px #321e0a1b;
+  background-color: #07152c;
+}
+.council .painting i {
+  position: absolute;
+  bottom: 6px;
+  right: 6px;
+  background: #fff4d9;
+  border-radius: 50%;
+  color: #193d33;
+  box-shadow: 0 2px 4px #020c08aa;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+}
+.council .portrait-strip strong {
+  font: normal clamp(18px, 1.5vw, 23px)/1.13 var(--serif);
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.council .portrait-strip small {
+  color: #635c4e;
+  font-size: 13px;
+}
+.council .portrait-strip button[aria-pressed="true"] {
+  color: var(--ink);
+  background: transparent;
+}
+.council .portrait-strip button[aria-pressed="true"] .face {
+  box-shadow: 0 0 0 3px #b2722f;
+}
+.council .portrait-strip button:hover i,
+.council .portrait-strip button[aria-pressed="true"] i {
+  background: #f9c477;
+}
+.council .discover {
+  border-top: 1px solid #d9d2c3;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 5%;
+  align-items: center;
+  padding: 44px 0 52px;
+}
+.council .discover h2 {
+  font-size: clamp(32px, 2.6vw, 39px);
+  margin-bottom: 13px;
+}
+.council .examples button {
+  grid-template-columns: 76px 1fr 18px;
+  gap: 12px;
+  padding: 13px 0;
+}
+.council .examples span {
+  font-size: 20px;
+}
+.council .screen-promo {
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 32px;
+  min-height: 410px;
+  display: flex;
+  align-items: end;
+  background: #030d10;
+  text-decoration: none;
+  color: #fff3df;
+}
+.council .screen-promo:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(to top, #061516 2%, #051416e6 17%, transparent 68%),
+    url(/council/balcony.webp) right top/auto 76% no-repeat;
+}
+.council .screen-promo .mini,
+.council .screen-promo em {
+  color: #ffce86;
+}
+.council .screen-promo h2 {
+  margin: 6px 0 8px;
+  font-size: 44px;
+}
+.council .screen-promo span {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  font-size: 15px;
+  padding: 10px 17px;
+  font-weight: 600;
+  border-radius: 24px;
+  margin-top: 18px;
+  background: #ffdaa0;
+  color: #132d26;
+}
+.council .screen-promo:hover {
+  color: #fff3df;
+}
+.council .screen-promo:hover span {
+  background: #ffeed1;
+}
+.council .fine {
+  justify-content: center;
+  border-top: 1px solid #d9d2c3;
+  color: #53655c;
+  font-size: 14px;
+  margin: 0;
+  gap: 12px 26px;
+  padding: 24px 0 38px;
+  flex-wrap: wrap;
+}
+.council .fine span {
+  margin-right: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .council .painting,
+  .council button,
+  .council a {
+    transition:
+      transform 0.2s ease,
+      background-color 0.25s,
+      color 0.18s,
+      box-shadow 0.2s;
+  }
+  .council .forum-go:hover,
+  .council .portrait-strip button:hover .painting {
+    transform: translateY(-3px);
+  }
+}
+@media (max-width: 1220px) {
+  .council .portrait-strip {
+    --n: 7;
+  }
+  .council .portico {
+    padding: 2.6vw 0 4vw;
+  }
+  .council .portico .desk {
+    width: 53%;
+    padding: 16px 18px 10px;
+  }
+  .council .deskbar {
+    gap: 16px;
+  }
+  .council .deskbar .forum-go {
+    font-size: 14px;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .council .flourish {
+    margin-bottom: 12px;
+  }
+  .council .invitation p {
+    margin-top: 10px;
+  }
+}
+@media (max-width: 1000px) {
+  .council .portrait-strip {
+    --n: 6;
+  }
+  .council .toplinks {
+    gap: 16px;
+  }
+  .council .portico {
+    padding-top: 3.2vw;
+    padding-bottom: 38px;
+  }
+  .council .portico:before {
+    background-size: 100% auto;
+    background-position: center top;
+    mask-image: linear-gradient(black 0, black 30vw, transparent 40vw);
+  }
+  .council .portico .desk {
+    width: 66%;
+    margin-top: 30px;
+  }
+  .council .invitation p {
+    font-size: 16px;
+    max-width: 46vw;
+  }
+  .council .discover {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .council .screen-promo {
+    min-height: 310px;
+  }
+  .council .screen-promo:before {
+    background:
+      linear-gradient(90deg, #020c0f 0%, #020e10ee 25%, transparent 62%),
+      url(/council/balcony.webp) right top/auto 100% no-repeat;
+  }
+  .council .screen-promo h2 {
+    max-width: 270px;
+  }
+}
+@media (max-width: 800px) {
+  .council .portrait-strip {
+    --n: 5;
+  }
+  .council .about,
+  .council .nav-notes span {
+    display: none;
+  }
+  .council .mast .nav-notes {
+    width: 32px;
+    justify-content: center;
+  }
+  .council .deskbar {
+    flex-wrap: nowrap;
+    gap: 15px;
+  }
+  .council .deskbar .forum-go {
+    width: auto;
+    margin-top: 0;
+  }
+  .council .portico .desk {
+    width: min(88%, 585px);
+    margin-top: 24px;
+  }
+  .council .wordmark i {
+    display: none;
+  }
+  .council .invitation h1 {
+    font-size: 6vw;
+  }
+  .council .salon-body {
+    width: 91%;
+  }
+}
+@media (max-width: 650px) {
+  .council .mast {
+    padding: 10px 0;
+    width: 92%;
+    gap: 6px;
+  }
+  .council .portico {
+    padding: 0 0 24px;
+  }
+  .council .portico:before {
+    mask-image: linear-gradient(black 0, black 31vw, transparent 42vw);
+    background-size: 104% auto;
+  }
+  .council .invitation {
+    width: 100%;
+  }
+  .council .flourish {
+    height: 7vw;
+    margin: 0;
+    gap: 5px;
+    font-size: 9px;
+  }
+  .council .flourish span {
+    font-size: 14px;
+  }
+  .council .flourish:before,
+  .council .flourish:after {
+    width: 30px;
+  }
+  .council .invitation h1 {
+    font-size: 9.3vw;
+    white-space: normal;
+    line-height: 0.94;
+    max-width: 49%;
+    margin: auto;
+  }
+  .council .invitation h1 em {
+    display: block;
+  }
+  .council .invitation p {
+    margin: 12.5vw auto 0;
+    font-size: 15px;
+    max-width: 92%;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+  .council .portico .desk {
+    width: 91%;
+    margin-top: 18px;
+    padding: 16px 15px 10px;
+    border-radius: 15px;
+  }
+  .council .deskbar {
+    flex-wrap: wrap;
+    gap: 3px 16px;
+    font-size: 14px;
+    justify-content: space-between;
+  }
+  .council .deskbar .forum-go {
+    width: 100%;
+    margin-top: 4px;
+    font-size: 15px;
+  }
+  .council .portico textarea {
+    min-height: 65px;
+    font-size: 21px;
+  }
+  .council .inference {
+    justify-content: center;
+    gap: 4px 8px;
+  }
+  .council .inference select {
+    font-size: 13px;
+  }
+  .council .inference span {
+    border: none;
+    padding-left: 0;
+  }
+  .council .toplinks {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .council .evening button {
+    width: 36px;
+    min-height: 36px;
+    border: 0;
+  }
+  .council .forum-watch {
+    padding: 6px 10px;
+    min-height: 37px;
+    gap: 5px;
+  }
+  .council .forum-watch svg {
+    width: 12px;
+  }
+  .council .portrait-strip {
+    --n: 4;
+    --gap: 12px;
+  }
+  .council .gallery {
+    padding: 26px 0;
+  }
+  .council .rail-head {
+    margin-bottom: 12px;
+  }
+  .council .rail-head h2 {
+    font-size: 30px;
+  }
+  .council .rail-head .see-all {
+    font-size: 13px;
+    margin: 0;
+    gap: 6px;
+  }
+  .council .rail-head .round {
+    display: none;
+  }
+  .council .fine span {
+    margin: auto;
+    width: 100%;
+  }
+  .council .examples button {
+    grid-template-columns: 1fr 18px;
+    gap: 4px;
+  }
+  .council .screen-promo {
+    min-height: 360px;
+    padding: 22px;
+  }
+  .council .screen-promo:before {
+    background:
+      linear-gradient(0deg, #021316 3%, #051416e6 27%, transparent 60%),
+      url(/council/balcony.webp) right top/auto 63% no-repeat;
+  }
+  .council .screen-promo h2 {
+    font-size: 34px;
+    max-width: none;
+  }
+}
+@media (max-width: 500px) {
+  .council .portrait-strip {
+    --n: 3.2;
+  }
+  .council .portrait-strip strong {
+    font-size: 18px;
+  }
+  .council .portrait-strip small {
+    font-size: 12px;
+  }
+  .council .painting i {
+    width: 23px;
+    height: 23px;
+  }
+}
+@media (max-width: 380px) {
+  .council .mast {
+    width: 96%;
+  }
+  .council .toplinks {
+    gap: 3px;
+    font-size: 12px;
+  }
+  .council .wordmark {
+    gap: 4px;
+    font-size: 19px;
+  }
+  .council .forum-watch {
+    padding: 5px 7px;
+  }
+  .council .rail-head h2 {
+    font-size: 25px;
+  }
+  .council .rail-head .see-all {
+    font-size: 12px;
+  }
+  .council .deskbar {
+    font-size: 13px;
+    gap: 3px 9px;
+  }
+  .council .deskbar button {
+    gap: 4px;
+  }
+}
+
+/* Keep the host's marketing form and menu rules outside the reading room. */
+.council .forum-watch {
+  font-size: inherit;
+}
+.council .wordmark {
+  white-space: nowrap;
+}
+.council form {
+  display: block;
+}
+.council form button {
+  margin-top: 0;
+  border-radius: 0;
+}
+.council .deskbar button:not(.forum-go) {
+  border-radius: 5px;
+}
+.council .deskbar {
+  padding-top: 10px;
+}
+.council .portico {
+  padding-bottom: 2.4vw;
+}
+.council .portico .desk {
+  padding-top: 17px;
+}
+.council .portico textarea {
+  min-height: clamp(62px, 4.65vw, 100px);
+}
+.council .inference {
+  margin-top: 4px;
+}
+.council .fine {
+  background: transparent;
+  justify-content: center;
+}
+.council .salon-body .screen-promo em {
+  color: #ffce86;
+}
+.council .screen-promo:before {
+  background-image:
+    linear-gradient(0deg, #041516 0 25%, #041516e8 36%, #04151699 52%, transparent 66%),
+    url(/council/balcony.webp);
+}
+.council .gallery {
+  padding-bottom: 24px;
+}
+.council .screen-promo {
+  padding: 24px;
+}
+.council .screen-promo h2 {
+  font-size: clamp(32px, 3vw, 44px);
+}
+.council .rail-head .see-all {
+  min-height: 44px;
+}
+.council .portrait-strip button {
+  content-visibility: auto;
+  contain-intrinsic-block-size: 196px;
+}
+@media (min-width: 1001px) {
+  .council .portico {
+    padding-top: 3vw;
+  }
+  .council .portico .desk {
+    width: min(42.5%, 860px);
+    margin-top: 1.6vw;
+    padding-bottom: 10px;
+  }
+  .council .portico:before {
+    mask-image: linear-gradient(black 39.7vw, transparent 40vw);
+  }
+  .council .invitation p {
+    margin-top: 10px;
+  }
+  .council .flourish {
+    margin-bottom: 14px;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1260px) {
+  .council .portico .desk {
+    width: 51%;
+  }
+  .council .deskbar {
+    gap: 13px;
+    font-size: 13px;
+  }
+}
+@media (min-width: 651px) and (max-width: 1000px) {
+  .council .screen-promo:before {
+    background-image:
+      linear-gradient(90deg, #020c0f 0%, #020e10ee 29%, transparent 68%), url(/council/balcony.webp);
+  }
+  .council .portico {
+    padding-bottom: 25px;
+  }
+}
+@media (max-width: 650px) {
+  .council .portico {
+    padding-bottom: 24px;
+  }
+  .council .invitation p {
+    margin-top: 17vw;
+    max-width: 90%;
+    text-wrap: balance;
+  }
+  .council .portico .desk {
+    padding: 15px 14px 10px;
+  }
+  .council .inference {
+    margin-top: 8px;
+  }
+  .council .deskbar {
+    padding-top: 6px;
+  }
+  .council .deskbar .forum-go {
+    margin-top: 6px;
+  }
+  .council .portrait-strip button {
+    contain-intrinsic-block-size: 164px;
+  }
+  .council .screen-promo {
+    padding: 20px;
+  }
+  .council .screen-promo:before {
+    background-image:
+      linear-gradient(0deg, #041516 0 37%, #041516db 46%, transparent 65%),
+      url(/council/balcony.webp);
+  }
+}
+@media (max-width: 380px) {
+  .council .mast .nav-notes,
+  .council .evening button {
+    width: 30px;
+  }
+  .council .wordmark svg {
+    width: 22px;
+  }
+  .council .mast {
+    gap: 3px;
+  }
+  .council .mast .toplinks {
+    gap: 2px;
+  }
+}
+@media (max-width: 350px) {
+  .council .wordmark svg {
+    display: none;
+  }
+}
+/* Consultation and reading controls */
+.council .room {
+  max-width: 895px;
+  width: min(91%, 895px);
+}
+.council .room .lineup button {
+  border: 1px solid #c9cebd;
+  background: #fffdf7;
+  padding: 7px 15px 7px 7px;
+  border-radius: 35px;
+}
+.council .room .lineup {
+  gap: 10px;
+}
+.council .room .lineup .face {
+  box-shadow: 0 0 0 1px #b79d6f;
+}
+.council .room .progress {
+  display: block;
+  padding: 24px;
+  background: radial-gradient(at 85% 20%, #265049, transparent 60%), #0a2b29;
+  border: 1px solid #104631;
+  border-radius: 18px;
+}
+.council .progress > div,
+.council .listen-head,
+.council .voice-tools,
+.council .listen,
+.council .room-audio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.council .progress > div {
+  justify-content: space-between;
+  font-size: 18px;
+}
+.council .progress time {
+  font-variant-numeric: tabular-nums;
+  color: var(--gold);
+}
+.council .progress ol {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 6px;
+}
+.council .progress li {
+  flex: 1;
+  border-top: 3px solid #ffffff4a;
+  color: #d3dfdc;
+  font-size: 14px;
+  padding-top: 8px;
+}
+.council .progress li.passed {
+  border-color: #a2c7b2;
+}
+.council .progress li[aria-current] {
+  color: #ffdb9a;
+  border-color: #ffcb81;
+}
+.council .room-audio {
+  justify-content: flex-end;
+}
+.council .listen {
+  padding: 10px 16px;
+  background: #113931;
+  color: #fff9ef;
+  font-weight: 600;
+  min-height: 42px;
+  font-size: 15px;
+  border-radius: 23px;
+}
+.council .listen:hover {
+  background: #255447;
+  color: #ffda98;
+}
+.council .narrator {
+  width: 100%;
+  margin: 4px 0;
+  background: #0c312f;
+  border-radius: 15px;
+  padding: 14px 20px;
+  color: #fff8e9;
+}
+.council .narrator .cue {
+  font: 23px/1.25 var(--serif);
+  padding: 6px 0;
+}
+.council .narrator button {
+  border-radius: 100%;
+  width: 42px;
+  height: 42px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.council .narrator button:hover {
+  color: #ffc676;
+  background: #164540;
+}
+.council .narrator .voice-play {
+  background: #ffdc9d;
+  color: #153531;
+}
+.council .narrator select {
+  font-size: 14px;
+  background-color: #173d38;
+  color: #fff7e8;
+  border-radius: 6px;
+  min-height: 38px;
+  padding: 5px;
+  max-width: 100%;
+}
+.council .listen-head select {
+  margin-right: auto;
+  font-size: 16px;
+}
+.council .voice-tools {
+  border-top: 1px solid #ffffff42;
+  padding-top: 10px;
+  justify-content: space-between;
+}
+.council .room .finding {
+  box-shadow: 0 5px 20px #17231708;
+  border-top: 3px solid #bd904d;
+}
+.council .finding h2 {
+  font-size: clamp(24px, 2vw, 31px);
+  line-height: 1.24;
+  text-wrap: pretty;
+}
+.council .trial {
+  background: #eef2e8;
+  border-left: 3px solid #568775;
+  border-radius: 3px 9px 9px 3px;
+}
+.council .trial b {
+  color: #225647;
+  font: 25px var(--serif);
+}
+.council .speaker .face {
+  width: 55px;
+}
+.council .speaker strong {
+  font: 23px/1.14 var(--serif);
+}
+.council .speaker button {
+  margin-left: auto;
+}
+.council .follow .pairing select {
+  min-height: 44px;
+}
+.council .row button.add,
+.council .xc {
+  min-width: 42px;
+  min-height: 42px;
+}
+.council .directory .face {
+  width: 54px;
+}
+.council .row details {
+  min-width: 0;
+}
+.council dialog {
+  box-shadow: 0 26px 78px #0005;
+}
+.council .row summary strong {
+  font: 23px/1.2 var(--serif);
+}
+.council .row summary small {
+  font-size: 14px;
+}
+.council .forum-sheet .filters button,
+.council .room .tools button {
+  min-height: 40px;
+}
+.council .forum-sheet .directory {
+  scroll-margin-bottom: 85px;
+}
+.council .row:has(.add[aria-pressed="true"]) {
+  background: #ecf2e7;
+}
+.council .filters button:hover,
+.council .room .tools button:hover {
+  background: #d9e1d1;
+}
+.council .filters button[aria-pressed="true"]:hover {
+  background: var(--green);
+  color: #fff;
+}
+.council .room .tools {
+  margin: 18px 0 32px;
+}
+.council .room summary {
+  padding: 8px 0;
+}
+@media (max-width: 650px) {
+  .council .room .progress {
+    padding: 16px 12px;
+  }
+  .council .progress li {
+    font-size: clamp(10px, 2.8vw, 14px);
+  }
+  .council .progress > div {
+    font-size: 16px;
+  }
+  .council .room .lineup button {
+    padding: 4px 8px 4px 4px;
+    font-size: 14px;
+  }
+  .council .narrator {
+    padding: 12px;
+  }
+  .council .listen-head {
+    gap: 3px;
+    flex-wrap: wrap;
+  }
+  .council .listen-head select {
+    order: -1;
+    width: 100%;
+    margin-bottom: 8px;
+  }
+  .council .listen-head button:last-child {
+    margin-left: auto;
+  }
+  .council .room .speaker {
+    flex-wrap: wrap;
+  }
+  .council .speaker strong {
+    font-size: 20px;
+  }
+  .council .room .tools button {
+    font-size: 13px;
+  }
+  .council .directory .face {
+    width: 44px;
+  }
+}
+
+.council .deskbar button {
+  white-space: nowrap;
+}
+.council .deskbar .forum-go {
+  white-space: normal;
+}
+@media (min-width: 1261px) and (max-width: 1340px) {
+  .council .deskbar {
+    gap: 13px;
+  }
+}
+@media (min-width: 651px) and (max-width: 760px) {
+  .council .deskbar .forum-go {
+    margin-top: 0;
+  }
+}
+@media (min-width: 1001px) and (max-width: 1260px) {
+  .council .portico .desk {
+    width: 49%;
+  }
+}
+.council .room .speaker > div {
+  flex: 1;
+}
+.council .tools button:focus-visible,
+.council .fine a:focus-visible {
+  outline-color: #854017;
+}
+
+.council .room .long-question h1 {
+  font-size: clamp(24px, 2.5vw, 36px);
+  line-height: 1.16;
+  margin-bottom: 7px;
+}
+.council .long-question button {
+  font-weight: 600;
+  font-size: 14px;
+  color: #824422;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  min-height: 34px;
+}
+.council .now-speaking {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.council .now-speaking .face {
+  width: 58px;
+  box-shadow: 0 0 0 1px #d4b673;
+}
+.council .narrator .now-speaking p {
+  margin: 12px 0;
+}
+@media (max-width: 650px) {
+  .council .room .lineup {
+    margin: 12px 0;
+  }
+  .council .now-speaking .face {
+    width: 38px;
+  }
+  .council .now-speaking {
+    gap: 9px;
+    align-items: flex-start;
+  }
+  .council .now-speaking .face {
+    margin-top: 16px;
+  }
+  .council .now-speaking .cue {
+    font-size: 20px;
+  }
+}

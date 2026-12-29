@@ -78,7 +78,7 @@
   display: flex;
   flex-direction: column;
 }
-.readings .passage h3 {
+.readings .passage h2 {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -89,7 +89,7 @@
     sans-serif;
   letter-spacing: 0.02em;
 }
-.readings .passage h3 span {
+.readings .passage h2 span {
   background: var(--green);
   color: var(--gold);
   font: 24px/40px var(--serif);
@@ -104,16 +104,16 @@
 .readings .passage .first-line {
   font: 23px/1.25 var(--serif);
 }
-.readings .check {
+.readings .reading-check {
   border-top: 1px solid var(--line);
   margin-top: auto;
   padding-top: 16px;
   font-size: 14px;
 }
-.readings .check b {
+.readings .reading-check b {
   color: var(--rust);
 }
-.readings .check p {
+.readings .reading-check p {
   margin: 6px 0;
 }
 .readings .vote {
@@ -262,5 +262,91 @@
   .readings .quality {
     flex-direction: column;
     gap: 9px;
+  }
+}
+
+.readings .cap {
+  background: #061f1e;
+  border-bottom: 1px solid #c5914d;
+}
+.readings .cap a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 27px;
+}
+.readings .cap a svg {
+  color: #f6c987;
+  width: 36px;
+  height: 36px;
+}
+.readings .cap a:hover {
+  color: #ffe6b4;
+}
+.readings .method-faces {
+  display: inline-flex;
+  vertical-align: middle;
+  margin: 0 10px 0 12px;
+}
+.readings .method-faces .face {
+  width: 43px;
+  border: 1px solid #d6a863;
+  margin-left: -8px;
+}
+.readings .advisers summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+}
+.readings .advisers summary:after {
+  content: "＋";
+  padding-left: 8px;
+  font-size: 18px;
+}
+.readings .advisers[open] summary:after {
+  content: "−";
+}
+.readings .question {
+  margin-top: 20px;
+}
+.readings .passage {
+  border-top: 2px solid #a6814b;
+  box-shadow: 0 7px 16px #190e0108;
+}
+.readings .passage .first-line {
+  line-height: 1.36;
+}
+.readings .caption {
+  line-height: 1.55;
+}
+.readings .index {
+  margin-top: 32px;
+}
+.readings .vote .choices button {
+  min-height: 44px;
+}
+.readings .vote .choices button[aria-pressed="true"]:hover {
+  color: #ffda9d;
+}
+@media (max-width: 590px) {
+  .readings .cap a {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .readings .cap a svg {
+    width: 28px;
+  }
+  .readings .cap .reading-width {
+    padding: 12px 0;
+  }
+  .readings .advisers summary {
+    font-size: 14px;
+  }
+  .readings .method-faces {
+    margin-right: 6px;
+    flex: none;
+  }
+  .readings .method-faces .face {
+    width: 35px;
   }
 }
