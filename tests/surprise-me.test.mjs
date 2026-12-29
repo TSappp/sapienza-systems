@@ -106,3 +106,9 @@ test('ticked bottles limit what is offered', () => {
   const { K } = S, have = new Set(['gin']), aisles = new Set(['spirits']), pour = n => K.pours(get(n).d, have, aisles);
   A.ok(pour('Gimlet')); for (const n of ['Negroni', 'Margarita', 'Moscow Mule']) A.ok(!pour(n), n); A.ok(!K.pours(get('Gimlet').d, have, new Set(['spirits', 'juices'])));
 });
+
+test('invented drinks do not feel like the same drink twice', () => {
+  const lib = K.learn(iphone), made = []; for (let i = 0; i < 30; i++) made.push(...P.invent(iphone, P.EMPTY(), { lib, seed: 11 + i, n: 1, skip: made.map(c => c.key), names: made.map(c => c.d.name), past: made }));
+  const kinds = new Set(made.map(c => c.made.build)), most = f => { const n = {}; made.forEach(c => { n[f(c)] = (n[f(c)] || 0) + 1; }); return Math.max(...Object.values(n)); };
+  A.equal(made.length, 30); A.ok(kinds.size >= 9, `${kinds.size} kinds of drink in 30`); A.ok(most(c => c.made.build) <= 6, 'one kind comes up too often'); A.ok(made.every((c, i) => !i || c.made.build !== made[i - 1].made.build), 'the same kind twice in a row');
+});

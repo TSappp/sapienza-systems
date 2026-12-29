@@ -235,3 +235,34 @@ dialog h3{font:400 1.2rem/1.2 var(--disp);margin:18px 0 0}dialog .trades{margin:
 .door.guest .btns>.chip{background:#2c091718;color:var(--ink)}.door.guest .btns>.chip[aria-pressed=true]{background:var(--ink);color:var(--foam)}
 @media(hover:hover){.pour button:not([aria-pressed=true]):hover{background:#2c091730}}
 @media(max-width:760px){.pour{gap:5px}.pour button{flex:1 1 auto;padding:.2rem .55rem;font-size:.97rem}}
+
+/* The guest's side of the bar is bright: lemon for the questions, and the drink's own color when it arrives. Behind the bar stays dark. */
+.bright{background:var(--room,var(--lemon));transition:background .5s}.bright body{color:var(--ink)}.bright :focus-visible{outline-color:var(--ink)}
+.bright #liq{background:color-mix(in srgb,var(--liq) 30%,var(--lemon));border-top-color:color-mix(in srgb,var(--liq) 25%,#fff)}.bright [data-at=drink] #liq{display:none}
+.bright .hint,.bright .tile small,.bright .tick legend small{color:#54252c}
+.bright .tile{background:#2c091716;color:var(--ink);box-shadow:none}.bright .tile>b{display:none}.bright .tile[data-v=any]{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.bright .chip{background:#2c091718;color:var(--ink);font-weight:600}.bright .chip[aria-pressed=true],.bright .kinds .chip[aria-pressed=true]{background:var(--ink);color:var(--foam)}.bright .chip.quiet{background:none}.bright .usual .pick1{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+.bright .dots li{background:#2c09172e}.bright .dots .did{background:#2c0917a0}.bright .dots .now{background:var(--ink)}
+.bright .foot{color:var(--foam)}.bright .foot :focus-visible{outline-color:var(--lemon)}.bright .acts .go.alt,.bright .q>.go.alt,.bright .sort .go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}.bright .q>.go:not(.alt),.bright .snap .go{background:var(--ink);color:var(--foam)}
+.bright .row,.bright .menu details{background:var(--card);color:var(--ink)}.bright .nm small,.bright .say2,.bright .mine .txt,.bright .visit span{color:#6b3947!important}.bright .visit .st{color:#a3264d}.bright .st i{color:#2c091740}.bright .thumb{filter:drop-shadow(0 0 .5px #2c0917)}
+.bright .origin .medal{color:var(--ink)}.bright .tell .meters,.bright .tell .line{text-shadow:none}.bright .tell .ans li{background:#2c091718;color:var(--ink);font-weight:600}
+.bright .menu details textarea,.bright .menu textarea{background:#fff;border-color:var(--ink)}.bright textarea::placeholder{color:#6b3947}.bright .seg{color:var(--foam)}.bright .top select{background:var(--ink);color:var(--foam)}
+.bright .paper .foot{color:var(--ink)}
+@media(hover:hover){.bright .tile:hover,.bright .tile[data-v=any]:hover,.bright .chip:not([aria-pressed=true]):hover{background:#2c09172b}.bright .row:not(.open) .head:hover{background:#2c09170d}.bright .acts .go.alt:hover{background:#2c091718}}
+/* The drink is what they came for, so on a phone it is the biggest thing on the screen. */
+@media(max-width:760px){
+.bright .flow .tile{padding-left:18px}.bright .flow :is(.q-flavor,.q-spirit,.q-fine,.q-pair,.q-side) .tile{padding:8px 6px}.bright .q h1{font-size:1.9rem}
+html:not(.big) .one.pick .tell::before{content:none}
+html:not(.big) .pick .cup{position:static;width:100%;height:clamp(170px,31vh,300px);margin:2px 0 10px}
+html:not(.big) .pick .tell>:is(h1,.origin,.line,.gone){text-align:center;margin-left:auto;margin-right:auto;text-wrap:balance}
+html:not(.big) .pick .nm-h{font-size:min(2.9rem,calc((100vw - 40px)/(var(--n)*.62)))}.pick .tell>.line{min-height:0;margin-bottom:.8rem}.pick .origin{margin-bottom:.5rem}.pick .ans{justify-content:center}.pick .origin .medal{justify-content:center}
+}
+.paper{padding-top:calc(env(safe-area-inset-top) + 34px)}
+.pick .origin .medal{display:block}.pick .origin .medal svg{display:inline-block;vertical-align:-.2em;margin:0 .35em 0 0}
+.taster{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 6px;padding:14px;border-radius:18px;background:var(--lemon);color:var(--ink)}.taster .cup{height:150px;width:auto;margin:0}.taster .cup .pic{height:150px;width:100%}.taster p{margin:0;font-weight:600;font-size:.9rem}.taster h3{font:400 1.35rem/1.1 var(--disp);margin:2px 0 8px}.taster ul{list-style:none;margin:0;padding:0;font-size:.95rem}.taster li{margin:.15rem 0}
+.gets{list-style:none;padding:0;margin:14px 0}.gets li{margin:0 0 .8rem}.gets strong{display:block}
+dialog [data-act=buy]{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 4px);z-index:2;box-shadow:0 0 0 8px var(--foam),0 -14px 14px 6px var(--foam)}
+
+html:not(.bright) #liq,.big #liq{border-top-color:transparent}
+@media(max-width:340px){html:not(.big) .btns .seg button{font-size:.88rem;padding-left:4px;padding-right:4px}}
+.big .paper .pours li{grid-template-columns:auto minmax(0,1fr);gap:.6em}.big .paper .pours span{min-width:0;overflow-wrap:anywhere}

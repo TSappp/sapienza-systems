@@ -23,7 +23,7 @@ Ranch Water|Collins|c|b|Lime wedge|std|2 oz Blanco Tequila; 0.75 oz Lime Juice; 
 White Russian|Rocks|c|b||std|2 oz Vodka; 1 oz Coffee Liqueur; 1 oz Heavy Cream
 Dirty Martini|Martini|n|t|Olive|std|2.5 oz Gin; 0.5 oz Dry Vermouth; 0.5 oz Olive Brine
 Vodka Martini|Martini|n|t|Lemon twist|std|2.5 oz Vodka; 0.5 oz Dry Vermouth
-Caipirinha|Rocks|x|b||iba:caipirinha|2 oz Cachaça; add Lime Wedges; 4 barspoons Sugar
+Caipirinha|Rocks|x|b||iba:caipirinha|2 oz Cachaça; add Lime Wedges, 8; 4 barspoons Sugar
 Long Island Iced Tea|Collins|c|b|Lemon slice|iba:long-island-iced-tea|0.5 oz Vodka; 0.5 oz Tequila; 0.5 oz White Rum; 0.5 oz Gin; 0.5 oz Cointreau; 0.75 oz Lemon Juice; 1 oz Simple Syrup; top Cola
 Sex on the Beach|Collins|c|b|Orange slice|iba:sex-on-the-beach|1.25 oz Vodka; 0.75 oz Peach Schnapps; 1.25 oz Orange Juice; 1.25 oz Cranberry Juice
 Bay Breeze|Collins|c|b|Lime wheel|std|2 oz Vodka; 3 oz Cranberry Juice; 1 oz Pineapple Juice
@@ -223,7 +223,7 @@ Bahama Mama|Collins|x|s|Pineapple, Cherry|std|1 oz Aged Rum; 0.75 oz Coconut Rum
 Malibu Bay Breeze|Collins|c|b|Lime wedge|std|2 oz Coconut Rum; 2 oz Cranberry Juice; 2 oz Pineapple Juice; 0.25 oz Lime Juice
 Rum Swizzle|Collins|x|b|Orange slice, Cherry|std|2 oz Aged Rum; 1 oz Pineapple Juice; 1 oz Orange Juice; 0.75 oz Lime Juice; 0.5 oz Falernum; 2 dashes Angostura Bitters|From Bermuda
 Queen's Park Swizzle|Collins|x|b|Mint sprig|std|2 oz Aged Rum; 0.75 oz Lime Juice; 0.75 oz Demerara Syrup; 8 leaves Mint; 4 dashes Angostura Bitters|From Trinidad, 1920s
-Ti' Punch|Rocks|n|b|Lime wedge|std|2 oz Rhum Agricole; 1 barspoon Simple Syrup; add Lime Wedges|From Martinique
+Ti' Punch|Rocks|n|b|Lime wedge|std|2 oz Rhum Agricole; 1 barspoon Simple Syrup; add Lime Wedges, 1|From Martinique
 Coquito|Rocks|n|s|Cinnamon stick, Nutmeg|std|1.5 oz White Rum; 1 oz Coconut Cream; 1.5 oz Milk; 1 barspoon Cinnamon Syrup|Puerto Rico's Christmas drink
 Navy Grog|Rocks|x|s|Mint sprig|std|1 oz White Rum; 1 oz Dark Rum; 0.75 oz Lime Juice; 0.75 oz Grapefruit Juice; 0.75 oz Honey Syrup; 1 oz Soda Water|After Don the Beachcomber's 1940s drink
 Washington Apple|Rocks|c|s|Apple slice|std|1.5 oz Canadian Whisky; 1 oz Apple Schnapps; 1.5 oz Cranberry Juice; 0.5 oz Lemon Juice
@@ -272,9 +272,9 @@ Chilcano|Collins|c|b|Lime wedge|std|2 oz Pisco; 0.5 oz Lime Juice; 2 dashes Ango
 Piscola|Collins|c|b|Lemon slice|std|2 oz Pisco; top Cola|From Chile
 Batida de Coco|Rocks|x|s|Nutmeg|std|2 oz Cachaça; 1 oz Coconut Cream; 0.75 oz Lime Juice|From Brazil
 Batida de Maracujá|Rocks|x|s||std|2 oz Cachaça; 1 oz Passion Fruit Purée; 0.5 oz Lime Juice; 0.75 oz Simple Syrup|From Brazil
-Caipiroska|Rocks|x|b|Lime wedge|std|2 oz Vodka; add Lime Wedges; 0.75 oz Simple Syrup|Brazil's Caipirinha, with vodka
+Caipiroska|Rocks|x|b|Lime wedge|std|2 oz Vodka; add Lime Wedges, 8; 0.75 oz Simple Syrup|Brazil's Caipirinha, with vodka
 Fernet and Coke|Collins|c|b||std|1.5 oz Fernet-Branca; top Cola|Argentina's favorite
-Dawa|Rocks|x|b|Lime wedge|std|2 oz Vodka; add Lime Wedges; 0.75 oz Honey Syrup|From Nairobi, Kenya; the name means medicine
+Dawa|Rocks|x|b|Lime wedge|std|2 oz Vodka; add Lime Wedges, 8; 0.75 oz Honey Syrup|From Nairobi, Kenya; the name means medicine
 Lemon Chuhai|Collins|c|b|Lemon wheel|std|1.5 oz Shochu; 0.75 oz Lemon Juice; 0.5 oz Simple Syrup; top Soda Water|From Japan
 Somaek|Collins|n|b||std|1.5 oz Soju; 8 oz Lager|From South Korea
 Lychee Martini|Martini|n|s|Lychee|std|2 oz Vodka; 1 oz Lychee Liqueur; 0.25 oz Lime Juice; 0.25 oz Dry Vermouth
