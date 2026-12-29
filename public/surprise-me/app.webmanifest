@@ -1,7 +1,7 @@
 {
  "name": "Surprise me",
  "short_name": "Surprise me",
- "description": "Don’t know what to drink? Four quick questions and you get a drink you’ll like, with the words to order it.",
+ "description": "Don’t know what to drink? One tap gives you a drink you’ll like, and what to say to the bartender.",
  "id": "/surprise-me/",
  "start_url": "/surprise-me/index.html",
  "scope": "/surprise-me/",

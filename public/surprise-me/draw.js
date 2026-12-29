@@ -11,9 +11,25 @@ const artOf = b => { const n0 = slug(b.name), k = (A.hid && A.hid[n0]) || n0; //
 
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const css = (c, a) => `rgba(${c.map(Math.round).join()},${f2(a)})`;
-const TINT = [[/grenadine/i, [178, 28, 48], .85, 2.5], [/pepsi|\bcola\b/i, [62, 30, 18], .88, 3], [/ristretto|coffee brandy/i, [58, 32, 20], .92, 2.5], [/heavy cream|half (and|&) half/i, [246, 236, 220], .96, 1.6]]; // bottles with no picture of their own
+const TINT = [[/grenadine/i, [196, 28, 52], .85, 5], [/pepsi|\bcola\b/i, [62, 30, 18], .88, 3], [/ristretto|coffee|espresso|cold brew/i, [66, 32, 16], .92, 5], [/heavy cream|half (and|&) half/i, [250, 234, 208], .96, 4]]; // bottles with no picture of their own
+// What each bottle really looks like in the glass, for the ones with no picture of their own. First match wins. The number is how much it colors a drink: 0 is clear.
+const HUES = [
+  [/beet/i, '#8e1238', 2], [/tomato water|tomatillo/i, '#e6e2b4', .6], [/tomato|clamato/i, '#cf3a1e', 3], [/hot sauce|chipotle/i, '#b8301a', 1], [/worcestershire|balsamic/i, '#4a2412', .8],
+  [/blue cura/i, '#1478e0', 9], [/parfait|violet|lavender/i, '#8f6fd0', 6], [/melon|midori|honeydew|kiwi/i, '#74cc34', 3], [/cr[eè]me de menthe/i, '#3fc48a', 5], [/yellow chartreuse|strega|galliano/i, '#ecd45a', .9], [/g[ée]n[ée]py|centerbe/i, '#d3dd8a', .8], [/green tea|cucumber|celery|shishito|herb cordial|cilantro/i, '#cfe0a0', .6],
+  [/suze|aperitivo bianco|saffron/i, '#ecd23c', 1], [/limoncello/i, '#f3e14e', 1.1], [/advocaat/i, '#f0c840', 1.5], [/egg yolk|whole egg/i, '#f3d58a', 1.6],
+  [/cardamaro|cynar|averna|ramazzotti|amaro|picon|fernet|byrrh/i, '#6a2c14', 1.5], [/becherovka|dr[aä]mbuie|drambuie|benedictine|swedish punsch|honey ?(?!dew)/i, '#dba03a', .8],
+  [/campari|aperitif|aperitivo|cocchi rosa/i, '#e2452c', 4], [/sloe|cassis|cherry|heering|groseille|black strap raspberry/i, '#b01440', 16], [/raspberry|strawberr|hibiscus|pomegranate|grenadine|berry soda|red chili/i, '#dc3050', 9], [/rhubarb|yuzu chamomile|pink|grapefruit/i, '#f39c88', 1.2], [/plum|pimm|dubonnet|ruby port|red wine|mulled/i, '#8a1a30', 4], [/tawny|px|pedro|oloroso|punt e mes/i, '#5e2614', 1.7], [/amontillado/i, '#c48436', 1],
+  [/passion|mango|apricot|peach|mandarin|carrot|orange slices|orange liqueur|grand marnier|bergamot/i, '#f0a03c', 1.1], [/pineapple/i, '#f1d566', 1], [/apple (juice|cordial)|cider|kombucha|pear (juice|liqueur)|apple cider/i, '#e4b24c', .8], [/apple schnapps/i, '#b8dc5a', .8], [/grape juice/i, '#5a2148', 1.5],
+  [/stout/i, '#2a140c', 14], [/lager|wheat beer/i, '#eab63c', 1], [/champagne|sparkling wine|ginger ale/i, '#efd98e', .5],
+  [/chocolate|cacao chile|sarsaparilla|coffee balsamic/i, '#4a2614', 3], [/black tea|iced tea|hot tea|earl grey|lapsang|popcorn tea/i, '#a85a20', 1], [/jasmine/i, '#e6c878', .6],
+  [/walnut|hazelnut|salted caramel|ancho|cinnamon|clove|fig|cumin|curry|bay leaf/i, '#b46a2c', .8], [/ginger/i, '#ecd08a', .6],
+  [/irish cream|condensed|horchata/i, '#dcbf98', 1.6], [/egg white|cream|milk|yogurt|butter|coconut (cream|oil)|whipped|cauliflower/i, '#f5eddd', 1.4], [/lemonade|lemon (syrup|wheels|wedges)|lychee|coconut water|tepache/i, '#f4eab4', .7],
+  [/aged rum|jamaican|spiced rum|overproof|agricole vieux|brandy|calvados|applejack|scotch|whisk|rye/i, '#c87d2c', 1], [/reposado/i, '#e8c070', .7], [/bison/i, '#e4e6a8', .3],
+  [/fino|manzanilla|sherry|white wine|white port|sake|bianco|blanc|cocchi americano|elderflower|falernum/i, '#f0e4a0', .35], [/bitters/i, '#7a3210', 3]];
+const CLEAR = [[240, 244, 242], .18, .12];
 function look(l) { // colour, opacity and strength of one pour
   const tint = TINT.find(x => x[0].test(l.name)); if (tint) return tint.slice(1);
+  if (!A.b[slug(l.name)] && !ALIAS[slug(l.name)] || /^(rum|cream|milk|coconut-cream|egg-white|grenadine|champagne|ginger-ale)$/.test(slug(l.name))) { const pear = /pear brandy|kirsch|cr[eè]me de cacao/i.test(l.name), h = !pear && HUES.find(x => x[0].test(l.name)); return h ? [rgb(h[1]), l.shelf === 'juices' || /cream|milk|egg|pur[ée]e/i.test(l.name) ? .92 : h[2] < .5 ? .3 : l.shelf === 'bubbles' ? .6 : .78, h[2]] : CLEAR; }
   const c = rgb(A.b[artOf(l)][2]), lum = (.3 * c[0] + .59 * c[1] + .11 * c[2]) / 255;
   if (l.shelf === 'spirits' && lum > .88) return [[232, 240, 238], .16, .1];
   if (l.shelf === 'bubbles') return [lum > .93 ? [240, 246, 244] : c, lum > .93 ? .2 : .55, .3];
@@ -21,7 +37,11 @@ function look(l) { // colour, opacity and strength of one pour
   if (l.shelf === 'juices' || /pur[ée]e|milk|cream|foam|orgeat|matcha|egg/i.test(l.name)) return [c, .9, 1.1];
   return [c, lum > .86 ? .3 : .74, lum > .86 ? .3 : 1];
 }
-const mixOf = ls => { let w = 0, a = 0, v = 0; const c = [0, 0, 0]; for (const l of ls) { const [q, o, k] = look(l), oz = Math.max(E.volOf(l), l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .5 : 0), x = oz * k; w += x; v += oz; a += o * oz; q.forEach((n, i) => c[i] += n * n * x); } if (ls.some(l => /empress/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[222, 128, 178], .8]; /* butterfly pea turns pink with citrus */ if (ls.some(l => /cranberry juice/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[228, 104, 122], .82]; return w ? [c.map(n => Math.sqrt(n / w)), a / v] : null; };
+// Averaging greys a color, and light through a glass does not, so the mix gets some of its color back.
+const vivid = c => { const m = (c[0] + c[1] + c[2]) / 3; return c.map(n => Math.max(0, Math.min(255, m + (n - m) * 1.45))); };
+// Crème de violette and Campari have pictures of their own, but color a drink far more than their share.
+const DYE = [[/violette/i, 14], [/chambord|raspberry liqueur/i, 14], [/campari|aperol/i, 4], [/sweet vermouth/i, 1.6], [/green chartreuse|absinthe/i, 1.6]];
+const mixOf = ls => { let w = 0, a = 0, v = 0; const c = [0, 0, 0]; for (const l of ls) { const [q, o, k0] = look(l), k = (DYE.find(x => x[0].test(l.name)) || [0, k0])[1], oz = Math.max(E.volOf(l), l.unit === 'dash' ? .03 : l.unit === 'barspoon' ? .5 : 0), x = oz * k; w += x; v += oz; a += o * oz; q.forEach((n, i) => c[i] += n * n * x); } if (ls.some(l => /empress/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[222, 128, 178], .8]; /* butterfly pea turns pink with citrus */ if (ls.some(l => /cranberry juice/i.test(l.name)) && ls.some(l => /lemon|lime/i.test(l.name))) return [[228, 104, 122], .82]; return w ? [vivid(c.map(n => Math.sqrt(n / w))), a / v] : null; };
 const cloudy = l => l.shelf === 'juices' || /pur[ée]e|milk|cream|foam|orgeat|matcha|egg|espresso/i.test(l.name);
 
 const PROF = {};

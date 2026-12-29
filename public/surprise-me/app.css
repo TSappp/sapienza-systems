@@ -235,3 +235,12 @@ dialog h3{font:400 1.2rem/1.2 var(--disp);margin:18px 0 0}dialog .trades{margin:
 .door.guest .btns>.chip{background:#2c091718;color:var(--ink)}.door.guest .btns>.chip[aria-pressed=true]{background:var(--ink);color:var(--foam)}
 @media(hover:hover){.pour button:not([aria-pressed=true]):hover{background:#2c091730}}
 @media(max-width:760px){.pour{gap:5px}.pour button{flex:1 1 auto;padding:.2rem .55rem;font-size:.97rem}}
+
+.paper{padding-top:calc(env(safe-area-inset-top) + 34px)}
+.taster{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 6px;padding:14px;border-radius:18px;background:var(--lemon);color:var(--ink)}.taster .cup{height:150px;width:auto;margin:0}.taster .cup .pic{height:150px;width:100%}.taster p{margin:0;font-weight:600;font-size:.9rem}.taster h3{font:400 1.35rem/1.1 var(--disp);margin:2px 0 8px}.taster ul{list-style:none;margin:0;padding:0;font-size:.95rem}.taster li{margin:.15rem 0}
+.gets{list-style:none;padding:0;margin:14px 0}.gets li{margin:0 0 .8rem}.gets strong{display:block}
+dialog [data-act=buy]{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 4px);z-index:2;box-shadow:0 0 0 8px var(--foam),0 24px 0 8px var(--foam),0 -14px 14px 6px var(--foam)}
+
+#liq.full,.big #liq{border-top-color:transparent}
+@media(max-width:340px){html:not(.big) .btns .seg button{font-size:.88rem;padding-left:4px;padding-right:4px}}
+.big .paper .pours li{grid-template-columns:auto minmax(0,1fr);gap:.6em}.big .paper .pours span{min-width:0;overflow-wrap:anywhere}

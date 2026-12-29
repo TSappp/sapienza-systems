@@ -150,18 +150,18 @@ const rng = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed
 const inWant = (notes, a) => ({ group: !a.groups.length || a.groups.some(g => notes.some(n => NOTE[n][2] === g)) , note: !a.notes.length || a.notes.some(n => notes.includes(n)), pair: !(a.pair || []).length || a.pair.some(n => notes.includes(n)) });
 
 // New drinks for a set of answers. rules: { ok(c), off(c) } from the flowchart, so an invented drink has to pass the same test as a real one.
-function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), skip = [], names = [], mine = false } = {}) {
+function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), skip = [], names = [], mine = false, past = [] } = {}) {
   const R = rng(seed), fineHit = n => (a.fines || []).some(k => F.FINES[k].re.test(n)), pool = [...(stock || shelves(cs)).filter(i => !ODD.test(i.name)), { ...item('Saline', 'bitters'), n: 4 }], wants = [...a.notes, ...(a.pair || [])], shaped = a.styles || [];
   // Smoke comes from a quarter ounce of mezcal or peaty Scotch, or from smoked tea when there is no alcohol.
   const smoky = a.groups.includes('smoke') || wants.includes('smoke'), smokers = smoky ? pool.filter(i => /^(mezcal|(peated|peaty|islay) scotch)$/i.test(i.name)).map(i => ({ ...i, smoker: true, notes: ['smoke'] })) : [];
   if (smoky && !mine && !pool.some(i => /lapsang/i.test(i.name))) pool.push({ ...item('Lapsang Souchong Tea', 'juices'), n: 3 });
   const asked = a.spirits.length ? a.spirits : SPIRITS.map(s => s[0]).filter(s => s !== 'zero'), hasBase = s => !spiritual(s) || pool.some(i => i.spirit === s && !tinted(i));
-  const target = [...new Set([...wants, ...(a.notes.length ? [] : F.NOTES.filter(q => a.groups.includes(q[2])).map(q => q[0]))])];
-  const bases = asked.filter(hasBase).map(s => [s, target.length ? Math.max(...target.map(t => lib.suits(s, t))) + R() * 1.4 : R() * 3]).sort((p, q) => q[1] - p[1]).slice(0, a.spirits.length ? 5 : 4).map(p => p[0]);
+  const late0 = s => past.slice(-6).filter(c => c.spirits[0] === s).length * 1.2, target = [...new Set([...wants, ...(a.notes.length ? [] : F.NOTES.filter(q => a.groups.includes(q[2])).map(q => q[0]))])];
+  const bases = asked.filter(hasBase).map(s => [s, target.length ? Math.max(...target.map(t => lib.suits(s, t))) + R() * 1.4 - late0(s) : R() * 3 - late0(s)]).sort((p, q) => q[1] - p[1]).slice(0, a.spirits.length ? 5 : 4).map(p => p[0]);
   const words = new Set([...Object.values(WORDS), ...Object.values(NOUN)].flat().filter(w => names.some(n => n.startsWith(w + ' ') || n.endsWith(' ' + w)))); // no word twice in one sitting
   const jitter = new Map(pool.map(i => [i.id, R() * 1.5])), taken = new Set([...cs.map(c => c.k), ...names.map(clean)]), used = cs.map(c => new Set(c.d.lines.map(need).filter(Boolean)));
   const fit = (s, i, role) => {
-    let v = jitter.get(i.id) + Math.log2(1 + (i.n || 1)) * .18; const ns = i.notes.filter(x => NOTE[x]);
+    let v = jitter.get(i.id) - oftI(i) + Math.log2(1 + (i.n || 1)) * .18; const ns = i.notes.filter(x => NOTE[x]);
     if (ns.length) v += ns.reduce((t, x) => t + lib.suits(s, x), 0) / ns.length * .7; else v += role === 'sweet' || role === 'bitters' ? .9 : 0;
     if (fineHit(i.name)) v += 5; else if (!(a.fines || []).length && wants.some(w => ns.includes(w)) || (a.pair || []).some(w => ns.includes(w))) v += 4.5; else if (a.groups.some(g => ns.some(x => NOTE[x][2] === g))) v += 3.6;
     if (!mine) v -= ((i.n || 1) < 2 ? 2.6 : i.n < 3 ? 1.3 : 0) + (HOUSE.test(i.name) || i.shelf === 'syrups' && i.name.replace(/ (syrup|cordial|shrub)$/i, '').split(/[ -]/).length > 1 ? 3 : 0); // a syrup one bar made once is a poor bet for anyone else
@@ -170,6 +170,9 @@ function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), 
     if (role === 'bitters' && /angostura/i.test(i.name)) v += dark(s) ? 1.2 : -.6;
     return v;
   };
+  // One after another they have to feel like different drinks, so a build, a bottle or a spirit that just came up waits its turn.
+  const late = f => past.slice(-14).reverse().reduce((t, c, i) => t + (f(c) ? 1 / (1 + i * .45) : 0), 0), seenB = new Map(), oftB = B => { const k = B.id; if (!seenB.has(k)) seenB.set(k, late(c => c.made && c.made.build === k) * 9 + late(c => c.x.shape === B.shape) * 1.6); return seenB.get(k); };
+  const seenI = new Map(), oftI = i => { if (!seenI.has(i.id)) seenI.set(i.id, /^(soda water|simple syrup|lemon juice|lime juice)$/i.test(i.name) || fineHit(i.name) ? 0 : late(c => c.d.lines.some(l => need(l) === i.id)) * 3.2); return seenI.get(i.id); }, oftS = s => a.spirits.length === 1 ? 0 : late(c => c.spirits[0] === s) * 2.5;
   const out = [];
   for (const s of bases) for (const B of BUILDS) {
     if (!B.for(s)) continue; if (shaped.length && !shaped.some(k => k === B.shape || k === 'bitter' && B.bitter)) continue;
@@ -187,7 +190,7 @@ function invent(cs, a, { stock = null, seed = 1, n = 3, rules, lib = learn(cs), 
       let v = p.reduce((t, q) => t + q.v, 0) / Math.max(1, p.length) * 1.1; let pairs = 0, k = 0; for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) { pairs += lib.pair(all[i], all[j]); k++; if (PRIOR[pk(all[i], all[j])] < 0) v -= 3; }
       if (k) v += pairs / k * 1.4; v -= Math.max(0, all.length - 3) * 1.1 + Math.max(0, p.length - 3) * .5; if (!all.length) v -= 1.2;
       if ((a.fines || []).length) w.note = [base, ...p.map(q => q.i)].some(i => i && fineHit(i.name)) || a.fines.includes('lemon') && !all.length;
-      if (p.some(q => q.i.shelf === 'liqueurs' && /absinthe/i.test(q.i.name))) v -= 2; v -= (w.group ? 0 : 6) + (w.note ? 0 : 6) + (w.pair ? 0 : 4);
+      if (p.some(q => q.i.shelf === 'liqueurs' && /absinthe/i.test(q.i.name))) v -= 2; v -= (w.group ? 0 : 6) + (w.note ? 0 : 6) + (w.pair ? 0 : 4) + oftB(B) + oftS(s) + (past.some(c => c.made && c.made.build === B.id && c.spirits[0] === s) ? 6 : 0);
       out.push({ s, B, base, acid: acid && acid[0], p, v });
     }
   }
