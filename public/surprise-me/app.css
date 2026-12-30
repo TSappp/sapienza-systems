@@ -239,7 +239,6 @@ dialog h3{font:400 1.2rem/1.2 var(--disp);margin:18px 0 0}dialog .trades{margin:
 .paper{padding-top:calc(env(safe-area-inset-top) + 34px)}
 .taster{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center;margin:14px 0 6px;padding:14px;border-radius:18px;background:var(--lemon);color:var(--ink)}.taster .cup{height:150px;width:auto;margin:0}.taster .cup .pic{height:150px;width:100%}.taster p{margin:0;font-weight:600;font-size:.9rem}.taster h3{font:400 1.35rem/1.1 var(--disp);margin:2px 0 8px}.taster ul{list-style:none;margin:0;padding:0;font-size:.95rem}.taster li{margin:.15rem 0}
 .gets{list-style:none;padding:0;margin:14px 0}.gets li{margin:0 0 .8rem}.gets strong{display:block}
-dialog [data-act=buy]{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 4px);z-index:2;box-shadow:0 0 0 8px var(--foam),0 24px 0 8px var(--foam),0 -14px 14px 6px var(--foam)}
 
 #liq.full,.big #liq{border-top-color:transparent}
 @media(max-width:340px){html:not(.big) .btns .seg button{font-size:.88rem;padding-left:4px;padding-right:4px}}
@@ -251,3 +250,32 @@ dialog,.paper,.taste{color-scheme:light}dialog .chk input{accent-color:#b8325a}
 .native body::before{display:none}
 @media(max-width:760px){.door.guest{padding-top:max(26px,calc(env(safe-area-inset-top) + 12px))}}
 .btns .fromcard{width:100%}.nothing .btns{display:grid;gap:12px;margin-top:20px}
+
+/* One drink: the room is the color of the drink, and the answer is one card that fits the screen. */
+body::before{background:var(--strip,var(--deep))!important}
+.lit{--card:#fffaf3}.lit #liq{background:var(--room);border:0;transition:height .4s cubic-bezier(.3,1,.4,1)}
+.lit .top{color:var(--ink)}.lit :is(.top,.one){--lemon:#2c0917;--soft:#4a1f30}.lit .one{color:var(--ink)}.lit .tell :is(.line,.meters){text-shadow:none}
+.lit .one .chip,.lit .tell .ans li{background:#2c091718;color:var(--ink)}.lit .one .chip{font-weight:600}.lit .one .chip[aria-pressed=true]{background:var(--ink);color:#fffaf3}
+.lit .one>.tell>.acts .go.alt{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.lit .one .row{background:var(--card);color:var(--ink)}.lit .one .row :is(small,.say2){color:#5b2a3a!important}
+.lit .card .lack{color:#14502a}.lit .one :focus-visible{outline-color:var(--ink)}
+.tab{background:var(--card);color:var(--ink);border-radius:22px;padding:14px 18px 16px;margin:0 0 22px;clear:both}.tab .order{padding:0;margin:0 0 8px;background:none;border-radius:0}.tab .order h2{font-size:.95rem;color:#6b3947}.tab .order .words{margin:.1rem 0 .3rem;font-size:1.45rem;line-height:1.14}.tab .order .words.long{font-size:1.22rem;line-height:1.2}.tab .order .away{margin:0;font-size:.95rem;line-height:1.35}
+.pick .tab .spec.main{padding:0;margin:0;background:none;border-radius:0;border-top:1px solid #2c091726}.tab .spec{padding:0!important;background:none!important}.tab .pours li{padding:0;min-height:36px;align-items:center;grid-template-columns:5.2em minmax(0,1fr)}.tab .pours.bare li{grid-template-columns:minmax(0,1fr)}.tab .pours span{font-size:1.06rem;line-height:1.15}.tab .swap{margin:-5px 0;padding:0;line-height:1.15;width:100%}
+.tab .howto,.tab .facts{margin:.5rem 0 0;font-size:.95rem;line-height:1.35;font-weight:400}.tab .facts{margin-top:.15rem;font-weight:600}.tab>.go{width:100%;margin-top:12px;background:var(--ink);color:#fff6ec;min-height:46px;padding:.4rem 1rem}
+.pick .origin{margin-bottom:.35rem;line-height:1.3;font-size:1rem}.pick .tell>.line{margin-bottom:.8rem;font-size:1.02rem;line-height:1.35}.tell>.tale{max-width:60ch;margin:0 0 .5rem}.tell>.src{margin:0 0 1.3rem}.lit .tell>.src{color:var(--ink)}
+@media(max-width:760px){html:not(.big) .pick .tell>.tab{clear:both}.pick .top,.pick{padding-top:0}
+[data-snug="1"] .pours li{min-height:31px}[data-snug="1"] .swap{margin:-7px 0}
+[data-snug="2"] .pours li{min-height:28px}[data-snug="2"] .swap{margin:-8px 0}[data-snug="2"] .order h2{display:none}[data-snug="2"] .order .words{font-size:1.2rem}[data-snug="2"] .order .words.long{font-size:1.08rem}[data-snug="2"] .tab{padding:10px 16px 12px}[data-snug="2"] .tab>.go{margin-top:8px}
+}
+.till{position:sticky;bottom:calc(-1*max(22px,env(safe-area-inset-bottom)));margin:12px -18px calc(-1*max(22px,env(safe-area-inset-bottom)));padding:10px 18px max(12px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid #2c091726;z-index:2;text-align:center}.till .go{width:100%;margin:0}
+@media(min-width:761px){.till{margin:12px -26px -26px;bottom:-26px;padding:12px 26px 16px}}
+/* On a phone the name of the drink starts at the top, and Start over sits above the glass. */
+@media(max-width:760px){[data-at=drink]:not(.home).lit .top{position:absolute;top:0;right:16px;left:auto;width:auto;display:block;padding-top:max(4px,env(safe-area-inset-top));z-index:1}[data-at=drink].lit .top .logo{display:none}
+[data-at=drink].lit .pick{padding-top:calc(max(4px,env(safe-area-inset-top)) + 8px)}[data-at=drink].lit .pick .cup{top:calc(max(4px,env(safe-area-inset-top)) + 40px);height:124px;width:104px}
+html:not(.big) [data-at=drink].lit .pick .tell::before{width:104px;height:160px}[data-at=drink].lit .pick h1{margin-bottom:.25rem}.tab .pours li{min-height:34px}.tab .swap{margin:-6px 0}
+[data-snug="3"] .pours li{min-height:28px}[data-snug="3"] .swap{margin:-8px 0}:is([data-snug="3"],[data-snug="4"]) .order :is(.away:not(.best),h2){display:none}:is([data-snug="3"],[data-snug="4"]) .order :is(.words,.words.long){font-size:1.06rem}:is([data-snug="3"],[data-snug="4"]) .tab{padding:8px 14px 10px}:is([data-snug="3"],[data-snug="4"]) .tab :is(.howto,.facts){font-size:.9rem;margin-top:.25rem}:is([data-snug="3"],[data-snug="4"]) .tab>.go{margin-top:6px;min-height:44px}:is([data-snug="3"],[data-snug="4"])>.line{margin-bottom:.5rem;font-size:.97rem;line-height:1.25}:is([data-snug="3"],[data-snug="4"])>.origin{font-size:.95rem;line-height:1.2}
+[data-snug="4"]>.line .also{display:none}[data-snug="4"] .pours{display:grid;grid-template-columns:1fr 1fr;column-gap:14px}[data-snug="4"] .pours li{display:flex;min-height:32px;gap:7px}[data-snug="4"] .pours b{flex:none;max-width:55%}[data-snug="4"] .pours :is(b,span){font-size:.93rem}
+.big .tab .pours li{grid-template-columns:minmax(0,1fr);min-height:0;padding:.3rem 0}.big [data-at=drink].lit .top{position:static}}
+@media(max-width:760px){html:not(.big) .pick :is([data-snug="3"],[data-snug="4"]) .nm-h{font-size:min(1.75rem,calc((100vw - 146px)/(var(--n)*.62)))}}
+@media(min-width:761px){.lit .pick h1{font-size:clamp(2.2rem,4.2vw,3.4rem);margin-bottom:.4rem}.lit .pick{padding-top:0}.lit .pick .cup{height:min(66vh,600px)}}
+.big .tab .order :is(.words,.words.long){font-size:min(1.15rem,7vw);overflow-wrap:anywhere}.tell>.tip{margin:0 0 1.1rem;color:var(--ink)}
