@@ -52,7 +52,7 @@ function oneTap(cs, ids, o = {}, rnd = Math.random) {
   }
   if (!from || o.last) return null; for (const f of NEXT[from]) { const r = oneTap(cs, ids, { ...o, from: f, last: true }, rnd); if (r) return { ...r, instead: from }; } return null;
 }
-const flagged = (c, ids) => (ids.length ? ids : ANY).some(id => FLAG[id].some(f => f[0] === c.k));
+const flagged = (c, ids, least = 0) => (ids.length ? ids : ANY).some(id => FLAG[id].some(f => f[0] === c.k && f[1] >= least));
 const isSure = c => fromOf(c) === 'sure' || Object.values(FLAG).some(f => f.some(x => x[0] === c.k));
 
 const canFrom = (c, from, place) => !from || c.menu ? canGet(c, place) : fromOf(c) === from && c.measured && !c.made && !c.year;
@@ -152,7 +152,7 @@ const nameless = c => !c.menu && !c.made && (fame(c) === 1 || QUIET.has(c.k));
 const ozIn = l => l.unit === 'oz' ? l.max || l.amount : l.unit === 'top' ? 3 : 0, listed = xs => xs.length < 3 ? xs.join(' and ') : `${xs.slice(0, -1).join(', ')} and ${xs[xs.length - 1]}`;
 const how = d => /hot/i.test(d.name + d.method) && /mug|irish/i.test(d.glass) ? ', hot' : /none/i.test(d.ice) ? /flute|wine|collins|pint|mug/i.test(d.glass) ? ', ' + serve(d) : ', up' : /collins|highball/i.test(d.glass) ? ', in a tall glass with ice' : /rocks|old fashioned|double/i.test(d.glass) ? ', on the rocks' : ', ' + serve(d);
 function describeOrder(d) {
-  const L = d.lines.filter(l => l.unit !== 'rinse' && l.unit !== 'rim' && !/^(hot )?water$/i.test(l.name)).map(l => ({ n: plain(l.name).replace(/ chunks$/, '').replace(/^old tom/, 'Old Tom').replace(/swedish punsch/, 'Swedish punsch').replace(/amer Picon/, 'Amer Picon').replace(/ syrup$/, l.name.match(/honey|maple|agave|ginger|cinnamon/i) ? '' : ' syrup'), oz: ozIn(l), l })), seen = new Set(), once = L.filter(x => !seen.has(x.n) && seen.add(x.n)), uniq = once.filter(x => !(x.n === 'orange bitters' && seen.has('bitters')));
+  const L = d.lines.filter(l => l.unit !== 'rinse' && l.unit !== 'rim' && !/^(hot )?water$|^saline$/i.test(l.name)).map(l => ({ n: plain(l.name).replace(/ chunks$/, '').replace(/^old tom/, 'Old Tom').replace(/swedish punsch/, 'Swedish punsch').replace(/amer Picon/, 'Amer Picon').replace(/ syrup$/, l.name.match(/honey|maple|agave|ginger|cinnamon/i) ? '' : ' syrup'), oz: ozIn(l), l })), seen = new Set(), once = L.filter(x => !seen.has(x.n) && seen.add(x.n)), uniq = once.filter(x => !(x.n === 'orange bitters' && seen.has('bitters')));
   const strong = uniq.filter(x => x.l.shelf === 'spirits' && x.oz >= .5).sort((p, q) => q.oz - p.oz), lead = strong.length ? strong.slice(0, 2) : [...(uniq.some(x => x.l.shelf !== 'bubbles') ? uniq.filter(x => x.l.shelf !== 'bubbles') : uniq)].sort((p, q) => q.oz - p.oz).slice(0, 1);
   const rest = uniq.filter(x => !lead.includes(x)), fizz = rest.find(x => x.l.shelf === 'bubbles' && (x.l.unit === 'top' || x.oz >= 2)), core = uniq.filter(x => x.oz >= .5);
   const small = x => x.l.shelf === 'bitters' ? x.n : x.oz && x.oz <= .5 && ['liqueurs', 'wine', 'spirits'].includes(x.l.shelf) || /^(sea )?salt$/.test(x.n) || x.l.unit === 'dash' && x.l.shelf !== 'bitters' ? 'a little ' + x.n : x.n;
@@ -288,6 +288,6 @@ function fromMenu(m, byKey) {
 }
 // Close enough to the other answers that asking for this meaning would not lose them.
 const fits = (c, a) => P.misses(c, { ...a, fines: [], groups: [] }).length <= 1;
-const api = { POUR, poursAny, pourSay, oneTap, isSure, flagged, shown, credit, canFrom, FROM, fromOf, rankFrom, where, rareIn, stale, fits, sense, pool, shows, PLACES, tier, fame, nameless, canGet, cost, rank, choose, backups, orderOf, lost, gives, kin, ask, help, parts, drinks, readMenu, lay, laid, an, fromMenu, alike, hits };
+const api = { plain, POUR, poursAny, pourSay, oneTap, isSure, flagged, shown, credit, canFrom, FROM, fromOf, rankFrom, where, rareIn, stale, fits, sense, pool, shows, PLACES, tier, fame, nameless, canGet, cost, rank, choose, backups, orderOf, lost, gives, kin, ask, help, parts, drinks, readMenu, lay, laid, an, fromMenu, alike, hits };
 if (typeof module !== 'undefined') module.exports = api; else root.ORDER = api;
 })(typeof window !== 'undefined' ? window : globalThis);

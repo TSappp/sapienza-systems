@@ -103,8 +103,8 @@ test('a menu picture becomes a list: every drink, its title and what is in it', 
   A.deepEqual([...O.readMenu('Melon Patch\nMocktail\n$8\nwatermelon, basil, mint\nHouse Mojito\n$12\nrum, mint, soda')].map(d => d.zero), [true, false]);
 });
 test('ticked bottles limit what is offered', () => {
-  const { K } = S, have = new Set(['gin']), aisles = new Set(['spirits']), pour = n => K.pours(get(n).d, have, aisles);
-  A.ok(pour('Gimlet')); for (const n of ['Negroni', 'Margarita', 'Moscow Mule']) A.ok(!pour(n), n); A.ok(!K.pours(get('Gimlet').d, have, new Set(['spirits', 'juices'])));
+  const { K } = S, need = n => get(n).d.lines.map(l => K.need(l)).filter(Boolean), pour = (n, have) => K.pours(get(n).d, new Set(have)), gimlet = need('Gimlet');
+  A.ok(pour('Gimlet', gimlet)); for (const x of gimlet) A.ok(!pour('Gimlet', gimlet.filter(y => y !== x)), `a Gimlet without ${x}`); for (const n of ['Negroni', 'Margarita', 'Moscow Mule']) A.ok(!pour(n, gimlet), n);
 });
 
 test('invented drinks do not feel like the same drink twice', () => {
