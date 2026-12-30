@@ -289,3 +289,7 @@ html:not(.big) [data-at=drink].lit .pick .tell::before{width:104px;height:160px}
 .till .once{margin:0 0 8px;font-weight:600}.f.paid{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}
 @media(max-width:350px){.snap .huge{padding-inline:12px;font-size:1.2rem;white-space:normal}.from .three button{padding-inline:4px;font-size:.92rem}.pair .free{margin-left:.2em}.pair .go{padding-inline:6px;font-size:.95rem}}
 .none+.need{margin-top:14px;justify-self:start}#about .chip.quiet{color:var(--ink,#2a0818);box-shadow:inset 0 0 0 1.5px currentColor}
+.taster.next h3{margin-bottom:0}
+.huge .free{font:600 1rem/1 Instrument,system-ui,sans-serif;opacity:.85;-webkit-text-stroke:0;text-shadow:none;vertical-align:middle}
+html{touch-action:manipulation}
+.pick .keep{margin:-8px 0 14px;background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
