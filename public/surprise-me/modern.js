@@ -37,7 +37,6 @@ Artichoke Hold|Rocks|x|t|Mint sprig|op:https://punchdrink.com/recipes/artichoke-
 Arsenic and Old Lace|Coupe|n|t|Lemon twist|op:https://punchdrink.com/recipes/arsenic-and-old-lace/|2 oz Gin; 0.75 oz Dry Vermouth; 0.25 oz Crème de Violette; 2 dashes Orange Bitters|Printed by Crosby Gaige, New York
 Assunta|Collins|x|s|Lime wedge|op:https://imbibemagazine.com/recipe/assunta-an-italian-mule/|2 oz Mezcal; 1 oz Lime Juice; 0.5 oz Amaretto; top Ginger Beer|Simon Sebbah
 Autumn Leaves|Rocks|c|t|Orange peel|op:https://jeffreymorgenthaler.com/autumn-leaves/|0.75 oz Rye; 0.75 oz Apple Brandy; 0.75 oz Sweet Vermouth; 0.25 oz Strega|Jeffrey Morgenthaler, Portland, Oregon
-B-52|Coupe|n|b||op:https://github.com/bar-assistant/data/tree/HEAD/data/cocktails/b-52|0.5 oz Coffee Liqueur; 0.5 oz Irish Cream; 0.5 oz Grand Marnier|Peter Fich, Banff Springs Hotel, Canada
 Bay Ridge|Nick & Nora|n|t||op:https://www.liquor.com/bay-ridge-cocktail-recipe-8399143|2 oz Rye; 0.5 oz Dry Vermouth; 0.5 oz Benedictine; 0.25 oz Brandy; 2 dashes Angostura Bitters; 2 dashes Orange Bitters|
 Bitter Giuseppe|Rocks|r|t|Lemon peel|op:https://imbibemagazine.com/recipe/bitter-giuseppe-cocktail/|2 oz Cynar; 1 oz Sweet Vermouth; 0.25 oz Lemon Juice; 6 dashes Orange Bitters|Stephen Cole, The Violet Hour, Chicago
 Bitter Mai Tai|Rocks|x|s|Mint bouquet|op:https://punchdrink.com/recipes/bitter-mai-tai-2/|1.5 oz Campari; 0.75 oz Jamaican Rum; 0.5 oz Cointreau; 0.75 oz Orgeat; 1 oz Lime Juice|Jeremy Oertel, Dram, Brooklyn
