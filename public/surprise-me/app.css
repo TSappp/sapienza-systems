@@ -279,3 +279,6 @@ html:not(.big) [data-at=drink].lit .pick .tell::before{width:104px;height:160px}
 @media(max-width:760px){html:not(.big) .pick :is([data-snug="3"],[data-snug="4"]) .nm-h{font-size:min(1.75rem,calc((100vw - 146px)/(var(--n)*.62)))}}
 @media(min-width:761px){.lit .pick h1{font-size:clamp(2.2rem,4.2vw,3.4rem);margin-bottom:.4rem}.lit .pick{padding-top:0}.lit .pick .cup{height:min(66vh,600px)}}
 .big .tab .order :is(.words,.words.long){font-size:min(1.15rem,7vw);overflow-wrap:anywhere}.tell>.tip{margin:0 0 1.1rem;color:var(--ink)}
+
+.free{display:inline-block;margin-left:.35em;font-size:.8em;font-weight:600;opacity:.8;white-space:nowrap}.till .note:empty{display:none}.till .note{margin:0 0 8px}.door.bar [data-act=offer]{justify-self:start;grid-column:1/-1;color:inherit}
+.gone .txt{min-height:32px;padding:.1rem 0}.gets li{margin:0 0 .55rem;line-height:1.35}
