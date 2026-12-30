@@ -73,6 +73,7 @@ Maple Syrup|Demerara Syrup, Honey Syrup
 Orgeat|Amaretto, Honey Syrup, Simple Syrup
 Grenadine|Raspberry Syrup, Crème de Cassis, Raspberry Liqueur
 Raspberry Syrup|Grenadine, Raspberry Liqueur, Strawberry Purée
+Groseille Syrup|Raspberry Syrup, Grenadine, Crème de Cassis
 Strawberry Purée|Raspberry Syrup, Peach Purée, Grenadine
 Passion Fruit Syrup|Passion Fruit Purée, Mango Purée, Pineapple Syrup
 Passion Fruit Purée|Passion Fruit Syrup, Mango Purée

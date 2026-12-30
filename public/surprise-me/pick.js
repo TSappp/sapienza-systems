@@ -100,7 +100,7 @@ const Q = {
   style: () => ({ id: 'style', tab: 'Style', ask: 'What style?', guest: 'What sounds good?', field: 'styles', opts: STYLES.map(s => opt(...s)), any: 'Anything' }),
   palate: a => ({ id: 'palate', tab: 'Dryness', ask: WORD(a).ask, guest: WORD(a).ask, field: 'palate', opts: PALATE.map(([k]) => opt(k, ...WORD(a)[k])), any: 'You decide' }),
   flavor: () => ({ id: 'flavor', tab: 'Flavor', ask: 'Which flavors?', guest: 'Which flavor sounds best?', field: 'groups', opts: F.GROUPS.map(g => opt(...g)), any: 'Any flavor' }),
-  fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].filter(f => !f[4]).map(f => opt(f[0], f[1]))), any: 'Any of them' }),
+  fine: a => ({ id: 'fine', tab: 'Closer', ask: 'Closer in: which ones?', guest: 'More of which?', field: 'fines', opts: (a.groups.length ? a.groups : F.GROUPS.map(g => g[0])).flatMap(g => F.FINE[g].filter(f => !f[4]).map(f => ({ ...opt(f[0], f[1]), ...(a.groups.length > 1 ? { side: g } : {}) }))), any: 'Any of them' }),
   pair: (a, lib) => ({ id: 'pair', tab: 'With', ask: 'What goes alongside it?', guest: 'And what goes with it?', field: 'pair', opts: partners(a, lib).map(k => opt(k, NOTE[k][1])), any: 'Whatever works' }),
   spirit: () => ({ id: 'spirit', tab: 'Spirit', ask: 'Which spirit?', guest: 'Which spirit?', field: 'spirits', opts: K.SPIRITS.filter(s => s[0] !== 'other').map(s => ({ ...opt(s[0], s[1], s[3].replace(/^./, m => m.toUpperCase())), side: s[2] })), any: 'You pick the bottle' }),
   side: () => ({ id: 'side', tab: 'Spirit', guest: 'Which side of the bar?', field: 'spirits', opts: SIDES.map(s => ({ ...opt(...s), put: inSide(s[0]) })), any: 'You pick the bottle' }),
@@ -109,7 +109,7 @@ const Q = {
 };
 const FLOW = { quick: ['style', 'palate', 'flavor', 'side'], deep: ['style', 'palate', 'flavor', 'fine', 'pair', 'spirit', 'strength', 'avoid'], barquick: ['style', 'palate', 'flavor', 'spirit'], bardeep: ['style', 'palate', 'flavor', 'fine', 'pair', 'spirit', 'strength', 'avoid'] };
 // No alcohol and Lower alcohol already say how strong, so that question is not asked.
-const flow = (mode, first, a) => (first === 'spirit' ? ['spirit', ...FLOW[mode].filter(x => x !== 'spirit' && x !== 'side')] : FLOW[mode]).filter(x => x !== 'strength' || !a || !['zero', 'other'].some(s => a.spirits.includes(s)));
+const flow = (mode, first, a) => (first === 'spirit' ? ['spirit', ...FLOW[mode].filter(x => x !== 'spirit' && x !== 'side')] : FLOW[mode]).filter(x => x !== 'strength' || !a || !['zero', 'other'].some(s => a.spirits.includes(s))).filter(x => x !== 'fine' || !a || a.groups.length || a.fines.length); // "Closer in" needs a flavor to be closer to
 const single = f => f === 'palate' || f === 'strength';
 const put = (a, q, o) => settled({ ...a, [q.field]: single(q.field) ? o.id : o.put || [o.id], ...(q.field === 'groups' ? { fines: [], pair: [] } : {}), ...(q.field === 'fines' ? { pair: [] } : {}) });
 const count = (cs, a) => fits(cs, a).length;

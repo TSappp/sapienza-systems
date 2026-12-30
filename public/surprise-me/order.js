@@ -86,9 +86,11 @@ function taste(c, log, get) {
 }
 // Inside "it fits": the driest of the dry and the most bitter of the bitter come first. Strength never stands in for bitterness.
 const keen = (c, a) => (a.palate === 'dry' ? Math.max(0, c.x.sweet - 1) * .28 + (c.d.lines.some(l => l.shelf === 'syrups' || /^sugar$/i.test(l.name)) ? 1 : 0) : 0) + (a.groups.length === 1 && a.groups[0] === 'bitter' ? Math.max(0, 6 - c.x.bitter) * .4 : 0);
+// What it takes to order it: a bottle few bars have, or a recipe so long that the phone has to do the talking. It weighs most in the first few drinks, when somebody finds out if the app works at their bar.
+const effort = c => (c.menu ? 0 : (rareIn(c.d).length ? 1.8 : 0) + (shown(c) ? 1.6 : 0) + Math.max(0, c.d.lines.filter(l => TWO.test(l.name) && !ONE.test(l.name)).length - 1) * .5);
 function rank(cs, a, o = {}) {
   const { place = 'good', log = [], get = () => null, skip = [], from = '' } = o, open = !!from; a = P.settled(a);
-  return cs.filter(c => P.allowed(c, a)).filter(c => canFrom(c, from, place) && !skip.includes(c.k)).map(c => [cost(c, a, open ? 'free' : place), c]).filter(r => r[0] < Infinity).map(([n, c]) => ({ c, miss: n, n: n + keen(c, a) + FAINT[shows(c, a)] + uninvited(c, a) + taste(c, log, get) + (c.menu ? 0 : (open ? needs(c, place) + stale(c) + (from === 'sure' ? (3 - fame(c)) * .35 : 0) : (3 - fame(c)) * .35) + Math.max(0, c.d.lines.length - 5) * .15) })).sort((p, q) => p.n - q.n || p.c.k.localeCompare(q.c.k));
+  return cs.filter(c => P.allowed(c, a)).filter(c => canFrom(c, from, place) && !skip.includes(c.k)).map(c => [cost(c, a, open ? 'free' : place), c]).filter(r => r[0] < Infinity).map(([n, c]) => ({ c, miss: n, n: n + keen(c, a) + FAINT[shows(c, a)] + uninvited(c, a) + taste(c, log, get) + (c.menu ? 0 : (open ? needs(c, place) + (o.easy && from !== 'sure' && place !== 'craft' ? effort(c) * o.easy : 0) + stale(c) + (from === 'sure' ? (3 - fame(c)) * .35 : 0) : (3 - fame(c)) * .35) + Math.max(0, c.d.lines.length - 5) * .15) })).sort((p, q) => p.n - q.n || p.c.k.localeCompare(q.c.k));
 }
 // The group they chose, and when nothing in it has the flavor or the bottle they named, the next group that does. It comes back with the reason, so the screen can say so.
 const NEXT = { new: ['win', 'sure'], win: ['new', 'sure'], sure: ['new', 'win'] };
@@ -191,6 +193,11 @@ const title = s => /[a-z]/.test(s) && /[A-Z]/.test(s) ? s : s.toLowerCase().repl
 const tidy = s => title(s.replace(/["“”*®™]/g, '').replace(/\s*[»«©¢].*$/, '').replace(/(?<=[a-zà-ÿ]{3}!?)\s[a-z]{1,2}\+?$/, '').replace(/([a-z]{3}) \d$/i, '$1').replace(/(?:[\s,]+(?:v|g|d|n|gf|gfo|df|vg|vo|sh|h|a)\b(?:,\s*|\s*$))+$/i, m => /,/.test(m) || /\s(v|g|n|gf|vg)\s*$/i.test(m) ? '' : m).replace(/[\s,:;.|/–—-]+$/, '').trim());
 const caseOf = s => { const w = s.match(/[A-Za-zÀ-ÿ]{2,}/g) || []; if (!w.length) return ''; if (w.every(x => x === x.toUpperCase())) return 'caps'; const big = w.filter(x => x.length > 3), up = (big.length ? big : w).filter(x => /^[A-ZÀ-Þ]/.test(x)).length; return up / (big.length || w.length) > .7 ? 'title' : /^[a-zà-ÿ]/.test(s) ? 'lower' : 'mixed'; };
 const list = s => hits(s) >= 2 && (seps(s) > 0 || /\s(and|&|with)\s/i.test(s)), DASH = /[,|/&+•·;]\s*$|\b(and|with|&|of|the|de)$/i;
+// Some menus print how a drink is made or how it tastes under what is in it: “Spirit forward, stirred, served up, orange peel garnish”. Two such words make a line of its own, never ingredients.
+const HOW = /\b(spirit[- ]?for\w+|stirred|shaken|muddled|ser\w+ed (?:up|long|tall|over|on|in|with|neat|hot)|straight up|on the rocks|over ice|garnish\w*|fla\w{1,2}ou?r(?:ed|ful)?|refreshing|delicate|light|dark|bitter|sweet|sour|dry|smooth|crisp|boozy|bold|rich|creamy|smoky|tart|fruity|citrusy|herbal|floral|balanced)\b/i;
+const told = s => { const p = s.split(/\s*[,.•·|]\s*/).filter(Boolean), sure = p.filter(x => /spirit[- ]?for|stirred|shaken|muddled|ser\w+ed|straight up|on the rocks|over ice|garnish|fla\w{1,2}ou?r|refreshing|delicate/i.test(x)).length, soft = p.filter(x => HOW.test(x) && words(x) < 6).length; return sure > 1 && soft >= p.length * .6; };
+// Printed amounts are not part of an ingredient’s name, and a photo often turns “2oz” into “20z” or “202”.
+const unpour = x => x.replace(/^\W*(?:[\dIlzZ¼½¾⅓⅔⅛⅜⅝⅞\/.,%s"“”'’\s]{1,8}\s?(?:[o0]z|ounces?|m[lL]|c[lL])\b\.?|["“”'’%¼½¾]*[\d\/]{0,2}[1-9¼½¾]02(?=\s[a-z])|[\d¼½¾⅓⅔\/.\s–-]{1,6}\s?(?:dash(?:es)?|drops?|barspoons?|bsp|tsp|tbsp|parts?|splash(?:es)?)\b)\s*(?:of\s+)?/i, '').replace(/\s*\(?\b\d[\d.,\/]*\s?(?:oz|ml|cl)\)?$/i, '').trim() || x;
 // Lines in, drinks out. Menus print a drink's name and then what is in it, but no two set it the same way. So every line is weighed as a name, an ingredient
 // line or neither, the likeliest reading of the whole page wins, and then the page is read again knowing how this menu sets its names.
 function readMenu(text, known = () => null) {
@@ -213,7 +220,7 @@ function readMenu(text, known = () => null) {
     rows.splice(i, n, { ...g[0], t, h: Math.max(...g.map(r => r.h || 0)) || g[0].h, price: g[n - 1].price }); break; }
   const hs = rows.map(r => r.h).filter(Boolean).sort((p, q) => p - q), H = hs[hs.length >> 1];
   for (const [i, r] of rows.entries()) { const s = r.t, back = rows[i - 1], n = words(s), k = hits(s), c = seps(s), big = H && r.h ? r.h / H : 1; r.c = caseOf(s); r.end = /[,|/&+•·;]\s*$|\b(and|with|&)$/i.test(s); r.go = r.lead || /^([,|/&+•·;]|and\b|with\b)/i.test(s) || r.c === 'lower'; r.head = SKIP.test(s) || ZERO.test(s) && n < 5 && !list(s) && !KIND.test(s.replace(ZERO, '')); r.fix = known(tidy(s)) ? 1 : 0;
-    const talk = n > 6 && /\b(we|we’re|our|you|your|is|are|from|join|available|served|every|enjoy|please|browse|explore|plan|selection|variety|impressive|delicious)\b/i.test(s) ? 1 : 0, eat = food(s);
+    const tells = told(s), talk = tells ? 1 : n > 6 && /\b(we|we’re|our|you|your|is|are|from|join|available|served|every|enjoy|please|browse|explore|plan|selection|variety|impressive|delicious)\b/i.test(s) ? 1 : 0, eat = food(s);
     r.N = (r.price && !c ? 1.5 : 0) + (r.c === 'caps' ? 1 : r.c === 'title' ? .7 : r.c === 'lower' ? -1.6 : 0) - 1.2 * c + (n <= 4 ? .8 : n > 10 ? -4 : n > 7 ? -2 : 0) + (big > 1.12 ? 1 : big < .88 ? -1 : 0) + (r.gap ? 1 : -.5) + 3 * r.fix - .5 * Math.min(k, 3) + (KIND.test(s) ? 1.5 : 0) - (r.end ? 3 : 0) - (/^[&,/]|^and\b/i.test(s) ? 3 : 0) - (/\.$/.test(s) ? 1 : 0) - eat - talk * 2 - (VINO.test(s) ? 2 : 0) - (!r.gap && back && !back.price && n < 3 && n <= k + (/^[A-Z]/.test(s) && n > 1 ? 1 : 0) && seps(back.t) ? 1.5 : 0);
     r.I = 1.2 * Math.min(c, 3) + .8 * Math.min(k, 3) + (r.c === 'lower' ? 1 : 0) - (r.price && !c ? 1.5 : 0) - (big > 1.12 ? 1 : 0) - (!k && !c ? 1.2 : 0) - 1.2 * eat - talk * 2 - 2 * r.fix + (!r.gap && back && n < 3 && k && seps(back.t) ? 1 : 0);
     r.X = .4 + (r.head ? !r.gap && back && seps(back.t) && r.c === caseOf(back.t) ? .5 : 6 : 0) + (talk ? 2 : 0) + Math.min(2, eat) + (/^(add|make it|sub|served|download|available)\b/i.test(s) ? 3 : 0); if (rows[i + 1] && !rows[i + 1].gap && rows[i + 1].lead) { r.I += 2; r.N -= 2; } if (r.is) r[r.is] += 20; }
@@ -233,11 +240,11 @@ function readMenu(text, known = () => null) {
   rows.forEach((r, i) => { const before = rows[i - 1], s = r.t;
     if (r.as === 'X') { if (cur && before && before.as === 'N' && !r.gap && ZERO.test(s) && words(s) < 3 && !cur.ing.length) { cur.name += ' ' + s; r.as = 'N'; return; } if (words(s) < 7) zero = ZERO.test(s); cur = null; return; }
     if (r.as === 'N') { cur = { name: s, ing: [], zero, price: r.price, food: food(s) }; out.push(cur); if (!r.price && !r.fix && (rows[i + 1] || {}).as !== 'I' && !NAMED.test(s)) zero = false; return; }
-    if (cur) cur.ing.push(r.lead ? '/ ' + s : s); });
+    if (cur && (!cur.ing.length || !told(s))) cur.ing.push(r.lead ? '/ ' + s : s); });
   const seen = new Set(), done = []; let over = false; for (const d of out) {
     d.name = tidy(d.name); const k = E.strip(d.name), hit = known(d.name); if (!k || seen.has(k) || d.name.length < 3 || d.name.length > 60 || SKIP.test(d.name) || /^(as|well|and|with|all|make|choice)\b/i.test(d.name) && !hit || /^\(|^(pitcher|dry|wet|dirty)\b/i.test(d.name) || !hit && VINO.test(d.name) && !KIND.test(d.name)) continue;
     const text = d.ing.some(x => seps(x)) ? d.ing.join(' ') : d.ing.join(', '), body = text.replace(/[,\s]*\bmake it an? .*$/i, '').replace(/\.\s+(served|our|an?|the|garnish\w*|finished|topped|shaken|stirred|made|think|inspired|this|perfect)\b.*$/i, '').replace(/\(([^)]*)\)/g, ', $1,').replace(/half (and|&) half/gi, 'half-half').replace(seps(text) ? /$^/ : /(?<!\b(?:st|dr|mr|mrs|no|jr))\.\s+/gi, ', ');
-    const all = [...new Set(body.split(/\s*(?:[,|·•+;]|(?<!\d)\/|\/(?!\d)|\s[–—-]\s)\s*|\s+(?:and|with)\s+|\s&\s/i).map(x => unprice(x.replace(/^(?:and|with|&)\s+/i, ''))[0].replace(/[.*:®™]+$/, '').trim()).filter(x => /[a-zà-ÿ]{2}/i.test(x)))];
+    const all = [...new Set(body.split(/\s*(?:[,|·•+;]|(?<!\d)\/|\/(?!\d)|\s[–—-]\s)\s*|\s+(?:and|with)\s+|\s&\s/i).map(x => unprice(x.replace(/^(?:and|with|&)\s+/i, ''))[0].replace(/[.*:®™]+$/, '').trim()).map(unpour).filter(x => /[a-zà-ÿ]{2}/i.test(x)))];
     const bare = all.map(x => x.replace(/^(fresh|house(made)?|our)\s+/i, '')), items = bare.filter(x => words(x) <= 9 && hits(x)), wet = items.some(x => BOOZE.test(x) && !ZERO.test(x)), eats = d.food + all.reduce((n, x) => n + food(x), 0);
     if (wet && d.zero) over = true; else if (!d.zero) over = false; // a drink with alcohol in it means the alcohol-free part of the menu has ended
     const ok = hit ? !eats || items.length > 1 : items.length ? wet ? eats < 2 && !(eats && items.length < 3) : !eats && items.length > 1 && items.some(x => SOFT.test(x)) : !all.length && d.price && KIND.test(d.name) && !d.food;
@@ -247,9 +254,15 @@ function readMenu(text, known = () => null) {
   return done;
 }
 // Puts lines found on a photo into reading order: {t,x,y,w,h}, y down. A menu in columns is read one column at a time, with a gap where the page has one.
+// A photo is rarely straight. The box around a slanted line is too tall and overlaps its neighbours, so the page is turned level first, by the slant most of its words share.
+// {a,l,d} is a line's own slant, length and height. Boxes without them are left alone.
+function level(boxes) {
+  const s = boxes.filter(o => o.l && Math.abs(o.a) < .8).sort((p, q) => p.a - q.a), half = s.reduce((n, o) => n + o.l, 0) / 2; let sum = 0; const mid = s.find(o => (sum += o.l) >= half); if (!mid || Math.abs(mid.a) < .004) return boxes;
+  const X = Math.cos(mid.a), Y = Math.sin(mid.a); return boxes.map(o => { if (!o.l) return o; const x = o.x + o.w / 2, y = o.y + o.h / 2; return { ...o, x: x * X + y * Y - o.l / 2, y: y * X - x * Y - o.d / 2, w: o.l, h: o.d }; });
+}
 const lay = boxes => laid(boxes).map(r => r.t).join('\n');
 function laid(boxes) {
-  const b = boxes.filter(o => o.t && o.t.trim()), out = []; if (!b.length) return []; const mid = l => l.map(o => o.h).sort((p, q) => p - q)[l.length >> 1], H = mid(b);
+  const b = level(boxes.filter(o => o.t && o.t.trim())), out = []; if (!b.length) return []; const mid = l => l.map(o => o.h).sort((p, q) => p - q)[l.length >> 1], H = mid(b);
   const split = l => { // the widest clean gutter, else rows
     const s = l.filter(o => !/^[$€£]?\d+(\.\d+)?$/.test(o.t.trim())).sort((p, q) => p.x - q.x); if (s.length < 6) return [l]; let end = s[0].x + s[0].w, cut = 0, wide = H * .8;
     for (let i = 1; i < s.length; i++) { const g = s[i].x - end; if (g > wide && i > 2 && s.length - i > 2) { wide = g; cut = s[i].x; } end = Math.max(end, s[i].x + s[i].w); }
