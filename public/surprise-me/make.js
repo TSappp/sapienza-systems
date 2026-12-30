@@ -220,7 +220,7 @@ function settle(o, a, rules, lib) {
   let best = null; for (const set of sets) {
     const lines = L.map((l, i) => set[i][0] === 'spoon' ? { ...l, amount: 1, unit: 'barspoon' } : { ...l, amount: set[i][0] }).filter(l => l.amount !== 0), t = { ...d, lines }, c = { d: t, x: F.score(t), spirits: [s], measured: true };
     const oz = f => lines.reduce((n, l) => n + (l.unit === 'oz' && f(l) ? l.amount : 0), 0), sugar = oz(l => l.shelf === 'syrups') + oz(l => l.shelf === 'liqueurs') / 2, tart = oz(l => l.shelf === 'juices' && /lemon|lime/i.test(l.name)); // more syrup than citrus is cloying, whatever the score says
-    const even = (c.x.isSour ? Math.abs(c.x.sweet - c.x.sour + .4) * .25 : 0) + (tart && a.palate !== 'sweet' ? Math.max(0, sugar - tart * 1.15) * 3 : 0), cost = rules.off(c) * 2.5 + even + set.reduce((n, q) => n + (q[1] ? .1 : 0), 0); if (!best || cost < best.cost) best = { ...c, cost };
+    const even = (c.x.isSour ? Math.abs(c.x.sweet - c.x.sour + .4) * .25 : 0) + (tart && a.palate !== 'sweet' ? Math.max(0, sugar - tart) * 3 : 0) + (!tart && kind === 'creamy' && a.palate === 'mid' ? Math.max(0, sugar - .5) * 3 : 0), cost = rules.off(c) * 2.5 + even + set.reduce((n, q) => n + (q[1] ? .1 : 0), 0); if (!best || cost < best.cost) best = { ...c, cost };
   }
   if (!rules.ok(best)) return null; return { ...best, v: o.v - best.cost, B, s, parts: p, acidName: acid && acid.name };
 }
