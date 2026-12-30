@@ -67,12 +67,16 @@ readCard();
 const invent = (n, a = S.a) => { const r = P.invent(POOL, a, { stock, lib: LIB, seed: S.seed++, n, skip: [...S.made, ...pref.saved].map(c => c.key), names: [...S.made, ...pref.saved].map(c => c.d.name), mine: pref.only && !!have.size, past: S.made }); S.made.push(...r); return r; };
 
 // The room is a glass: each answer raises the liquid, tinted by the drinks still in the running.
-// One drink on the screen paints the room in its own color, cleaned up: people like clear, lively colors and dislike brown and olive, which is what
+// One drink on the screen paints the room in its own clean color: people like clear, lively colors and dislike brown and olive, which is what
 // whiskey and lime turn into on a dark ground. Every one of these is light enough for dark print. No color in the glass means ice blue.
 let room = null; const hex = (h, s, l) => { const f = n => { const k = (n + h / 30) % 12, a = s * Math.min(l, 100 - l) / 100; return Math.round((l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1))) * 2.55).toString(16).padStart(2, '0'); }; return '#' + f(0) + f(8) + f(4); };
+// Most drinks are some shade of gold in the glass, so those take the color of what they taste of. That also lets the glass stand out from the room.
+const FLAVOR = { berry: [338, 88, 83], pomegranate: [345, 88, 80], floral: [266, 76, 86], mint: [146, 52, 76], herb: [128, 46, 76], cucumber: [138, 52, 80], hot: [8, 95, 76], stone: [20, 97, 78], tropical: [44, 98, 66], citrus: [14, 96, 77], orchard: [74, 66, 72], ginger: [48, 95, 68], coffee: [29, 80, 73], chocolate: [29, 80, 73], smoke: [206, 52, 81], tea: [36, 92, 72] };
 function roomOf(c) {
-  const m = D.mixOf(D.asBuilt(c.d).pours.filter(q => E.volOf(q) > 0)), [r, g, b] = (m ? m[0] : [200, 120, 60]).map(q => q / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), w = hi - lo || 1, h = 60 * (hi === r ? ((g - b) / w + 6) % 6 : hi === g ? (b - r) / w + 2 : (r - g) / w + 4);
-  if (w < .1) return hi < .4 ? [27, 78, 74] : [190, 62, 78]; if (hi < .45 && h >= 5 && h < 40) return [29, 80, 73]; if (h < 16 || h >= 330) return [h < 16 ? h : h - 360, 96, 75].map((x, i) => i ? x : (x + 360) % 360); if (h < 34) return [hi < .4 ? 27 : 31, hi < .4 ? 78 : 97, hi < .4 ? 74 : 68]; if (h < 47) return [42, 97, 65]; if (h < 57) return [52, 94, 67]; if (h < 160) return [Math.max(74, Math.min(130, h + 14)), 66, 73]; return [h, 82, 83];
+  const m = D.mixOf(D.asBuilt(c.d).pours.filter(q => E.volOf(q) > 0)), [r, g, b] = (m ? m[0] : [200, 120, 60]).map(q => q / 255), hi = Math.max(r, g, b), lo = Math.min(r, g, b), w = hi - lo || 1, h = 60 * (hi === r ? ((g - b) / w + 6) % 6 : hi === g ? (b - r) / w + 2 : (r - g) / w + 4), sat = w / (hi || 1);
+  if (hi < .45) return [29, 80, 73]; if (sat > .35 && (h < 12 || h >= 330)) return [h < 12 ? h : h, 96, 76]; if (sat > .35 && h >= 75) return [h, h < 170 ? 62 : 82, h < 170 ? 74 : 83];
+  const l = c.x.level || {}, n = c.x.notes.filter(n => FLAVOR[n] && l[n] !== 1).sort((p, q) => (l[q] || 2) - (l[p] || 2))[0], lime = c.d.lines.some(x => /^lime juice/i.test(x.name) && x.amount >= .5); if (n && !(n === 'citrus' && lime && !/grapefruit|orange/i.test(c.d.lines.map(x => x.name).join()))) return FLAVOR[n];
+  return lime ? [84, 66, 73] : sat < .1 ? [190, 62, 78] : h < 34 ? [31, 97, 68] : h < 50 ? [42, 97, 65] : [52, 94, 67];
 }
 // The phone's own strip behind the clock takes the color of the screen under it.
 let floor = 0; const strip = () => { const c = S.at === 'showit' ? '#fff6ec' : room ? hex(...room) : S.at === 'home' ? '#f6d743' : '#27071a'; document.documentElement.style.setProperty('--strip', c); clearTimeout(floor); floor = setTimeout(() => { document.documentElement.style.background = room ? c : ''; }, room ? 450 : 0); const m = $('meta[name=theme-color]'); if (m) m.content = c; if (NATIVE && NATIVE.tint) NATIVE.tint(c, c !== '#27071a'); };
