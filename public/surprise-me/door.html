@@ -12,9 +12,10 @@
 <meta name="theme-color" content="#f6d743">
 <link rel="icon" href="/surprise-me/icon/192.png">
 <link rel="apple-touch-icon" href="/surprise-me/icon/180.png">
-<style>
+<style id="door">
 @font-face{font-family:Caprasimo;src:url(/surprise-me/f/caprasimo.woff2) format("woff2");font-display:swap}
 @font-face{font-family:Instrument;src:url(/surprise-me/f/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+html.wait body{visibility:hidden}
 *{box-sizing:border-box;min-width:0}
 html{background:#f6d743;-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100dvh;color:#2c0917;font:400 1.0625rem/1.45 Instrument,system-ui,sans-serif}
@@ -35,6 +36,7 @@ a{color:inherit;text-underline-offset:.2em}
 img{display:block;width:min(100%,300px);height:auto;margin:auto;border-radius:34px;border:7px solid #2c0917}
 @media(min-width:760px){main{grid-template-columns:1.25fr 1fr}}
 </style>
+<script>if (/^#d\/[\w-]+$/.test(location.hash)) document.documentElement.className = 'wait';</script>
 </head>
 <body>
 <main>
@@ -54,8 +56,20 @@ img{display:block;width:min(100%,300px);height:auto;margin:auto;border-radius:34
 <img src="/surprise-me/door.webp" width="600" height="973" alt="A pick in the app: a Paloma, its ingredients and amounts, and the words to order it">
 </main>
 <script>
-const $ = id => document.getElementById(id), sent = location.hash.match(/^#d\/([\w-]+)/);
-if (sent) { $('h').textContent = 'Someone sent you a drink'; $('lead').textContent = 'Type the password to see what’s in it and how to order it.'; }
+const STORE = ''; // the App Store address, once the app is there
+const $ = id => document.getElementById(id), sent = location.hash.match(/^#d\/([\w-]+)$/), root = document.documentElement;
+addEventListener('hashchange', () => location.reload());
+// A drink somebody shared opens without the password. Everything else needs it.
+const shared = async slug => {
+  const r = await fetch('/api/surprise-me/drink?d=' + encodeURIComponent(slug)); if (!r.ok) throw r.status;
+  const { name, tint, html } = await r.json(), css = Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/surprise-me/app.css' });
+  await new Promise((ok, no) => { css.onload = ok; css.onerror = no; document.head.append(css); }); $('door').disabled = true;
+  document.title = name + ', from Surprise me'; document.body.dataset.at = 'card'; document.body.classList.add('lit'); document.body.style.setProperty('--room', tint);
+  document.querySelector('meta[name=theme-color]').content = tint;
+  document.body.innerHTML = `<div id="liq" class="full" style="height:100%" aria-hidden="true"></div><main id="view"><header class="top"><span></span><a class="logo" href="/surprise-me/index.html">Surprise me</a><span></span></header><p class="from">Someone sent you this drink.</p><article class="one card">${html}</article><p class="small end">For adults 21 and over. <a href="/surprise-me/privacy.html">Help and privacy</a></p><div class="foot duo shared"><a class="go" href="${STORE || '/surprise-me/index.html'}">${STORE ? 'Get the iPhone app' : 'Find my own drink'}</a></div></main>`;
+  document.head.insertAdjacentHTML('beforeend', '<style>.from{max-width:1120px;margin:4px auto 10px;font-weight:600}.end{margin:18px 0}.shared .go{display:grid;place-items:center;text-decoration:none}.shared{display:flex}.shared .nav{display:none}</style>');
+};
+if (sent) { $('h').textContent = 'Someone sent you a drink'; $('lead').textContent = 'Type the password to see what’s in it and how to order it.'; shared(sent[1]).catch(() => {}).finally(() => { root.className = ''; }); }
 $('f').addEventListener('submit', async e => {
   e.preventDefault(); $('b').disabled = true; $('say').textContent = '';
   let r; try { r = await fetch('/api/surprise-me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('p').value }) }); } catch {}

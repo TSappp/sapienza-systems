@@ -17,9 +17,9 @@ const checkFor = (token) => createHash("sha256").update(token).digest("hex");
 /** @param {string | undefined} token */
 export const fits = (token) => !!token && timingSafeEqual(Buffer.from(checkFor(token), "hex"), Buffer.from(CHECK, "hex"));
 
-// The App Store listing links to the help and privacy page, and the door page needs its letters and pictures.
+// The App Store listing links to the help and privacy page. The door page and a shared drink need their letters and pictures.
 /** @param {string} path */
-export const isOpen = (path) => /^\/surprise-me\/(privacy\.html|door\.html|door\.webp|app\.css|app\.webmanifest|sw\.js|(f|icon)\/[\w.-]+)$/.test(path);
+export const isOpen = (path) => /^\/surprise-me\/(privacy\.html|door\.html|door\.webp|app\.css|app\.webmanifest|sw\.js|(a|f|icon)\/[\w.-]+)$/.test(path);
 /** @param {string} path */
 export const isPage = (path) => /^\/surprise-me\/?(index\.html)?$/.test(path);
 
