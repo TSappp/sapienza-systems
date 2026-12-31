@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Surprise me: what should I drink?</title>
+<meta name="description" content="Don’t know what to drink? One tap gives you a drink you’ll like, and what to say to the bartender.">
+<meta property="og:title" content="Surprise me">
+<meta property="og:description" content="Don’t know what to drink? One tap gives you a drink you’ll like, and what to say to the bartender.">
+<meta property="og:image" content="https://www.sapienzasystems.com/surprise-me/icon/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6d743">
+<link rel="icon" href="/surprise-me/icon/192.png">
+<link rel="apple-touch-icon" href="/surprise-me/icon/180.png">
+<style>
+@font-face{font-family:Caprasimo;src:url(/surprise-me/f/caprasimo.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Instrument;src:url(/surprise-me/f/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box;min-width:0}
+html{background:#f6d743;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100dvh;color:#2c0917;font:400 1.0625rem/1.45 Instrument,system-ui,sans-serif}
+main{max-width:940px;margin:auto;min-height:100dvh;display:grid;align-items:center;gap:24px 56px;padding:max(24px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(24px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+h1{font:400 clamp(2.5rem,11vw,4rem)/1.02 Caprasimo,"Cooper Black",Georgia,serif;margin:0 0 .3em;text-wrap:balance}
+p{margin:0 0 1em;max-width:36em}
+form{background:#fff6ec;border-radius:20px;padding:18px;margin:0 0 1.2em}
+label{display:block;font-weight:700;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+input{flex:1 1 11em;font:inherit;font-size:1.125rem;color:inherit;background:#fff;border:2px solid #2c0917;border-radius:12px;padding:0 14px;min-height:52px}
+button{flex:0 1 auto;font:700 1.0625rem Instrument,system-ui,sans-serif;color:#ffeedd;background:#2c0917;border:0;border-radius:999px;padding:0 28px;min-height:52px;cursor:pointer}
+button[disabled]{opacity:.6}
+:focus-visible{outline:3px solid #a3333d;outline-offset:3px}
+#say{margin:10px 0 0;font-weight:600}#say:empty{display:none}
+a{color:inherit;text-underline-offset:.2em}
+.ask{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;box-shadow:inset 0 0 0 2px #2c0917;font-weight:700;text-decoration:none}
+.small{font-size:.9375rem;margin-bottom:.6em}.small a{display:inline-block;padding:6px 0}
+img{display:block;width:min(100%,300px);height:auto;margin:auto;border-radius:34px;border:7px solid #2c0917}
+@media(min-width:760px){main{grid-template-columns:1.25fr 1fr}}
+</style>
+</head>
+<body>
+<main>
+<div>
+<h1 id="h">What should I drink?</h1>
+<p id="lead">Surprise me picks your drink in one tap and tells you what to say to the bartender. It can also read the menu in front of you, or work from the bottles you own.</p>
+<form id="f">
+<label for="p">Password</label>
+<div class="row"><input id="p" name="password" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" required aria-describedby="say"><button id="b">Open the app</button></div>
+<p id="say" role="status"></p>
+</form>
+<p><b>No password yet?</b> Ask for it and I’ll send it to you.</p>
+<p><a class="ask" href="mailto:TSapienza03@gmail.com?subject=Surprise%20me%20password&amp;body=Hi%20Thomas%2C%20can%20I%20have%20the%20password%20for%20Surprise%20me%3F">Ask for the password</a></p>
+<p class="small">The button opens an email. If it doesn’t, write to TSapienza03@gmail.com.</p>
+<p class="small">For adults 21 and over. It works on any phone or computer. <a href="/surprise-me/privacy.html">Help and privacy</a></p>
+</div>
+<img src="/surprise-me/door.webp" width="600" height="973" alt="A pick in the app: a Paloma, its ingredients and amounts, and the words to order it">
+</main>
+<script>
+const $ = id => document.getElementById(id), sent = location.hash.match(/^#d\/([\w-]+)/);
+if (sent) { $('h').textContent = 'Someone sent you a drink'; $('lead').textContent = 'Type the password to see what’s in it and how to order it.'; }
+$('f').addEventListener('submit', async e => {
+  e.preventDefault(); $('b').disabled = true; $('say').textContent = '';
+  let r; try { r = await fetch('/api/surprise-me', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ password: $('p').value }) }); } catch {}
+  if (r && r.ok) {
+    // A copy of this page may be saved for use with no signal. The app has to win from now on.
+    try { for (const k of await caches.keys()) if (k.startsWith('surprise-me-')) await caches.delete(k); } catch {}
+    return location.pathname === '/surprise-me/index.html' ? location.reload() : location.replace('/surprise-me/index.html' + location.hash);
+  }
+  $('b').disabled = false; $('say').textContent = !r ? 'No connection. Try again in a moment.' : r.status === 429 ? 'Too many tries. Wait ten minutes and try again.' : r.status === 401 || r.status === 400 ? 'That isn’t the password. Check the spelling, or ask for it below.' : 'Something went wrong. Try again in a moment.'; $('p').focus();
+});
+</script>
+</body>
+</html>
