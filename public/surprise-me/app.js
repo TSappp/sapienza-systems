@@ -16,15 +16,15 @@ take(kept);
 if (NATIVE && NATIVE.kept) try { const c = JSON.parse(NATIVE.kept); if ((c.at || 0) > pref.at) take(c); } catch { /* nothing in iCloud yet */ } // a new phone starts with the old phone's drinks
 if (!pref.luck) pref.luck = 1 + Math.floor(Math.random() * 1e6); // their own number, so the free invented drink isn't the same for everyone
 if (NATIVE) document.documentElement.classList.add('native');
-// The iPhone app gives away five drinks, each with up to three free swaps for "not that one", and three goes of every other paid part. The same drink twice counts once.
+// The iPhone app gives away five drinks, and three free swaps in all for "not that one", and three goes of every other paid part. The same drink twice counts once.
 const FREE = { pick: 5, menu: 3, guest: 3, book: 3 }, SWAPS = 3, limited = () => !!NATIVE && !NATIVE.pro, triesLeft = k => k in FREE ? Math.max(0, FREE[k] - (k === 'pick' ? pref.rounds : k === 'menu' ? pref.scans : (pref.tries[k] || []).length)) : Infinity;
 let onDrink = false; // whether the tap came from a drink they are looking at: only then is the next one a swap
 const swapsLeft = () => pref.rounds ? Math.max(0, SWAPS - pref.swaps) : 0, spentAll = k => limited() && !triesLeft(k), usedUp = k => spentAll(k) && !(k === 'pick' && onDrink && swapsLeft());
-const spend = (k, id) => { const l = pref.tries[k] || []; if (!limited() || l.includes(id)) return; pref.tries = { ...pref.tries, [k]: [...l, id] }; if (k === 'pick') { if (onDrink && swapsLeft()) pref.swaps++; else { pref.rounds++; pref.swaps = 0; } } keep(); };
+const spend = (k, id) => { const l = pref.tries[k] || []; if (!limited() || l.includes(id)) return; pref.tries = { ...pref.tries, [k]: [...l, id] }; if (k === 'pick') { if (onDrink && swapsLeft()) pref.swaps++; else pref.rounds++; } keep(); };
 // Where they are in the five, said on the drink itself and nowhere else.
 // The same, short, where the thumb is: the note is often below the first screen.
-const left5 = k => { if (!limited() || (pref.tries.pick || []).at(-1) !== k) return ''; const n = swapsLeft(), t = n ? plural(n, 'free swap') : triesLeft('pick') ? 'Next free drink' : ''; return t && `<small>${t}</small>`; };
-const tab5 = k => { if (!limited() || (pref.tries.pick || []).at(-1) !== k) return ''; const n = swapsLeft(); return `<p class="note five">Free drink ${pref.rounds} of ${FREE.pick}. ${n ? `Not right? You can swap it ${n === 1 ? 'once more' : n === 2 ? 'twice more' : `${n} times`}, free.` : triesLeft('pick') ? 'The next one is your next free drink.' : 'That was your last free one.'}</p>`; };
+const left5 = k => { if (!limited() || (pref.tries.pick || []).at(-1) !== k) return ''; const n = swapsLeft(), t = n ? plural(n, 'free swap') + ' left' : triesLeft('pick') ? 'Next free drink' : ''; return t && `<small>${t}</small>`; };
+const tab5 = k => { if (!limited() || (pref.tries.pick || []).at(-1) !== k) return ''; const n = swapsLeft(); return `<p class="note five">Free drink ${pref.rounds} of ${FREE.pick}. ${n ? `Not right? You have ${plural(n, 'free swap')} left${triesLeft('pick') ? ' for all your free drinks' : ''}.` : triesLeft('pick') ? 'The next one is your next free drink.' : 'That was your last free one.'}</p>`; };
 // Every free menu picks them a drink, even when the five are gone.
 const treat = () => limited() && !(pref.tries.treat || []).includes(pref.scans) && (pref.tries.treat || []).length < FREE.menu;
 const local = () => { try { localStorage.setItem(KEY, JSON.stringify(pref)); } catch { /* private window: nothing to remember */ } };
