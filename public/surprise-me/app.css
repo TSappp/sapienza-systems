@@ -307,3 +307,10 @@ dialog .is{font-size:1.15rem;line-height:1.4;margin:0 0 4px}
 .count{margin:0 0 1rem}
 .till .small{display:flex;flex-wrap:wrap;justify-content:center;gap:0 18px;margin:4px 0 0;font-size:.95rem}.till .small>*{padding:10px 0;margin:0;min-height:44px;font-size:.95rem;line-height:24px}
 .foot .go small{display:block;font-size:.8rem;font-weight:600;line-height:1.15;margin-top:1px}
+.go .n5{display:block;font:600 .95rem/1.2 Instrument,system-ui,sans-serif;margin-top:4px;-webkit-text-stroke:0;text-shadow:none}.foot .go .n5{font-size:.875rem;margin-top:1px}
+.lk{width:.8em;height:.9em;margin-right:.4em;vertical-align:-.06em;flex:none}
+.huge{text-wrap:balance}.nudge .chip:has(.lk){flex-direction:column;gap:2px;line-height:1.1}.nudge .chip .lk{display:block;margin:0 auto 2px}
+html:not(.big) .foot .go .um{white-space:nowrap}
+@media(max-width:350px){html:not(.big) .foot .go:has(.um){padding-inline:.35rem;font-size:.86rem;flex:1 1 auto}html:not(.big) .foot .go:has(.um)+.go{flex:0 0 auto;padding-inline:.6rem;font-size:.9rem}html:not(.big) .foot:has(.um) .nav{width:44px}.foot .go .um .lk{margin-right:.2em}}
+@media(max-width:350px){html:not(.big) .go.huge:has(.n5){font-size:1.35rem;padding-inline:12px}}
+@media(min-width:351px) and (max-width:389px){html:not(.big) .foot .go:has(.um){padding-inline:.5rem;font-size:.95rem;flex:1 1 auto}html:not(.big) .foot .go:has(.um)+.go{flex:0 0 auto;padding-inline:.9rem;font-size:.95rem}html:not(.big) .foot:has(.um) .nav{width:48px}}
