@@ -314,3 +314,4 @@ html:not(.big) .foot .go .um{white-space:nowrap}
 @media(max-width:350px){html:not(.big) .foot .go:has(.um){padding-inline:.35rem;font-size:.86rem;flex:1 1 auto}html:not(.big) .foot .go:has(.um)+.go{flex:0 0 auto;padding-inline:.6rem;font-size:.9rem}html:not(.big) .foot:has(.um) .nav{width:44px}.foot .go .um .lk{margin-right:.2em}}
 @media(max-width:350px){html:not(.big) .go.huge:has(.n5){font-size:1.35rem;padding-inline:12px}}
 @media(min-width:351px) and (max-width:389px){html:not(.big) .foot .go:has(.um){padding-inline:.5rem;font-size:.95rem;flex:1 1 auto}html:not(.big) .foot .go:has(.um)+.go{flex:0 0 auto;padding-inline:.9rem;font-size:.95rem}html:not(.big) .foot:has(.um) .nav{width:48px}}
+@media(min-width:351px) and (max-width:389px){html:not(.big) .tell .nudge .chip{padding-inline:4px;font-size:.92rem}}
