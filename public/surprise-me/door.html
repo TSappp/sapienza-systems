@@ -67,7 +67,7 @@ const shared = async slug => {
   document.title = name + ', from Surprise me'; document.body.dataset.at = 'card'; document.body.classList.add('lit'); document.body.style.setProperty('--room', tint);
   document.querySelector('meta[name=theme-color]').content = tint;
   document.body.innerHTML = `<div id="liq" class="full" style="height:100%" aria-hidden="true"></div><main id="view"><header class="top"><span></span><a class="logo" href="/surprise-me/index.html">Surprise me</a><span></span></header><p class="from">Someone sent you this drink.</p><article class="one card">${html}</article><p class="small end">For adults 21 and over. <a href="/surprise-me/privacy.html">Help and privacy</a></p><div class="foot duo shared"><a class="go" href="${STORE || '/surprise-me/index.html'}">${STORE ? 'Get the iPhone app' : 'Find my own drink'}</a></div></main>`;
-  document.head.insertAdjacentHTML('beforeend', '<style>.from{max-width:1120px;margin:4px auto 10px;font-weight:600}.end{margin:18px 0}.shared .go{display:grid;place-items:center;text-decoration:none}.shared{display:flex}.shared .nav{display:none}</style>');
+  document.head.insertAdjacentHTML('beforeend', '<style>.from{width:100%;margin:4px 0 12px;text-align:center;color:var(--ink);font-weight:600}.end{margin:18px 0}.shared .go{display:grid;place-items:center;text-decoration:none}.shared{display:flex}.shared .nav{display:none}</style>');
 };
 if (sent) { $('h').textContent = 'Someone sent you a drink'; $('lead').textContent = 'Type the password to see what’s in it and how to order it.'; shared(sent[1]).catch(() => {}).finally(() => { root.className = ''; }); }
 $('f').addEventListener('submit', async e => {
