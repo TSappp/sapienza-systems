@@ -8,15 +8,15 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sapienza Systems">
-<meta property="og:title" content="Scientist by day. Bartender by night. I build games and apps in between.">
-<meta property="og:description" content="AI systems, apps and online games by Thomas Sapienza. Open one and try it.">
+<meta property="og:title" content="What can I make you?">
+<meta property="og:description" content="I’m Thomas Sapienza, a scientist and a bartender who builds apps, games and AI systems. Pick something.">
 <meta property="og:url" content="https://www.sapienzasystems.com/">
 <meta property="og:image" content="https://www.sapienzasystems.com/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The front page of Sapienza Systems: a toy city built by competing AIs, and an iPhone app">
+<meta property="og:image:alt" content="What can I make you? A cocktail on the screen of an iPhone app made by Thomas Sapienza.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b1526">
+<meta name="theme-color" content="#ff9a86">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>
@@ -33,15 +33,26 @@
 
 <main>
 <div id="front">
-<section class="hero">
-  <img class="town" src="img/town.webp" srcset="img/town-small.webp 1280w, img/town.webp 2560w" sizes="(max-aspect-ratio:16/9) 180vh, 100vw" width="2560" height="1455" alt="A toy city at night, seen from above, with buildings, a running track and a stadium. Most of it was designed by AIs competing with each other." fetchpriority="high">
+<section class="hero" id="order" data-scene="drink">
+  <div class="back-drop" aria-hidden="true"><img class="town" data-src="img/town.webp" alt=""><video class="fight" data-src="img/valtara-fight.mp4" muted loop playsinline></video></div>
   <div class="who">
-    <h1><span>Scientist by day.</span> <span>Bartender by night.</span> <span>I build games and apps in between.</span></h1>
-    <p>I’m Thomas Sapienza, from Boston. I made an iPhone app that picks your drink, a robot shooter you can play in a browser, and the town behind these words, where rival AIs compete for every job.</p>
-    <p class="want">I’m looking for a job in AI. I take freelance projects too.</p>
-    <p class="go"><a href="#projects">See what I’ve built</a><a href="#resume">One-page resume</a></p>
+    <h1>What can I make you?</h1>
+    <p>I’m Thomas Sapienza. I’m a scientist during the week, a bartender on weekends, and I build apps, games and AI systems.</p>
+    <div class="menu" id="menu" role="group" aria-label="Pick something">
+      <button type="button" data-s="drink" aria-pressed="true">A drink</button>
+      <button type="button" data-s="game" aria-pressed="false">A game</button>
+      <button type="button" data-s="team" aria-pressed="false">A team of AIs</button>
+      <button type="button" data-s="yours" aria-pressed="false">Something for you</button>
+    </div>
+    <div class="serve" aria-live="polite">
+      <div data-for="drink"><p>One <span id="drink-name">Paloma</span>, coming up. It’s from Surprise me, the iPhone app I made for people who can’t decide.</p><p class="go"><button type="button" id="another">Make me another</button><a href="#app">See the app</a></p></div>
+      <div data-for="game" hidden><p>VALTARA is a robot shooter I made. Click the link and you’re in a fight, with nothing to download.</p><p class="go"><a href="https://project-bound.fly.dev">Play it now</a><a href="#valtara">See how it’s made</a></p></div>
+      <div data-for="team" hidden><p>Claude, ChatGPT and Grok run this town. They compete for every job I bring them, and they designed most of the buildings.</p><p class="go"><a href="https://garden.valtaragame.com/?watch">Watch the town live</a><a href="#table">See how it works</a></p></div>
+      <form data-for="yours" id="yours" hidden><label for="wish">A website, an app, a game. What do you need?</label><div><input id="wish" type="text" maxlength="60" autocomplete="off" placeholder="A booking app for my barbershop"><button type="submit">Make it</button></div></form>
+    </div>
+    <p class="want">I’m looking for a job in AI. <a href="#resume">Here’s my resume, on one page</a>.</p>
   </div>
-  <div class="phone" aria-hidden="true"><img src="img/app/drink.webp" width="570" height="1141" alt=""></div>
+  <div class="phone" aria-hidden="true"><img id="pour" src="img/drink/paloma.webp" width="570" height="1141" alt=""><p id="wish-screen"></p></div>
 </section>
 
 <section class="dock" id="projects">
@@ -198,7 +209,7 @@
 
 <section class="lot" id="hire">
   <div class="pitch">
-    <h2>Hire me</h2>
+    <h2>So, what can I make you?</h2>
     <p><b>For a job.</b> I want to work on AI: building it into products, testing whether it’s right, or training it.</p>
     <p><b>For a project.</b> I build games, apps, websites and tools that take a boring job off your hands. Tell me what you need in a sentence or two and I’ll tell you what I’d build first.</p>
     <p class="go"><a href="mailto:TSapienza03@gmail.com">Email me</a><a href="#resume">Resume</a><a href="https://github.com/TSappp">GitHub</a></p>

@@ -56,3 +56,33 @@ const label = () => { toggle.textContent = clip.paused ? 'Play the clip' : 'Paus
 clip.onplay = clip.onpause = label;
 toggle.onclick = () => { stopped = !clip.paused; clip.paused ? clip.play() : clip.pause(); };
 new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); else if (!stopped) clip.play().catch(() => {}); }, {threshold: .35}).observe(clip);
+
+// The first screen takes an order. Every drink is a real page from the app, and its color fills the screen.
+const drinks = [['Paloma', 'paloma', '#ffa48d'], ['Mojito', 'mojito', '#a2e2be'], ['Cosmopolitan', 'cosmopolitan', '#fd8798'], ['Whiskey Sour', 'whiskey-sour', '#fcc84f'], ['Espresso Martini', 'espresso-martini', '#f1b883'], ['Aperol Spritz', 'aperol-spritz', '#fdb05e']];
+const order = $('order'), fight = order.querySelector('.fight'), town = order.querySelector('.town'), pour = $('pour'); let glass = 0;
+const play = () => order.dataset.scene === 'game' && !calm ? fight.play().catch(() => {}) : fight.pause();
+const serve = async n => {
+  glass = n; const [name, file, color] = drinks[n], next = new Image(); next.src = `img/drink/${file}.webp`; await next.decode().catch(() => {});
+  if (glass !== n || order.dataset.scene !== 'drink') return;
+  pour.src = next.src; order.style.setProperty('--bg', color); $('drink-name').textContent = name;
+  pour.classList.remove('pour'); void pour.offsetWidth; pour.classList.add('pour');
+};
+const choose = s => {
+  order.dataset.scene = s; order.style.removeProperty('--bg');
+  for (const b of $('menu').children) b.setAttribute('aria-pressed', b.dataset.s === s);
+  for (const e of order.querySelectorAll('[data-for]')) e.hidden = e.dataset.for !== s;
+  if (s === 'team' && !town.getAttribute('src')) town.src = town.dataset.src;
+  if (s === 'game' && !fight.src) fight.src = fight.dataset.src;
+  if (s === 'drink') serve(glass); if (s === 'yours') $('wish').focus({preventScroll: true});
+  play();
+};
+for (const b of $('menu').children) b.onclick = () => choose(b.dataset.s);
+$('another').onclick = () => serve((glass + 1) % drinks.length);
+new IntersectionObserver(([e]) => e.isIntersecting ? play() : fight.pause()).observe(order);
+// What a visitor types shows on the blank phone, then gets built in the city and carried to the message form.
+const wish = $('wish'), echo = () => { $('wish-screen').textContent = wish.value || wish.placeholder; }; wish.oninput = echo; echo();
+$('yours').onsubmit = async e => {
+  e.preventDefault(); const text = wish.value.trim() || wish.placeholder; $('idea').value = text; if (!$('msg').value) $('msg').value = `I’d like: ${text}\n\n`;
+  $('city').scrollIntoView({behavior: calm ? 'auto' : 'smooth'});
+  try { await import('./city.js'); $('idea-form').requestSubmit(); } catch { location.hash = 'hire'; }
+};
