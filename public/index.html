@@ -8,13 +8,13 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sapienza Systems">
-<meta property="og:title" content="What can I make you?">
-<meta property="og:description" content="I’m Thomas Sapienza, a scientist and a bartender who builds apps, games and AI systems. Pick something.">
+<meta property="og:title" content="Scientist by day. Bartender by night. I build games and apps in between.">
+<meta property="og:description" content="I’m Thomas Sapienza. Pick something and I’ll make it: a drink, a game or a team of AIs.">
 <meta property="og:url" content="https://www.sapienzasystems.com/">
 <meta property="og:image" content="https://www.sapienzasystems.com/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="What can I make you? A cocktail on the screen of an iPhone app made by Thomas Sapienza.">
+<meta property="og:image:alt" content="Scientist by day, bartender by night. A cocktail on the screen of an iPhone app made by Thomas Sapienza.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ff9a86">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -36,9 +36,10 @@
 <section class="hero" id="order" data-scene="drink">
   <div class="back-drop" aria-hidden="true"><img class="town" data-src="img/town.webp" alt=""><video class="fight" data-src="img/valtara-fight.mp4" muted loop playsinline></video></div>
   <div class="who">
-    <h1>What can I make you?</h1>
-    <p>I’m Thomas Sapienza. I’m a scientist during the week, a bartender on weekends, and I build apps, games and AI systems.</p>
-    <div class="menu" id="menu" role="group" aria-label="Pick something">
+    <h1><span>Scientist by day.</span> <span>Bartender by night.</span> <span>I build games and apps in between.</span></h1>
+    <p>I’m Thomas Sapienza, and I’m looking for a job in AI. <a href="#resume">Here’s my resume, on one page</a>.</p>
+    <p class="prompt" id="prompt">What can I make you?</p>
+    <div class="menu" id="menu" role="group" aria-labelledby="prompt">
       <button type="button" data-s="drink" aria-pressed="true">A drink</button>
       <button type="button" data-s="game" aria-pressed="false">A game</button>
       <button type="button" data-s="team" aria-pressed="false">A team of AIs</button>
@@ -50,21 +51,20 @@
       <div data-for="team" hidden><p>Claude, ChatGPT and Grok run this town. They compete for every job I bring them, and they designed most of the buildings.</p><p class="go"><a href="https://garden.valtaragame.com/?watch">Watch the town live</a><a href="#table">See how it works</a></p></div>
       <form data-for="yours" id="yours" hidden><label for="wish">A website, an app, a game. What do you need?</label><div><input id="wish" type="text" maxlength="60" autocomplete="off" placeholder="A booking app for my barbershop"><button type="submit">Make it</button></div></form>
     </div>
-    <p class="want">I’m looking for a job in AI. <a href="#resume">Here’s my resume, on one page</a>.</p>
   </div>
   <div class="phone" aria-hidden="true"><img id="pour" src="img/drink/paloma.webp" width="570" height="1141" alt=""><p id="wish-screen"></p></div>
 </section>
 
 <section class="dock" id="projects">
-  <h2>Everything here opens</h2>
+  <h2>Seven things I’ve built</h2>
   <ul>
     <li><a href="#app"><img src="img/icon/surprise-me.webp" width="192" height="192" alt=""><b>Surprise me</b><span data-live="On the App Store">iPhone app, with Apple for review</span></a></li>
-    <li><a href="#table"><img src="img/icon/town.webp" width="192" height="192" alt=""><b>The Coffee Table</b><span>Rival AIs, live</span></a></li>
-    <li><a href="#valtara"><img src="img/icon/valtara.webp" width="192" height="192" alt=""><b>VALTARA</b><span>Online game, live</span></a></li>
-    <li><a href="#council"><img src="img/icon/council.webp" width="192" height="192" alt=""><b>The Council</b><span>AI advisers, live</span></a></li>
-    <li><a href="#trainer"><img src="img/icon/trainer.webp" width="192" height="192" alt=""><b>Bartender Trainer</b><span>Training game, live</span></a></li>
-    <li><a href="#empires"><img src="img/icon/empires.webp" width="192" height="192" alt=""><b>Sapient Empires</b><span>Strategy game, live</span></a></li>
-    <li><a href="#houselist"><i aria-hidden="true">HL</i><b>HouseList</b><span>Restaurant app, demo</span></a></li>
+    <li><a href="#table"><img src="img/icon/town.svg" width="192" height="192" alt=""><b>The Coffee Table</b><span>AIs that compete</span></a></li>
+    <li><a href="#valtara"><img src="img/icon/valtara.webp" width="192" height="192" alt=""><b>VALTARA</b><span>Online robot shooter</span></a></li>
+    <li><a href="#council"><img src="img/icon/council.webp" width="192" height="192" alt=""><b>The Council</b><span>AI advisers</span></a></li>
+    <li><a href="#trainer"><img src="img/icon/trainer.svg" width="192" height="192" alt=""><b>Bartender Trainer</b><span>Bartending game</span></a></li>
+    <li><a href="#empires"><img src="img/icon/empires.svg" width="192" height="192" alt=""><b>Sapient Empires</b><span>Strategy game</span></a></li>
+    <li><a href="#houselist"><i aria-hidden="true">HL</i><b>HouseList</b><span>Restaurant app demo</span></a></li>
   </ul>
 </section>
 
@@ -97,13 +97,13 @@
   <ol>
     <li><h3>They agree on the question</h3><p>Several AIs read it separately. They settle how answers will be marked before anyone writes one.</p></li>
     <li><h3>They pitch without names</h3><p>Six bots usually pitch. The judges can’t see whose idea is whose.</p></li>
-    <li><h3>They try to beat the best one</h3><p>A new version has to win a second blind test to take the lead. Plain code counts the marks.</p></li>
+    <li><h3>They challenge the winner</h3><p>A new version has to win a second blind test to take the lead. Code adds up the scores, not an AI.</p></li>
     <li><h3>I decide</h3><p>Yes, no, or change it. Nothing I asked for gets built without that.</p></li>
     <li><h3>A crew builds it</h3><p>One AI plans, one builds, one tests, one tries to break it and one repairs. They all work on a copy.</p></li>
     <li><h3>It goes live</h3><p>The last checks run, and a backup is made first. Later I say whether it really worked.</p></li>
   </ol>
   <div class="ask">
-    <p><b>Does competing beat asking one AI once?</b> I don’t know yet. I’m testing it on 30 tasks, and the test isn’t finished.</p>
+    <p><b>What I’m testing now:</b> whether competing beats asking one AI once. The test has 30 tasks and is still running.</p>
     <p class="go"><a href="https://garden.valtaragame.com/?watch">Watch the town live</a><a href="https://garden.valtaragame.com/how">How it works</a></p>
   </div>
 </section>
@@ -139,7 +139,7 @@
 </section>
 
 <section class="more">
-  <h2>Four more to open</h2>
+  <h2>Four more to try</h2>
   <ul>
     <li id="council"><a href="/council"><img src="img/council.jpg" width="960" height="540" loading="lazy" alt="Nietzsche and Diogenes on stage at The Humility Awards"></a><div><h3>Council of Philosophers</h3><p>Take a hard decision to a panel you pick from 68 AI advisers, and hear where they disagree. Or watch Nietzsche and Diogenes compete at being humble.</p><p class="open"><a href="/council">Ask the Council</a><a href="/council?episode=humility">Watch a debate</a></p></div></li>
     <li id="trainer"><a href="/bartender-trainer"><img src="img/bartender-trainer.jpg" width="1200" height="675" loading="lazy" alt="Three finished cocktails on the bar, under two shelves of bottles"></a><div><h3>Bartender Trainer</h3><p>A ticket comes in. Pick the glass, pour every ingredient in order and serve, then see what you missed. Practice more than 500 drinks, or upload your own menu.</p><p class="open"><a href="/bartender-trainer">Take a shift</a></p></div></li>
@@ -152,7 +152,7 @@
 <section class="check" id="check">
   <h2>What I’ve learned from testing AI</h2>
   <ul>
-    <li><h3>A perfect score that meant nothing</h3><p>My AI reviewers matched my judgment on 37 cases out of 37. Then I took away their instructions, and they still matched 35 and 36. My questions had been giving the answers away.</p><a href="#judges">What I did next</a></li>
+    <li><h3>A perfect score that meant nothing</h3><p>My AI reviewers matched my judgment on 37 cases out of 37. Then I took away their instructions, and they still matched at least 35. My questions had been giving the answers away.</p><a href="#judges">What I did next</a></li>
     <li><h3>A 9.9 that was really a 4</h3><p>An AI scored its own film script 9.9 out of 10. I gave the film a 4. Now the AI that makes something never gets to grade it.</p><a href="#critics">How I rebuilt the scoring</a></li>
     <li><h3>A $2 limit that could spend $3</h3><p>Ten calls sent at the same moment each saw room in the budget. Now every call sets aside its cost before it’s sent.</p><a href="#money">Try it yourself</a></li>
   </ul>
@@ -164,6 +164,7 @@
   <div>
     <h2>By day I’m a scientist</h2>
     <p>I’ve spent six years at a company that makes synthetic strands of DNA and RNA for medicines. I started on the production floor. Now I’m the technical lead on some of its client programs.</p>
+    <p class="big">I also build AI tools there. They turn lab data into reports, and a 3-to-4-hour job now takes under 2 minutes.</p>
     <p class="go"><a href="#resume">One-page resume</a></p>
   </div>
   <ol>
@@ -369,7 +370,7 @@
       <tr><th scope="row">Hand-written rule</th><td><i style="--v:.286"></i><span>0.286</span></td><td><i class="best" style="--v:.234"></i><span>0.234</span></td></tr>
     </tbody></table>
   </figure>
-  <details class="more"><summary>How the test was set up, and what I didn’t train</summary>
+  <details class="extra"><summary>How the test was set up, and what I didn’t train</summary>
   <dl class="facts wide">
     <div><dt>What the model may see</dt><dd>Only what’s known before a change is judged. A test fails if a later score or my verdict gets into the inputs.</dd></div>
     <div><dt>What it takes to ship</dt><dd>Every version is stored with its data version, inputs, settings and results. A new one has to beat the average to be promoted, and going back is one command. Version 8 hasn’t earned it.</dd></div>
@@ -448,44 +449,59 @@ catch (e) {
 </div>
 </main>
 <section class="sheet" id="resume" aria-labelledby="cv">
-  <div class="bar"><a href="#top">Back to the site</a><button type="button" id="print">Print or save as PDF</button></div>
+  <div class="bar"><a href="#top">Back to the site</a><button type="button" id="print">Print or save PDF</button></div>
   <article>
-    <h1 id="cv">Thomas Sapienza</h1>
-    <p class="line">Applied AI and software. Boston, MA. <a href="mailto:TSapienza03@gmail.com">TSapienza03@gmail.com</a> <a href="https://sapienzasystems.com">sapienzasystems.com</a> <a href="https://github.com/TSappp">github.com/TSappp</a></p>
-    <p>I build AI systems, online games and web apps, and I’ve spent six years in regulated drug manufacturing, now as a scientist. I decide what gets built and how it’s tested, and I use AI coding tools to write most of the code. I test software the way I run experiments: decide what counts as a pass first, then run it.</p>
-    <h2>Skills</h2>
-    <p><b>AI and machine learning:</b> LLM integration, multi-agent workflows, AI evaluation, reinforcement learning (PPO), model interpretability, PyTorch, scikit-learn.</p>
-    <p><b>Software:</b> TypeScript, Python, Node.js, Next.js, WebSockets, WebGL2, SQLite, Git, Vercel, Fly.io.</p>
-    <p><b>Methods:</b> automated testing, simulation, designed experiments, root-cause investigation, technical writing.</p>
-    <h2>Selected projects</h2>
-    <p><b>VALTARA.</b> Online multiplayer shooter in a web browser. The server decides every hit, and the game predicts movement so it feels quick on a slow connection. Found and fixed two unbalanced robots with simulated matches. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
-    <p><b>Self-taught game bot.</b> Led a project to train a bot to play VALTARA through practice alone (reinforcement learning, PyTorch). Trained three separate times, it won about 96% of 1,600 test matches each time against the game’s hard bot, and just as often on two maps it had never seen.</p>
-    <p><b>AI evaluation.</b> Used AI critics to improve my short films round by round (hill climbing). When I checked their scores against my own decisions on 13 pieces, they did about as well as a coin flip, and I traced several inflated scores to an AI grading its own work. I rebuilt the process with blind side-by-side comparisons, a measured margin of error and a rule for when to stop.</p>
-    <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task. Judging is blind, code counts the votes, a person approves the winner, and an AI crew builds and tests it on a copy. Each call’s cost is set aside first, to stay under a limit. <a href="https://garden.valtaragame.com/?watch">garden.valtaragame.com</a></p>
-    <p><b>Surprise me.</b> iPhone app that picks a drink in four taps, or from a photo of the menu. <span data-live="On the App Store.">Submitted to the App Store.</span></p>
-    <p><b>Council of Philosophers.</b> Ask a panel to challenge an idea or watch a debate. <a href="https://www.sapienzasystems.com/council">sapienzasystems.com/council</a></p>
-    <p><b>Sapient Empires.</b> You shape a leader with six decisions, then watch them run the battle. <a href="https://sapientempires.com">sapientempires.com</a></p>
-    <p><b>Bartender Trainer and HouseList.</b> A game that trains new bartenders, and a demo that helps restaurant staff recognize returning guests. <a href="https://www.sapienzasystems.com/bartender-trainer">sapienzasystems.com/bartender-trainer</a> <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
-    <h2>Experience</h2>
-    <h3>Process Development Scientist I <span>Fall 2022 to present</span></h3>
-    <p class="where">Oligonucleotide drug manufacturer, Massachusetts (joined November 2020)</p>
-    <ul>
-      <li>Technical lead on selected client programs, from lab work and weekly updates to final reports.</li>
-      <li>Used designed experiments and manufacturing data to support a process change that raised product purity by about 4 percentage points with no measurable product loss.</li>
-      <li>Led the investigation that traced a manufacturing discrepancy to an input concentration.</li>
-      <li>Helped set up a personalized medicine suite and led its three-scientist team through the first four campaigns.</li>
-      <li>Built a prototype tool that pulls data from PDF lab reports into Excel, to cut manual copying.</li>
-    </ul>
-    <h3>Senior Research Associate, Process Development <span>December 2021 to fall 2022</span></h3>
-    <ul><li>Ran and analyzed hundreds of experiments across every stage of production.</li></ul>
-    <h3>Manufacturing Technician I and II <span>November 2020 to December 2021</span></h3>
-    <ul><li>Promoted within four months. Informally led about 7 of the 14 technicians on the floor.</li></ul>
-    <h3>Chemistry instructor roles, MCPHS University <span>2016 to 2020</span></h3>
-    <ul><li>Taught organic chemistry and spectroscopy labs, and ran two review sessions a week for 30 to 40 students.</li></ul>
-    <h3>Bartender, Boston restaurants <span>2015 to present</span></h3>
-    <ul><li>17 years in restaurants, from busboy up, alongside college, teaching and lab work. Now at the Lenox Hotel.</li></ul>
-    <h2>Education</h2>
-    <p>BS in Chemistry, MCPHS University, May 2017. Graduate coursework in Pharmaceutical Chemistry.</p>
+    <header>
+      <h1 id="cv">Thomas Sapienza</h1>
+      <p class="role">Applied AI and software, with six years in drug manufacturing</p>
+      <p class="line"><span>Boston, MA</span><a href="mailto:TSapienza03@gmail.com">TSapienza03@gmail.com</a><a href="https://www.sapienzasystems.com">sapienzasystems.com</a><a href="https://github.com/TSappp">github.com/TSappp</a></p>
+    </header>
+    <p class="sum">I build AI tools for my lab, and apps, games and AI systems of my own. I decide what gets built and how it’s tested, and I use AI coding tools to write most of the code.</p>
+    <section>
+      <h2>Experience</h2>
+      <div>
+        <h3>Process Development Scientist I <span>Fall 2022 to present</span></h3>
+        <p class="where">Oligonucleotide drug manufacturer, Massachusetts (since November 2020)</p>
+        <ul>
+          <li><b>Built AI tools that move lab data into technical reports, cutting a 3-to-4-hour task to under 2 minutes.</b> They check that the numbers add up, show the source beside each value and flag anything uncertain.</li>
+          <li>Lead the technical work on selected client programs, from the lab bench to the final report.</li>
+          <li>Used designed experiments and manufacturing data to support a process change that raised product purity by about 4 percentage points, with no measurable product loss.</li>
+          <li>Led the investigation that traced a manufacturing discrepancy to an input concentration.</li>
+          <li>Helped set up a personalized medicine suite and led its team of three for four campaigns.</li>
+        </ul>
+        <h3>Senior Research Associate, Process Development <span>December 2021 to fall 2022</span></h3>
+        <p>Ran and analyzed hundreds of experiments across every stage of production.</p>
+        <h3>Manufacturing Technician I and II <span>November 2020 to December 2021</span></h3>
+        <p>Promoted within four months. Informally led about 7 of the 14 technicians on the floor.</p>
+        <h3>Chemistry instructor roles, MCPHS University <span>2016 to 2020</span></h3>
+        <p>Taught organic chemistry and spectroscopy labs, and weekly reviews for 30 to 40 students.</p>
+        <h3>Bartender, Boston restaurants <span>2015 to present</span></h3>
+        <p>17 years in restaurants, from busboy up, alongside everything above. Now at the Lenox Hotel.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Projects</h2>
+      <div>
+        <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task. Judging is blind, I approve the winner, and an AI crew builds and tests it on a copy. A spending limit sets aside each call’s cost first. <a href="https://garden.valtaragame.com/?watch">garden.valtaragame.com</a></p>
+        <p><b>VALTARA.</b> Online multiplayer shooter that runs in a browser. The server decides every hit, and the game predicts movement so it feels quick on a slow connection. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
+        <p><b>Self-taught game bot.</b> Directed the training of a bot that learned VALTARA by practice alone (reinforcement learning, PyTorch). Three separate runs each won about 96% of 1,600 test matches against the game’s hard bot.</p>
+        <p><b>Surprise me.</b> iPhone app that picks your drink in four taps. <span data-live="On the App Store.">Submitted to the App Store.</span></p>
+        <p><b>AI evaluation.</b> Found that AI reviewers were inflating scores, sometimes by grading their own work. Replaced that with blind comparisons, a margin of error and a stop rule.</p>
+        <p><b>Also live:</b> <a href="https://www.sapienzasystems.com/council">Council of Philosophers</a>, a panel of AI advisers. <a href="https://sapientempires.com">Sapient Empires</a>, a strategy game. <a href="https://www.sapienzasystems.com/bartender-trainer">Bartender Trainer</a>, a training game. <a href="https://houselist-demo.vercel.app">HouseList</a>, a restaurant demo.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      <div>
+        <p><b>AI:</b> LLM integration, multi-agent systems, evaluation, reinforcement learning (PPO), PyTorch.</p>
+        <p><b>Software:</b> TypeScript, Python, Node.js, Next.js, WebSockets, WebGL2, SQLite, Git, Fly.io.</p>
+        <p><b>Methods:</b> automated testing, designed experiments, root-cause analysis, technical writing.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Education</h2>
+      <div><p><b>BS in Chemistry, MCPHS University,</b> 2017. Graduate coursework in Pharmaceutical Chemistry.</p></div>
+    </section>
   </article>
 </section>
 
