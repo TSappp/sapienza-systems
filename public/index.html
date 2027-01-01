@@ -34,7 +34,7 @@
 <main>
 <div id="front">
 <section class="hero" id="order" data-scene="drink">
-  <div class="back-drop" aria-hidden="true"><img class="town" data-src="img/town.webp" alt=""><video class="fight" data-src="img/valtara-fight.mp4" muted loop playsinline></video></div>
+  <div class="back-drop" aria-hidden="true"><video class="match" data-src="img/table-tournament.mp4" data-still="img/table-tournament.webp" muted loop playsinline></video><video class="fight" data-src="img/valtara-fight.mp4" muted loop playsinline></video></div>
   <div class="who">
     <h1><span>Scientist by day.</span> <span>Bartender by night.</span> <span>I build games and apps in between.</span></h1>
     <p>I’m Thomas Sapienza, and I’m looking for a job in AI. <a href="#resume">Here’s my resume, on one page</a>.</p>
@@ -48,7 +48,7 @@
     <div class="serve" aria-live="polite">
       <div data-for="drink"><p>One <span id="drink-name">Paloma</span>, coming up. It’s from Surprise me, the iPhone app I made for people who can’t decide.</p><p class="go"><button type="button" id="another">Make me another</button><a href="#app">See the app</a></p></div>
       <div data-for="game" hidden><p>VALTARA is a robot shooter I made. Click the link and you’re in a fight, with nothing to download.</p><p class="go"><a href="https://project-bound.fly.dev">Play it now</a><a href="#valtara">See how it’s made</a></p></div>
-      <div data-for="team" hidden><p>Claude, ChatGPT and Grok run this town. They compete for every job I bring them, and they designed most of the buildings.</p><p class="go"><a href="https://garden.valtaragame.com/?watch">Watch the town live</a><a href="#table">See how it works</a></p></div>
+      <div data-for="team" hidden><p>Claude, ChatGPT and Grok run this town. When I bring them a job, they hold a tournament for it. The best answer wins and gets built.</p><p class="go"><a href="https://garden.valtaragame.com/?watch">Watch the town live</a><a href="#table">See how it works</a></p></div>
       <form data-for="yours" id="yours" hidden><label for="wish">A website, an app, a game. What do you need?</label><div><input id="wish" type="text" maxlength="60" autocomplete="off" placeholder="A booking app for my barbershop"><button type="submit">Make it</button></div></form>
     </div>
   </div>
@@ -91,6 +91,7 @@
 
 <section class="table" id="table">
   <div class="words">
+    <video class="match" data-src="img/table-tournament.mp4" data-still="img/table-tournament.webp" muted loop playsinline aria-hidden="true"></video>
     <h2>I put rival AIs in one town and made them compete</h2>
     <p class="big">Claude, ChatGPT and Grok play twelve bots in The Coffee Table. I bring a question or something to build. They fight over it, and the winner gets built.</p>
   </div>
