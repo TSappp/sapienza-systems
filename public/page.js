@@ -1,4 +1,6 @@
 import {projects} from './projects.js';
+// Put the App Store address here once the app is there. The badge, the prices and the labels all follow it.
+const STORE = '';
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // The spending race: ten calls at once, with and without setting money aside.
 const PRICE = .3, MOST = .4, LIMIT = 2, wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
@@ -36,3 +38,21 @@ new IntersectionObserver(([e], o) => { if (e.isIntersecting) { o.disconnect(); i
 // One replay viewer serves both views, so it moves to whichever one is open.
 const seat = () => { const deep = !!$('deep').querySelector(':target'), to = $(deep ? 'fight-deep' : 'fight-front'), fig = document.querySelector('.watch'); if (fig.parentNode !== to) { to.append(fig); dispatchEvent(new Event('resize')); } };
 addEventListener('hashchange', seat); seat();
+
+// The app's real screens. Tap the phone to go on, or pick one from the list.
+const steps = [...$('steps').children], shot = $('screen').firstElementChild;
+const show = b => { for (const s of steps) s.setAttribute('aria-pressed', s === b); shot.src = `img/app/${b.dataset.s}.webp`; shot.alt = b.textContent; };
+for (const b of steps) b.onclick = () => show(b);
+$('screen').onclick = () => show(steps[(steps.findIndex(s => s.getAttribute('aria-pressed') === 'true') + 1) % steps.length]);
+$('screen').addEventListener('pointerenter', () => { for (const b of steps) new Image().src = `img/app/${b.dataset.s}.webp`; }, {once: true});
+if (STORE) {
+  for (const e of document.querySelectorAll('[data-live]')) e.textContent = e.dataset.live;
+  const p = $('store').querySelector('.wait'); p.textContent = 'Free to download, with five free picks. $4.99 once opens everything.';
+  const a = document.createElement('a'); a.href = STORE; a.className = 'badge'; a.textContent = 'Get it on the App Store'; $('store').querySelector('.go').prepend(a);
+}
+// The game clip plays without sound while it is on screen, and stops when asked.
+const clip = $('clip'), toggle = $('clip-play'); let stopped = calm;
+const label = () => { toggle.textContent = clip.paused ? 'Play the clip' : 'Pause the clip'; toggle.setAttribute('aria-pressed', !clip.paused); };
+clip.onplay = clip.onpause = label;
+toggle.onclick = () => { stopped = !clip.paused; clip.paused ? clip.play() : clip.pause(); };
+new IntersectionObserver(([e]) => { if (!e.isIntersecting) clip.pause(); else if (!stopped) clip.play().catch(() => {}); }, {threshold: .35}).observe(clip);

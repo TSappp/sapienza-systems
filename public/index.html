@@ -2,21 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Thomas Sapienza | AI systems, games and apps | Sapienza Systems</title>
-<meta name="description" content="Thomas Sapienza is a scientist in Boston who builds AI systems, online games and apps, then tests whether they work. Play the projects, read the research, or print the one-page resume.">
+<title>Thomas Sapienza | AI systems, apps and games | Sapienza Systems</title>
+<meta name="description" content="Thomas Sapienza is a scientist in Boston who builds AI systems, apps and online games, then tests whether they work. Open the projects, read the research, or print the one-page resume.">
 <link rel="canonical" href="https://www.sapienzasystems.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sapienza Systems">
-<meta property="og:title" content="I build things, then I try to break them.">
-<meta property="og:description" content="AI systems, online games and apps by Thomas Sapienza. Open one and try it.">
+<meta property="og:title" content="I build with AI. Then I check its work.">
+<meta property="og:description" content="AI systems, apps and online games by Thomas Sapienza. Open one and try it.">
 <meta property="og:url" content="https://www.sapienzasystems.com/">
 <meta property="og:image" content="https://www.sapienzasystems.com/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="The front page of Sapienza Systems, with a replay of a trained game bot">
+<meta property="og:image:alt" content="The front page of Sapienza Systems: a toy city built by competing AIs, and an iPhone app">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1d62b3">
+<meta name="theme-color" content="#0b1526">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.js"}}</script>
@@ -26,7 +26,7 @@
 <header id="top">
   <a class="brand" href="#top"><svg viewBox="0 0 24 26" width="24" height="26" aria-hidden="true"><path fill="#ffcb3d" d="M12 0l12 6.5-12 6.5L0 6.5z"/><path fill="#ff5a3c" d="M0 6.5L12 13v13L0 19.5z"/><path fill="#fff" d="M24 6.5L12 13v13l12-6.5z"/></svg>Sapienza Systems</a>
   <nav aria-label="Main">
-    <a href="#projects">Projects</a><a href="#background">Career</a><a href="#research">Research</a><a class="cv" href="#resume">Resume</a>
+    <a href="#projects">Projects</a><a href="#check">Proof</a><a href="#background">Career</a><a class="cv" href="#resume">Resume</a>
     <a class="hire" href="#hire">Hire me</a>
   </nav>
 </header>
@@ -34,13 +34,78 @@
 <main>
 <div id="front">
 <section class="hero">
+  <img class="town" src="img/town.webp" srcset="img/town-small.webp 1280w, img/town.webp 2560w" sizes="(max-aspect-ratio:16/9) 180vh, 100vw" width="2560" height="1455" alt="A toy city at night, seen from above, with buildings, a running track and a stadium. Most of it was designed by AIs competing with each other." fetchpriority="high">
   <div class="who">
-    <h1>I build things, then I try to break them.</h1>
-    <p>I’m Thomas Sapienza, a scientist in Boston who builds AI systems, online games and apps.</p>
-    <p class="want">I’m looking for a job in AI. I’m open to freelance projects too.</p>
-    <p class="go"><a href="#resume">One-page resume</a><a href="#hire">Hire me</a></p>
+    <h1>I build with AI. Then I check its work.</h1>
+    <p>I’m Thomas Sapienza, a scientist in Boston. I’ve built an iPhone app, an online game and the town behind these words, where rival AIs compete for every job.</p>
+    <p class="want">I’m looking for a job in AI. I take freelance projects too.</p>
+    <p class="go"><a href="#projects">See what I’ve built</a><a href="#resume">One-page resume</a></p>
   </div>
-  <div class="show">
+  <div class="phone" aria-hidden="true"><img src="img/app/drink.webp" width="570" height="1141" alt=""></div>
+</section>
+
+<section class="dock" id="projects">
+  <h2>Everything here opens</h2>
+  <ul>
+    <li><a href="#app"><img src="img/icon/surprise-me.webp" width="192" height="192" alt=""><b>Surprise me</b><span data-live="On the App Store">iPhone app, with Apple for review</span></a></li>
+    <li><a href="#table"><img src="img/icon/town.webp" width="192" height="192" alt=""><b>The Coffee Table</b><span>Rival AIs, live</span></a></li>
+    <li><a href="#valtara"><img src="img/icon/valtara.webp" width="192" height="192" alt=""><b>VALTARA</b><span>Online game, live</span></a></li>
+    <li><a href="#council"><img src="img/icon/council.webp" width="192" height="192" alt=""><b>The Council</b><span>AI advisers, live</span></a></li>
+    <li><a href="#trainer"><img src="img/icon/trainer.webp" width="192" height="192" alt=""><b>Bartender Trainer</b><span>Training game, live</span></a></li>
+    <li><a href="#empires"><img src="img/icon/empires.webp" width="192" height="192" alt=""><b>Sapient Empires</b><span>Strategy game, live</span></a></li>
+    <li><a href="#houselist"><i aria-hidden="true">HL</i><b>HouseList</b><span>Restaurant app, demo</span></a></li>
+  </ul>
+</section>
+
+<section class="app" id="app">
+  <div class="words">
+    <h2>“Surprise me, Tom.”</h2>
+    <p class="big">My regulars have been saying that across the bar for years. Now it’s an iPhone app.</p>
+    <p>I still bartend on weekends, 17 years after my first restaurant job. The hard part was never making the drink. It’s working out what somebody wants when they don’t know. Surprise me does that in four taps, then gives you the words to order it.</p>
+    <div class="steps" id="steps" role="group" aria-label="See the app’s screens">
+      <button type="button" data-s="home" aria-pressed="true">Start with no idea</button>
+      <button type="button" data-s="ask" aria-pressed="false">Answer four questions</button>
+      <button type="button" data-s="drink" aria-pressed="false">Get a drink and the words to order it</button>
+      <button type="button" data-s="menu" aria-pressed="false">Or photograph the bar’s menu</button>
+      <button type="button" data-s="show" aria-pressed="false">Show a new bartender the recipe</button>
+      <button type="button" data-s="mine" aria-pressed="false">It learns what you like</button>
+    </div>
+    <div class="store" id="store">
+      <p class="wait"><b>With Apple for review.</b> Free to download, with five free picks. $4.99 once opens everything.</p>
+      <p class="go"><a href="/surprise-me/index.html#d/paloma">See a drink it picked</a><a href="/surprise-me">Ask to try it on the web</a></p>
+    </div>
+  </div>
+  <button class="phone" type="button" id="screen" aria-label="Next screen"><img src="img/app/home.webp" width="570" height="1141" alt="The app’s first screen: What should I drink?" loading="lazy"></button>
+</section>
+
+<section class="table" id="table">
+  <div class="words">
+    <h2>I put rival AIs in one town and made them compete</h2>
+    <p class="big">Claude, ChatGPT and Grok play twelve bots in The Coffee Table. I bring a question or something to build. They fight over it, and the winner gets built.</p>
+  </div>
+  <ol>
+    <li><h3>They agree on the question</h3><p>Several AIs read it separately. They settle how answers will be marked before anyone writes one.</p></li>
+    <li><h3>They pitch without names</h3><p>Six bots usually pitch. The judges can’t see whose idea is whose.</p></li>
+    <li><h3>They try to beat the best one</h3><p>A new version has to win a second blind test to take the lead. Plain code counts the marks.</p></li>
+    <li><h3>I decide</h3><p>Yes, no, or change it. Nothing I asked for gets built without that.</p></li>
+    <li><h3>A crew builds it</h3><p>One AI plans, one builds, one tests, one tries to break it and one repairs. They all work on a copy.</p></li>
+    <li><h3>It goes live</h3><p>The last checks run, and a backup is made first. Later I say whether it really worked.</p></li>
+  </ol>
+  <div class="ask">
+    <p><b>Does competing beat asking one AI once?</b> I don’t know yet. I’m testing it on 30 tasks, and the test isn’t finished.</p>
+    <p class="go"><a href="https://garden.valtaragame.com/?watch">Watch the town live</a><a href="https://garden.valtaragame.com/how">How it works</a></p>
+  </div>
+</section>
+
+<section class="valtara" id="valtara">
+  <div class="film"><video id="clip" muted loop playsinline preload="none" poster="img/valtara-fight.webp" width="1280" height="604" aria-label="A fight in VALTARA between robots on a snowy map"><source src="img/valtara-fight.mp4" type="video/mp4"></video><button type="button" id="clip-play" aria-pressed="false">Play the clip</button></div>
+  <div class="words">
+    <h2>VALTARA. Click the link and you’re in a fight.</h2>
+    <div><p class="big">An online robot shooter that runs in a browser tab. No download and no signup.</p>
+    <p>The server decides every hit, and your browser predicts your moves so it still feels quick on a slow connection. Real players meet every Saturday at 1 pm Eastern for Fight Night.</p>
+    <p class="go"><a href="https://project-bound.fly.dev">Play it now</a><a href="https://project-bound.fly.dev/?film=trailer">Watch the trailer</a></p></div>
+  </div>
+  <div class="bench">
     <div id="fight-front"><figure class="watch">
     <div class="bars"><div><span>Learner</span><i id="hp-me"></i><b id="hp-me-n">100</b></div><div><span>Hard bot</span><i id="hp-foe"></i><b id="hp-foe-n">100</b></div></div>
     <canvas id="fight" role="img" aria-label="A recorded round between the learning bot and the hard bot, seen from above"></canvas>
@@ -53,41 +118,35 @@
     <div class="under"><button type="button" id="play">Play</button><p id="fight-said" role="status"></p></div>
     <figcaption>One real round, replayed from above: same map, same weapons, same start. Only the practice changes. I took the first match of a fresh set, not the best one, so luck shows. The 9-hour bot happens to win this round, and the 36-hour one loses it.</figcaption>
   </figure></div>
-    <p>The orange one is a bot I had trained to play my robot game. It learned by practice, and now it beats the game’s hard bot about 96% of the time. It has only fought other bots so far. <a href="#bot">How I tested it</a></p>
+    <div class="tests">
+      <h3>A bot taught itself the game</h3>
+      <p>The orange one learned by practice alone. It now beats the game’s hard bot about 96% of the time. It’s in the game under Practice, so you can fight it yourself. <a href="#bot">How I tested it</a></p>
+      <h3>Then I made the robots fair</h3>
+      <p>In thousands of bot matches, one robot won about 64% of the time and another about 38%. I changed both and ran it again. Now every robot wins between 48 and 53%. <a href="#fair">See the numbers</a></p>
+    </div>
   </div>
 </section>
 
-<section class="shelf" id="projects">
-  <h2>Open one and try it</h2>
-  <p class="lead">Surprise me, HouseList and the Bartender Trainer came out of <a href="#restaurants">my 17 years in restaurants</a>.</p>
+<section class="more">
+  <h2>Four more to open</h2>
   <ul>
-    <li class="big"><a href="https://garden.valtaragame.com/?watch"><img src="img/coffee-tile.jpg" width="960" height="540" loading="lazy" alt="A toy city at night, with AI players standing in a stadium"></a><h3>The Coffee Table</h3><p><b>For questions worth more than one answer.</b> Claude, ChatGPT and Grok compete on the same job in a toy city, and blind scoring picks the winner.</p><a class="open" href="https://garden.valtaragame.com/?watch">Watch them compete</a></li>
-    <li class="big"><a href="https://project-bound.fly.dev"><img src="img/valtara.jpg" width="960" height="540" loading="lazy" alt="VALTARA’s start screen: a robot pilot in a glowing ring"></a><h3>VALTARA</h3><p><b>For anyone with a browser.</b> An online robot shooter. Click the link and you’re in a fight, with no download and no signup.</p><a class="open" href="https://project-bound.fly.dev">Play it now</a></li>
-    <li class="big app"><a href="/surprise-me"><img src="img/surprise-me.jpg" width="960" height="540" loading="lazy" alt="Surprise me picks a Cosmopolitan and gives the words to order it"></a><h3>Surprise me</h3><p><b>For anyone who never knows what to order.</b> Answer four quick questions and get a drink you’ll like, with the words to say to the bartender.</p><a class="open" href="/surprise-me">Find a drink</a></li>
-    <li class="small council">
-      <a href="/council?episode=humility"><img src="img/council.jpg" width="960" height="540" loading="lazy" alt="Watch Nietzsche and Diogenes compete in The Humility Awards"></a>
-      <h3>Council of Philosophers</h3>
-      <p><b>For a second opinion.</b> Pick a panel from 68 AI advisers. Ask a philosopher and an engineer the same question and hear where they disagree.</p>
-      <div class="council-links">
-        <a class="open" href="/council">Ask the Council</a>
-        <a class="open" href="/council?episode=humility">Watch a debate</a>
-      </div>
-    </li>
-    <li class="small"><a href="https://sapientempires.com/leaders"><img src="img/sapient-empires.jpg" width="960" height="540" loading="lazy" alt="A dark battlefield with one lit camp"></a><h3>Sapient Empires</h3><p><b>For people who like strategy.</b> Describe a leader in up to 90 words. Your civilization plays the whole match on them.</p><a class="open" href="https://sapientempires.com/leaders">Create your leader</a></li>
-    <li class="small"><a href="https://houselist-demo.vercel.app"><img src="img/houselist.jpg" width="960" height="540" loading="lazy" alt="HouseList’s manager dashboard with sample numbers"></a><h3>HouseList</h3><p><b>For restaurants that forget their regulars.</b> Guests join with one scan. Staff see who’s back, what they like, and what to do next. This is a demo with sample guests.</p><a class="open" href="https://houselist-demo.vercel.app">Try the demo</a></li>
-    <li class="small"><a href="/bartender-trainer"><img src="img/bartender-trainer.jpg" width="960" height="540" loading="lazy" alt="An Old Fashioned, a Mojito and a Cosmopolitan on the bar, under two shelves of bottles"></a><h3>Bartender Trainer</h3><p><b>For bartenders learning a menu.</b> A ticket comes in. Pick the glass, pour every ingredient and serve, then see what you missed. Practice more than 500 drinks, or upload your own menu.</p><a class="open" href="/bartender-trainer">Take a shift</a></li>
+    <li id="council"><a href="/council"><img src="img/council.jpg" width="960" height="540" loading="lazy" alt="Nietzsche and Diogenes on stage at The Humility Awards"></a><div><h3>Council of Philosophers</h3><p>Take a hard decision to a panel you pick from 68 AI advisers, and hear where they disagree. Or watch Nietzsche and Diogenes compete at being humble.</p><p class="open"><a href="/council">Ask the Council</a><a href="/council?episode=humility">Watch a debate</a></p></div></li>
+    <li id="trainer"><a href="/bartender-trainer"><img src="img/bartender-trainer.jpg" width="1200" height="675" loading="lazy" alt="Three finished cocktails on the bar, under two shelves of bottles"></a><div><h3>Bartender Trainer</h3><p>A ticket comes in. Pick the glass, pour every ingredient in order and serve, then see what you missed. Practice more than 500 drinks, or upload your own menu.</p><p class="open"><a href="/bartender-trainer">Take a shift</a></p></div></li>
+    <li id="empires"><a href="https://sapientempires.com/leaders"><img src="img/sapient-empires.jpg" width="1200" height="800" loading="lazy" alt="A dark battlefield with one lit camp"></a><div><h3>Sapient Empires</h3><p>Six decisions shape your leader. Then they run the army without you, and you find out if your strategy was any good.</p><p class="open"><a href="https://sapientempires.com/leaders">Create your leader</a></p></div></li>
+    <li id="houselist"><a href="https://houselist-demo.vercel.app"><img src="img/houselist.jpg" width="1400" height="922" loading="lazy" alt="HouseList’s manager dashboard with sample numbers"></a><div><h3>HouseList</h3><p>For restaurants that forget their regulars. Guests join with one scan, and staff see who’s back and what they like. This is a demo with sample guests.</p><p class="open"><a href="https://houselist-demo.vercel.app">Try the demo</a></p></div></li>
   </ul>
-  <p class="go"><a href="#hire">Tell me what you need built</a><a href="#all">More projects</a></p>
+  <p class="go"><a href="#hire">Tell me what you need built</a><a href="#all">Smaller projects</a></p>
 </section>
 
-<section class="check">
-  <h2>I also check whether AI is right</h2>
-  <div>
-    <p>I use AI critics to improve my short films, one round at a time. The scores looked great, so I checked them against what I’d actually kept. They did about as well as a coin flip, and some of the highest came from an AI grading its own work.</p>
-    <p>I rebuilt the process. Now the critics compare two versions without knowing which one is new, and a change in score has to beat their margin of error before I count it.</p>
-    <p>I decide what gets built and what gets sent back. Claude writes most of the code.</p>
-    <p class="go"><a href="#research">Read the research</a></p>
-  </div>
+<section class="check" id="check">
+  <h2>AI told me it was great. I checked.</h2>
+  <ul>
+    <li><h3>A perfect score that meant nothing</h3><p>My AI reviewers matched my judgment on 37 cases out of 37. Then I took away their instructions, and they still matched 35 and 36. My questions had been giving the answers away.</p><a href="#judges">What I did next</a></li>
+    <li><h3>A 9.9 that was really a 4</h3><p>An AI scored its own film script 9.9 out of 10. I gave the film a 4. Now the AI that makes something never gets to grade it.</p><a href="#critics">How I rebuilt the scoring</a></li>
+    <li><h3>A $2 limit that could spend $3</h3><p>Ten calls sent at the same moment each saw room in the budget. Now every call sets aside its cost before it’s sent.</p><a href="#money">Try it yourself</a></li>
+  </ul>
+  <p class="who-does">I decide what gets built and what gets sent back. Claude writes most of the code.</p>
+  <p class="go"><a href="#research">Read all the research</a></p>
 </section>
 
 <section class="back" id="background">
@@ -162,10 +221,11 @@
 <div id="deep">
 <section class="top" id="research">
   <h1>The research</h1>
-  <p>Six things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
+  <p>Seven things I tested, how I set up each test, and what I got wrong. This page is for engineers and anyone who wants to check my work.</p>
   <p>On everything here, I decide what gets built and what gets sent back. Claude writes most of the code.</p>
   <ul>
     <li><a href="#bot">A bot that learned my game by practice</a> It beats the hard bot about 96% of the time.</li>
+    <li><a href="#fair">Making two robots fair</a> Every robot now wins 48 to 53%.</li>
     <li><a href="#critics">Finding out if AI critics can be trusted</a> Their scores went up and the films didn’t.</li>
     <li><a href="#judges">Checking a perfect AI score</a> The questions were giving the answers away.</li>
     <li><a href="#film">Predicting which film edits I’d keep</a> Four methods, tested on films they had never seen.</li>
@@ -180,15 +240,40 @@
     <p>The test was locked before any training: which matches count, what would count as beating the hard bot, and that every run gets reported, good or bad. Two maps and two fighting styles stayed out of practice completely.</p>
     <p>It was trained three times from different random starts. All three beat the hard bot, winning about 96% of 1,600 matches each. A second hard bot in the same seat wins half. On the two maps they had never seen, they won just as often. Each one practiced for 29 days of game time. The simulator got through that in about half an hour.</p>
     <p>It deals about as much damage as the hard bot does. It just takes less than half as much. Its weak spot is the rail gun: it wins 77% with that one. The hard bot wins 28% with it.</p>
-    <p class="note">Every opponent here is a program. It hasn’t played a person yet, and some of its edge may come from habits only a scripted bot has.</p>
+    <p class="note">Every opponent in these tests is a program, and some of its edge may come from habits only a scripted bot has. Since 24 December 2026 people can fight it in the game. I haven’t measured how it does against them.</p>
   </div>
   <div id="fight-deep"></div>
   <div class="scroll"><table class="scores"><caption>How often it won<small>Three bots trained from different random starts. 1,600 matches each per row, 400 for the unseen maps. Give or take 1 point, or 2 for the unseen maps.</small></caption><thead><tr><th scope="col">Opponent</th><th scope="col">Bot 1</th><th scope="col">Bot 2</th><th scope="col">Bot 3</th></tr></thead><tbody><tr><th scope="row">Easy bot</th><td>99.9%</td><td>99.9%</td><td>99.9%</td></tr><tr><th scope="row">Normal bot</th><td>99.8%</td><td>99.8%</td><td>99.6%</td></tr><tr><th scope="row">Hard bot</th><td>96.1%</td><td>95.8%</td><td>95.9%</td></tr><tr><th scope="row">Hard bot on the two unseen maps</th><td>96.5%</td><td>95.8%</td><td>96.8%</td></tr><tr><th scope="row">Unseen aggressive style</th><td>96.2%</td><td>96.3%</td><td>96.8%</td></tr><tr><th scope="row">Unseen careful style</th><td>95.5%</td><td>95.6%</td><td>95.1%</td></tr></tbody></table></div>
   <dl class="facts wide">
     <div><dt>Can I explain what it does?</dt><dd>Partly. A small decision tree, four questions deep, picks the same button about 85% of the time on matches the tree never saw. Always guessing “press nothing” would get about 56%. For which way it moves, a tree that size gets 66 to 73%.</dd></div>
     <div><dt>What it leans on</dt><dd>Two things. Hiding the arena’s edge costs it 22 to 26 wins in 100. Hiding incoming shots costs 13 to 17. Hiding anything else, one group at a time, cost 4 or less. It never trained with missing inputs, so take these as a rough guide.</dd></div>
-    <div><dt>What the simulator already told me</dt><dd>Before this I ran 52,800 matches between scripted bots to see which weapons are too strong. A first pass flagged 43 of 300 checks. I haven’t run the confirming pass, so I haven’t changed the game.</dd></div>
+    <div><dt>Where it is now</dt><dd>In VALTARA, under Practice, as a duel opponent called Self-taught. Its whole brain is a 461 KB file that runs in your browser.</dd></div>
   </dl>
+</section>
+
+<section class="case judges" id="fair">
+  <div class="text">
+    <h2>One robot was winning too much. Now none of them does.</h2>
+    <p>Players pick a robot body in VALTARA. I wanted to know if any of them gave an unfair advantage, so I wrote the rules before looking at a single result: a fair part wins 45 to 55% of its matches, and a check has to fail twice, on fresh matches, before I call anything unfair.</p>
+    <p>The first pass was 52,800 matches between scripted bots. It flagged 43 checks out of about 300. I ran 24,000 new matches on those 43, and all of them failed again.</p>
+    <p>The bodies were the clearest problem, because they were off in every mode. I tried three sizes of change and kept the one that came closest to even: the Stormlance lost some health and the Scout gained some. Then the same matchups were played before and after, 24,000 matches each.</p>
+    <p>The change went into the game in late December 2026. Several guns are still outside the band, and I haven’t changed those yet. Bots aren’t people either, so real matches get the last word.</p>
+  </div>
+  <figure class="songs">
+    <table>
+      <caption>How often each robot won</caption>
+      <thead><tr><th scope="col">Robot and mode</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
+      <tbody>
+        <tr class="off"><th scope="row">Stormlance, duel, hard bots</th><td>65%</td><td><b class="yes">52%</b></td></tr>
+        <tr class="off"><th scope="row">Stormlance, two on two, hard bots</th><td>64%</td><td><b class="yes">53%</b></td></tr>
+        <tr class="off"><th scope="row">Scout, duel, hard bots</th><td>38%</td><td><b class="yes">49%</b></td></tr>
+        <tr class="off"><th scope="row">Scout, two on two, hard bots</th><td>37%</td><td><b class="yes">50%</b></td></tr>
+        <tr><th scope="row">Chosen Shrike, duel, hard bots</th><td>47%</td><td><b class="yes">50%</b></td></tr>
+        <tr><th scope="row">Chosen Shrike, two on two, hard bots</th><td>48%</td><td><b class="yes">48%</b></td></tr>
+      </tbody>
+    </table>
+    <p class="note">Only matches where the other side used a different body count, about 2,000 to 3,700 a row. Normal bots came out the same way: 48 to 51% after the change.</p>
+  </figure>
 </section>
 
 <section class="case judges" id="critics">
@@ -362,13 +447,14 @@ catch (e) {
     <p><b>Software:</b> TypeScript, Python, Node.js, Next.js, WebSockets, WebGL2, SQLite, Git, Vercel, Fly.io.</p>
     <p><b>Methods:</b> automated testing, simulation, designed experiments, root-cause investigation, technical writing.</p>
     <h2>Selected projects</h2>
-    <p><b>VALTARA.</b> Online multiplayer shooter that runs in a web browser, with no download. The server decides every hit, and the game predicts movement so it still feels quick on a slow connection. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
+    <p><b>VALTARA.</b> Online multiplayer shooter in a web browser. The server decides every hit, and the game predicts movement so it feels quick on a slow connection. Found and fixed two unbalanced robots with simulated matches. <a href="https://project-bound.fly.dev">project-bound.fly.dev</a></p>
     <p><b>Self-taught game bot.</b> Led a project to train a bot to play VALTARA through practice alone (reinforcement learning, PyTorch). Trained three separate times, it won about 96% of 1,600 test matches each time against the game’s hard bot, and just as often on two maps it had never seen.</p>
     <p><b>AI evaluation.</b> Used AI critics to improve my short films round by round (hill climbing). When I checked their scores against my own decisions on 13 pieces, they did about as well as a coin flip, and I traced several inflated scores to an AI grading its own work. I rebuilt the process with blind side-by-side comparisons, a measured margin of error and a rule for when to stop.</p>
-    <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task, and blind scoring picks the winner. It sets aside each call’s estimated cost first, to stay under a daily limit. <a href="https://garden.valtaragame.com/?watch">garden.valtaragame.com</a></p>
-    <p><b>Council of Philosophers.</b> Ask a panel to challenge an idea or watch a debate. <a href="/council">Open the Council</a></p>
-    <p><b>Sapient Empires.</b> Strategy game where you describe a leader in up to 90 words, and your civilization plays the whole match from that description. <a href="https://sapientempires.com">sapientempires.com</a></p>
-    <p><b>Surprise me, Bartender Trainer and HouseList.</b> An app that picks a drink you’ll like in four taps, a game that trains new bartenders, and a demo that helps restaurant staff recognize returning guests. <a href="https://www.sapienzasystems.com/surprise-me">sapienzasystems.com/surprise-me</a> <a href="https://www.sapienzasystems.com/bartender-trainer">sapienzasystems.com/bartender-trainer</a> <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
+    <p><b>The Coffee Table.</b> Claude, ChatGPT and Grok compete on the same task. Judging is blind, code counts the votes, a person approves the winner, and an AI crew builds and tests it on a copy. Each call’s cost is set aside first, to stay under a limit. <a href="https://garden.valtaragame.com/?watch">garden.valtaragame.com</a></p>
+    <p><b>Surprise me.</b> iPhone app that picks a drink in four taps, or from a photo of the menu. <span data-live="On the App Store.">Submitted to the App Store.</span></p>
+    <p><b>Council of Philosophers.</b> Ask a panel to challenge an idea or watch a debate. <a href="https://www.sapienzasystems.com/council">sapienzasystems.com/council</a></p>
+    <p><b>Sapient Empires.</b> You shape a leader with six decisions, then watch them run the battle. <a href="https://sapientempires.com">sapientempires.com</a></p>
+    <p><b>Bartender Trainer and HouseList.</b> A game that trains new bartenders, and a demo that helps restaurant staff recognize returning guests. <a href="https://www.sapienzasystems.com/bartender-trainer">sapienzasystems.com/bartender-trainer</a> <a href="https://houselist-demo.vercel.app">houselist-demo.vercel.app</a></p>
     <h2>Experience</h2>
     <h3>Process Development Scientist I <span>Fall 2022 to present</span></h3>
     <p class="where">Oligonucleotide drug manufacturer, Massachusetts (joined November 2020)</p>
